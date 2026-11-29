@@ -1,58 +1,200 @@
 ---
 title: "Activos fijos"
-description: "Registra los activos de tu empresa, capitaliza mejoras y ejecuta la depreciación mensual que se registra directo en contabilidad."
+description: "Registra los activos de tu empresa, aplica novedades en cada libro contable, deprecia por tiempo o por unidades y cierra el mes."
 icon: "industry"
 ---
 
-Activos fijos lleva el control de los bienes que posee tu empresa — maquinaria, vehículos, equipos, edificios — y los deprecia periodo a periodo. Cada activo vive en un registro con sus valores y su clasificación, y las corridas de depreciación generan tanto los movimientos como sus asientos contables.
+Activos fijos lleva el control de los bienes de tu empresa (maquinaria, vehículos, equipos, edificios), los deprecia mes a mes y registra su contabilidad en cada libro.
 
 ## Dónde encontrarlo
 
-Las páginas de activos fijos aparecen en la sección **Programas** de la barra lateral cuando el módulo de finanzas está habilitado en tu espacio de trabajo. El acceso depende de tu rol y tus permisos.
+Abre **Activos Fijos** en la sección **Programas** de la barra lateral. El acceso depende de tu rol y tus permisos. Esta guía sigue el orden del menú:
+
+| Menú | Página | Para qué sirve |
+| --- | --- | --- |
+| **Configuración** | Tipo de novedad - operación | La operación y la contrapartida de cada novedad |
+| | Grupo de Activos Fijos | La política y las cuentas de los activos en cada libro |
+| **Transacciones** | Placas de activos Fijos | El registro de cada activo |
+| | Uso del periodo | El uso de las placas que deprecian por unidades |
+| | Novedad de activo | Compras, ventas, traslados y los demás cambios |
+| | Proceso de Depreciación | La depreciación del mes y su anulación |
+| **Reportes** | Periodo de Depreciación | Lo que se depreció en un rango de meses |
+| | Tablero de activos fijos | Costo, depreciación, uso e inconsistencias |
 
 ## Registros clave
 
-- **Placas de activo** — el registro de cada activo, con su clase, grupo y valores. La placa es la identidad del activo en el sistema.
-- **Adiciones de activo** — mejoras capitalizadas que aumentan el valor de un activo después de su registro inicial.
-- **Libros del activo** — un mismo activo puede depreciarse de forma distinta en cada libro contable, así que lleva un registro de activo-libro por cada libro en el que se deprecia.
-- **Métodos y unidades de depreciación** — cómo pierde valor el activo: el método y las unidades en las que se mide.
-- **Grupos de activos** — agrupaciones que llevan los mapeos de libro y de clase financiera usados cuando los activos del grupo se deprecian y se registran.
-- **Valores residuales** — el valor que conserva un activo al final de su depreciación.
+- **Placa** — la identidad del activo: su grupo, centro de costo, responsable y estado.
+- **Adición** — un componente de la placa, con su propio valor y su propia vida útil. La adición 0 es el activo tal como entró.
+- **Grupo de activos** — la política del activo en cada libro: método, vida útil, valor residual y cuentas contables.
+- **Novedad** — el documento con el que cambia un activo: una compra, una venta, un traslado.
+- **Uso** — las unidades que consumió una placa en un periodo, cuando deprecia por unidades de producción.
+- **Corrida de depreciación** — la depreciación de toda la empresa en un mes.
 
-## Corridas de depreciación
+## Cada libro lleva sus propios activos
 
-La depreciación se ejecuta como una corrida para un periodo. La corrida calcula la depreciación de los activos en alcance, genera los movimientos de depreciación y registra los asientos contables correspondientes.
+Un mismo activo puede valer distinto en NIIF y en Fiscal. Por eso cada placa tiene sus cifras en cada libro que maneja su grupo, y cada proceso que contabiliza registra su asiento **en cada libro**, con las cuentas que el grupo tiene en ese libro. Una venta puede dar utilidad en un libro y pérdida en el otro.
 
-La corrida también es la unidad de reversión: si un periodo se deprecia mal, anulas la corrida y los movimientos y asientos de todo el periodo se deshacen juntos. Cada activo conserva saldos por periodo, así puedes ver su depreciación acumulada y su valor restante a lo largo del tiempo.
+Cada libro lee su propio asiento de las placas que lleva. De una placa que solo está en el libro principal, los demás libros leen el asiento del principal. Si un documento o una depreciación mezcla las dos, el libro principal recibe un asiento por cada caso.
 
-## Reportes
+## Configuración
 
-- **Depreciación por periodo** — qué se depreció, por activo y por periodo.
+### Tipo de novedad - operación
 
-## Tareas frecuentes
+Asigna a cada tipo de novedad que usa tu empresa la operación que numera sus documentos. Las novedades Compra, Adición, Mayor valor y Menor valor necesitan además su cuenta contrapartida.
+
+<Warning>
+  Define la contrapartida de **Compra** y deja vacía la de **Donación**. Es lo que las distingue: una compra sin contrapartida se contabiliza contra la cuenta de donación del grupo, y una donación con contrapartida, contra esa cuenta.
+</Warning>
+
+### Grupo de Activos Fijos
+
+El grupo lleva la política de sus placas en cada libro:
+
+- Método, modo de depreciación y vida útil.
+- Valor residual.
+- Cuentas de activo, depreciación acumulada, utilidad, pérdida, donación y la cuenta puente de las ventas.
+- La cuenta de gasto de la depreciación, por clase financiera.
+
+El proceso que no encuentra la cuenta que necesita se detiene y la nombra.
+
+#### Depreciar por unidades de producción
+
+Usa este método cuando el activo se desgasta por lo que trabaja: horas, kilómetros o unidades producidas.
+
+En el libro del grupo, elige el método **Unidades de producción**, el modo por unidades y la **Unidad de uso**, por ejemplo horas. La vida útil es la cantidad total de unidades que se espera del activo. En **Mes sin uso** define qué pasa cuando nadie registra:
+
+| Opción | Qué hace la corrida |
+| --- | --- |
+| **Usar las unidades programadas; bloquear si no hay** | Carga las unidades programadas de la placa. Si no tiene, se detiene |
+| **No depreciar** | No deprecia la placa ese mes |
+| **Bloquear la depreciación** | Se detiene y lista las placas sin uso |
+
+La corrida también se detiene si el uso registrado o programado supera las unidades que le quedan a la placa.
+
+En un libro por unidades puedes definir además el **Tope fiscal anual (%)**. Úsalo en el libro Fiscal. Lo que excede el tope queda pendiente y se carga cuando la placa agota sus unidades.
+
+## Transacciones
+
+### Placas de activos Fijos
+
+La placa muestra el activo con sus adiciones y sus cifras en cada libro. Un activo entra con la novedad **Compra** o **Donación**. La **Desagregación** y los **Fraccionamientos** también crean placas.
+
+#### Cargar activos existentes
+
+Para empezar con activos que ya venías depreciando, carga las placas con su costo, su depreciación acumulada y su vida útil en cada libro. Esa carga no registra contabilidad, porque los saldos entran con los saldos iniciales.
+
+### Uso del periodo
+
+#### Consultar el uso
+
+**Uso del periodo** muestra cada placa por unidades con lo registrado, lo programado y lo que le queda. Elige el año y el mes; sin ellos muestra el mes en que está tu empresa.
+
+#### Registrar el uso
+
+El uso se registra con una novedad:
+
+- **Registro de uso** — las unidades que la placa consumió en el mes o en un rango de fechas. Un uso de cero también cuenta como registrado.
+- **Programación de uso** — las unidades que esperas cada mes, desde el mes que indiques.
+- **Importador** — carga el uso desde una hoja de cálculo y crea las mismas novedades, una por tipo y día. Necesita la operación de cada novedad de uso que carga. Si una fila falla al aplicarse, se rechaza su documento completo.
+
+Solo puedes elegir placas que deprecian por unidades. El uso se registra una vez y sirve para todos los libros de la placa.
+
+Ejemplo: una máquina cuesta $100.000.000 y se espera que trabaje 10.000 horas. Cada hora vale $10.000. Si en el mes trabajó 160 horas, su depreciación es $1.600.000.
+
+### Novedad de activo
+
+La novedad decide a qué libros llega. Solo las que cambian una estimación propia de un libro te piden el **Libro** en la línea; las demás llegan a todos. Nada se contabiliza si la operación no afecta la contabilidad.
+
+| Novedad | Libros | Qué registra en la contabilidad de cada libro |
+| --- | --- | --- |
+| Compra | Todos | Débito al activo, crédito a la contrapartida del tipo de novedad |
+| Donación | Todos | Débito al activo, crédito a la cuenta de donación del grupo (sin contrapartida configurada) |
+| Adición | Todos | Débito al activo, crédito a la contrapartida |
+| Mayor valor | Todos | Débito al activo, crédito a la contrapartida |
+| Menor valor | Todos | Débito a la contrapartida, crédito al activo |
+| Baja, Robo | Todos | Cancela el activo y su depreciación; el valor en libros va a pérdida |
+| Venta | Todos | Cancela el activo y su depreciación; la diferencia con el precio va a utilidad o pérdida |
+| Amortización | Los que amortizan el grupo | Débito al gasto, crédito a la depreciación acumulada |
+| Traslado | Todos | Solo si cambia de grupo: pasa el costo y la depreciación a las cuentas del grupo nuevo |
+| Retiro | Todos | No registra: saca una placa que nunca se depreció |
+| Consolidación, Desagregación, Fraccionamientos | Todos | No registra: el valor sigue en la empresa |
+| Cambio Avalúo | NIIF | No registra: cambia el cálculo de ahí en adelante |
+| Cambio de vida útil a placas depreciadas o sin depreciar | NIIF | No registra |
+| Vida útil | Fiscal | No registra |
+| Cambio de vida útil | El que elijas | No registra |
+| Registro de uso, Programación de uso | Ninguno | No registra: el uso es de la placa |
+
+En una compra o una adición, la vida útil que escribes aplica al libro principal, y a los libros por unidades que midan la misma unidad. Los demás libros toman la de su grupo. Si el libro Fiscal necesita otra, regístrala después con la novedad **Vida útil**.
+
+#### Registrar una novedad
 
 <Steps>
-  <Step title="Registrar un activo con su detalle inicial">
-    Abre la página de placas de activo en tu menú de Programas y crea el activo desde su formulario: clase, grupo, valores y valor residual. Configura sus libros del activo para que se deprecie con el método correcto en cada libro contable.
+  <Step title="Crea el encabezado">
+    Elige el tipo de novedad y la fecha. El tipo define la operación y los campos que pide cada línea.
   </Step>
-  <Step title="Ejecutar la depreciación mensual">
-    Ejecuta la corrida de depreciación del periodo. La corrida genera los movimientos de depreciación y registra sus asientos contables. Revisa el reporte de depreciación por periodo para confirmar los resultados; si algo está mal, anula la corrida, corrige los datos del activo y vuelve a ejecutarla.
+  <Step title="Agrega las líneas">
+    Elige la placa. Verás su grupo y sus cifras en cada libro. La compra y la donación piden el grupo en vez de la placa. Si la novedad actúa sobre una adición, elígela de la lista. No puedes repetir la misma placa, adición y libro en dos líneas, salvo en el registro de uso, la desagregación y los fraccionamientos.
+  </Step>
+  <Step title="Revisa los errores">
+    Al guardar cada línea, Fail Fast ensaya la novedad sin aplicarla. La pestaña **Errores** dice qué falta en cada línea.
+  </Step>
+  <Step title="Aplica la novedad">
+    Se aplica el documento completo o no se aplica nada.
   </Step>
 </Steps>
 
-## Cómo se conectan los activos fijos con otros módulos
+Para deshacer una novedad, anúlala: los activos vuelven a como estaban y sus asientos se anulan. No puedes anularla si un proceso posterior cambió la misma placa.
 
-Cada corrida de depreciación registra asientos en [Contabilidad](/es/finance/accounting), usando los mapeos de cuenta configurados en los grupos de activos. Como los activos pueden llevar un registro de activo-libro por cada libro contable, un mismo periodo se puede representar de forma distinta en tus libros.
+El Cambio Avalúo pide los doce meses del año anterior cerrados en activos fijos, y no se anula.
 
-## Qué tener en cuenta
+### Proceso de Depreciación
 
-- La depreciación se reversa a nivel de corrida: anulas una corrida completa de un periodo, no movimientos individuales de activos dentro de ella.
-- El registro contable depende de que los mapeos de libro y clase financiera de los grupos de activos estén configurados; los mapeos incompletos impiden generar asientos correctos.
+#### Reglas del mes
+
+- La depreciación es el último proceso del mes y lo cierra en activos fijos.
+- Los meses se deprecian en orden, sin saltar ninguno que tenga algo por depreciar.
+- Un mes depreciado, y los anteriores a él, no reciben novedades, anulaciones, uso ni cargas de placas, de ninguna placa.
+- Para registrar una novedad de un mes, los meses anteriores con algo por depreciar deben estar depreciados.
+- Una novedad sin aplicar, con fecha del mes o de uno anterior, detiene la depreciación. La corrida la lista para que la apliques o la borres.
+- Solo se anula la última corrida. Para corregir un mes anterior, anula las corridas desde la última.
+
+#### Depreciar el mes
+
+<Steps>
+  <Step title="Termina las novedades y el uso del mes">
+    Aplica o borra las novedades pendientes y registra el uso de las placas por unidades.
+  </Step>
+  <Step title="Ejecuta la depreciación">
+    La ventana sugiere el mes que sigue. Si algo falta, el aviso dice el primer problema y la tabla muestra la placa, el grupo, el libro y la adición de cada uno.
+  </Step>
+  <Step title="Revisa el resultado">
+    Consulta el **Periodo de Depreciación** de un libro. Si algo está mal, anula la corrida, corrige y vuelve a ejecutar.
+  </Step>
+</Steps>
+
+## Reportes
+
+### Periodo de Depreciación
+
+Muestra qué se depreció por placa, adición y libro, en un rango de meses. El nombre y la descripción de la adición van junto a la placa. Elige los meses y el libro, y oprime **Generar tabla**.
+
+### Tablero de activos fijos
+
+Muestra costo, depreciación, uso e inconsistencias. Abre en el libro NIIF; cambia el libro en el filtro.
+
+### Documento de la novedad
+
+Imprime lo que hizo cada línea y los asientos de cada libro. Una línea sin libro muestra las cifras del libro principal.
+
+Ningún reporte suma cifras de dos libros.
 
 ## Guías relacionadas
 
 <CardGroup cols={2}>
   <Card title="Contabilidad" icon="calculator" href="/es/finance/accounting">
-    El libro mayor al que registra cada corrida de depreciación, y los libros en los que se deprecian tus activos.
+    El libro mayor al que llegan los asientos de activos fijos.
+  </Card>
+  <Card title="Multilibro" icon="books" href="/es/finance/multi-book">
+    Cómo se leen las operaciones en cada libro.
   </Card>
 </CardGroup>

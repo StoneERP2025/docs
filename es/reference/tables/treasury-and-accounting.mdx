@@ -89,6 +89,8 @@ Consulta [Conciliación bancaria](/es/finance/bank-reconciliation).
 | Member Group | `fixed_asset.member_group` | La configuración del grupo de activos propia de tu empresa: numeración, manejo de adiciones, umbrales de capitalización y política de leasing. |
 | Group Book | `fixed_asset.group_book` | La configuración de ese grupo en cada libro: indicador, método, vida útil, modos, banderas de control y cuentas. Es lo que permite manejar NIIF y fiscal de forma independiente. |
 | Asset Novelty | `fixed_asset.asset_novelty` | El encabezado del documento de novedad: tipo, operación, consecutivo, fecha y descripción. |
-| Asset Novelty Detail | `fixed_asset.asset_novelty_detail` | El cuerpo de la novedad, con una fila por placa afectada —o por placa y libro cuando los valores difieren entre libros. |
+| Asset Novelty Detail | `fixed_asset.asset_novelty_detail` | El cuerpo de la novedad, con una fila por placa, o por grupo cuando la novedad crea la placa. Lleva el libro solo cuando el tipo de novedad cambia una estimación propia de un libro; sin él, actúa en todos los libros del tipo. |
+| Asset Usage | `fixed_asset.asset_usage` | Las unidades que consumió una placa en un mes o en un rango de fechas, para la depreciación por unidades de producción. |
+| Asset Usage Schedule | `fixed_asset.asset_usage_schedule` | Las unidades que se espera que una placa consuma cada mes. |
 | Novelty Type Operation | `fixed_asset.novelty_type_operation` | La operación que usa tu empresa para cada tipo de novedad. |
-| Depreciation Run | `fixed_asset.depreciation_run` | Cada ejecución del proceso de depreciación de un periodo, que agrupa los movimientos generados y es la unidad que se anula. |
+| Depreciation Run | `fixed_asset.depreciation_run` | Cada ejecución del proceso de depreciación de un periodo, que agrupa los movimientos generados, registra su asiento en cada libro y es la unidad que se anula. Solo se anula la última. |
