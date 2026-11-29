@@ -21,9 +21,11 @@ Exactly one book is the main one. Everything you configure in this guide flows f
 
 ## One movement, several readings
 
-Each movement is stored once, in one book. On movements, multi-book adds a **Multibook** section with a **Book** field. When a movement does not name a book, it belongs to the main book.
+Each movement is stored once, in one book, except in fixed assets. On movements, multi-book adds a **Multibook** section with a **Book** field. When a movement does not name a book, it belongs to the main book.
 
-What changes is how you read it. When someone queries a secondary book, Fail Fast translates what that book needs: it swaps the account, swaps the name, or hides what does not belong to it. No movement is duplicated and nothing is recorded twice.
+What changes is how you read it. When someone queries a secondary book, Fail Fast translates what that book needs: it swaps the account, swaps the name, or hides what does not belong to it. You never record anything twice.
+
+[Fixed assets](/finance/fixed-assets) is the exception, because an asset is worth different amounts in each book: each novelty that posts and each depreciation write their entry in every book, and each book reads its own of the plates it keeps.
 
 ## The three ways to configure it
 

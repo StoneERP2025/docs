@@ -21,9 +21,11 @@ Un solo libro es el principal. Todo lo que configures en esta guía parte del li
 
 ## Un movimiento, varias lecturas
 
-Cada comprobante se guarda una sola vez, en un libro. En los comprobantes, multilibro agrega la sección **Multilibro** con el campo **Libro**. Cuando un comprobante no dice en qué libro va, se entiende que va en el principal.
+Cada comprobante se guarda una sola vez, en un libro, salvo en activos fijos. En los comprobantes, multilibro agrega la sección **Multilibro** con el campo **Libro**. Cuando un comprobante no dice en qué libro va, se entiende que va en el principal.
 
-Lo que cambia es cómo lo lees. Al consultar un libro secundario, Fail Fast traduce lo que ese libro necesita: cambia la cuenta, cambia el nombre, o esconde lo que no le pertenece. No se duplican comprobantes y no hay que registrar nada dos veces.
+Lo que cambia es cómo lo lees. Al consultar un libro secundario, Fail Fast traduce lo que ese libro necesita: cambia la cuenta, cambia el nombre, o esconde lo que no le pertenece. No hay que registrar nada dos veces.
+
+[Activos fijos](/es/finance/fixed-assets) es la excepción, porque un activo vale distinto en cada libro: cada novedad que contabiliza y cada depreciación registran su asiento en cada libro, y cada libro lee el suyo de las placas que lleva.
 
 ## Las tres formas de configurarlo
 
