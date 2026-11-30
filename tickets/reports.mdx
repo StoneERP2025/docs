@@ -1,0 +1,58 @@
+---
+title: "Ticket reports"
+description: "Read the filings inbox and the monthly report, and understand how compliance is measured."
+icon: "chart-line"
+---
+
+## The Filings inbox
+
+The **Filings inbox** (**Bandeja de radicados**) lists the filings you can read. It opens with every filing that is not finished, including those Resolved and waiting for acceptance, so that whoever attends can find them to record the requester's acceptance or return. Use the **Search filings** section and its filters to widen or narrow the list. From a selected row, **View traceability** opens the filing's full history.
+
+A filter that names a field the inbox does not have, is badly written, or compares a value of the wrong type is refused with a message that tells you what to review. If the filter returns nothing you read that there are no filings you can consult with those filters.
+
+## The monthly report
+
+The **Ticket Monthly Report** page asks for a **Start date**, an **End date** and the **Client**. Press **View report**. The dates are days of your company: the final day is included. The page proposes today as the end date, and refuses an inverted or incomplete period without opening the report.
+
+The report gives a company the information it owes its client each month, straight from the data:
+
+- A summary of the month by status, and how many were attended out of the total.
+- The month's table, one row per filing, with its due date, the term promised for its priority, the date of the first attention and the date it passed to the requester.
+- Whether each filing exceeded its time, measured against two clocks (see below).
+- The diagnosis of the month.
+- The weighted service level of the contract.
+- The accumulated year to date and the filings still pending from earlier periods.
+
+### How compliance is measured
+
+- **The month is measured at its close**, never at the day you read it. A filing that was overdue and unanswered on the last day of August stays missed for August forever, even if you resolve it in September. An adjustment made inside August does move it.
+- **Two clocks.** *Contractual compliance* runs against the due date the company promised, which an extension moves. *Legal compliance* runs against the original due date the law gave, which no extension moves. The table shows which of the two was missed.
+- **An overdue, undelivered filing counts as a miss.** The report does not measure only what reached the client.
+- **The contract score is computed on what could be measured.** A priority nobody filed neither scores nor weighs. A priority with nothing overdue or delivered at the close neither scores nor weighs. A promise without weight scores zero and its filings are still reported. The total is a percentage of the weights that took part, and the report shows the weight that took part next to the weight the contract agreed.
+- **A missing score is stated, not printed as 0%.** When no weight is in force, or nothing was overdue or delivered, the report says why.
+
+For an invented example: if the contract agrees 100 points of weight and only 80 points of priorities took part, a score of 40 means 40 percent of the 80 points that took part, out of 100 agreed.
+
+### Reading the report
+
+- If the period holds no filings: *There are no filings in the period.*
+- If it holds filings but nothing can be scored: *The period has filings but there is no compliance to compute yet: either the contract has no weights in force, or no filing is overdue and none has been delivered. The detail per priority is there.*
+- If the period is too large: *The period exceeds the \{max_rows\} rows allowed. Narrow the range or the filters.*
+- If the report takes too long: *The report took longer than the server allows and was cancelled. Narrow the period or the filters and try again.*
+
+You read only what you may read. A requester with a guest account sees the report of their own scope, not the company's month.
+
+## The monthly report by capacity
+
+The module can count volume and compliance per requester capacity and shows filings with no capacity as *Without capacity*. The printed monthly report does not include that chapter yet. See [Requester capacities](/tickets/requester-capacities).
+
+## Related guides
+
+<CardGroup cols={2}>
+  <Card title="Route and traceability" icon="route" href="/tickets/route-and-traceability">
+    The history of one filing.
+  </Card>
+  <Card title="Set up your ticket desk" icon="gear" href="/tickets/first-steps">
+    The weights and promises the report measures.
+  </Card>
+</CardGroup>

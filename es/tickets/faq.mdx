@@ -1,0 +1,122 @@
+---
+title: "Preguntas frecuentes"
+description: "Las preguntas más comunes sobre tickets y los mensajes exactos que puedes leer, con qué hacer en cada caso."
+icon: "circle-question"
+---
+
+## Preguntas
+
+<AccordionGroup>
+  <Accordion title="El solicitante no recibió mi respuesta por correo ni por WhatsApp.">
+    El módulo no envía nada. La respuesta queda registrada en el radicado y el canal es solo un registro. Consulta [Notas, respuestas y canales](/es/tickets/notes-and-channel).
+  </Accordion>
+  <Accordion title="No veo el botón que necesito en un radicado.">
+    Los botones dependen del estado del radicado y de la configuración de la empresa. **Pedir información** se oculta si la empresa no espera al solicitante, y **Declarar el desistimiento** si la empresa no declara desistimientos. Consulta [Atender una solicitud](/es/tickets/attend-a-request).
+  </Accordion>
+  <Accordion title="No puedo reabrir un radicado cerrado.">
+    Ninguna acción sale de un estado finalizado. Un radicado finalizado tampoco se edita. Sigue aceptando notas internas.
+  </Accordion>
+  <Accordion title="¿Por qué no puedo radicar si ya tengo configuración?">
+    Un radicado también necesita un responsable, un término legal o una promesa que le dé fecha, y una semana u horario de atención en que contarla. La bandeja y el guardado de la configuración te dicen qué falta. Consulta [Configura tu mesa de tickets](/es/tickets/first-steps).
+  </Accordion>
+  <Accordion title="Presioné Traer estándar de mi industria y no cambió nada.">
+    La copia nunca repite una fila que la empresa ya tiene, aunque la hayas renombrado. Cuando no hay nada nuevo, solo lees un mensaje que lo dice.
+  </Accordion>
+  <Accordion title="La fecha de vencimiento se movió después de que el solicitante respondió.">
+    Es lo esperado. Mientras el radicado espera al solicitante el plazo se detiene, y cuando responde el vencimiento recupera el tiempo detenido.
+  </Accordion>
+  <Accordion title="Un radicado no muestra etapa.">
+    La empresa no tiene una etapa activa para el estado Recibido. Radicar funciona sin ella, pero los radicados nuevos no quedan en ninguna etapa hasta que la empresa cree una. Traer el estándar crea las etapas que falten.
+  </Accordion>
+</AccordionGroup>
+
+## Mensajes y qué hacer
+
+Un mensaje nombra el radicado con su número, el tercero con su código y nombre, y nunca muestra un identificador interno. El texto entre llaves en un mensaje, como \{ticket\}, se reemplaza por el valor real en tu pantalla.
+
+### Radicar y configurar
+
+| Qué lees | Qué hacer |
+| --- | --- |
+| *La empresa todavía no tiene configurado el horario de atención de sus radicados. Complete la configuración de radicados antes de radicar.* | Abre la configuración de radicados y define el horario de atención. Si la empresa no tiene configuración, trae el estándar de la industria. |
+| *La configuración de tickets de la empresa no tiene «Responsable por omisión»: llénelo en CRM › Tickets › Configuración de tickets antes de radicar.* | Elige el **Responsable por omisión** en la configuración de tickets. |
+| *La empresa no usa plazos legales y ningún acuerdo de servicio vigente aplica a esta solicitud con prioridad \{priority\}. Enciéndalos en la configuración de radicados o cree un acuerdo de servicio.* | Enciende los plazos legales en la configuración, o crea una promesa de servicio para esa prioridad. |
+| *No hay un término legal vigente ni una promesa de servicio que dé el vencimiento de esta solicitud. Configure el término de su tipo de solicitud o la promesa de su prioridad.* | Crea el término legal de ese tipo de solicitud, o una promesa de servicio para su prioridad. Traer el estándar de tu industria crea las promesas. |
+| *El horario de atención con que se cuenta el plazo ya no está disponible para la empresa: elija uno vigente en Configuración de tickets o en el acuerdo de servicio.* | Elige un horario de atención vigente en la configuración o en la promesa. |
+| *El horario de atención \{schedule\} no tiene ningún día laborable, así que el plazo no se puede contar: defina sus días y horas de atención.* | Define los días y las horas de atención de ese horario. |
+| *Los festivos y los cierres de la empresa no dejan días laborables suficientes para contar el plazo: revise el calendario de cierres.* | Revisa el calendario de cierres de la empresa. |
+| *Los números que siguen en el consecutivo de la empresa ya los tiene otro radicado. Lleve el último número de la configuración de radicados más allá de los que ya usó.* | Lleva el último número de la configuración de radicados más allá de los ya usados. |
+| *Indique el tercero que radica, o el nombre del solicitante con un correo o un teléfono para responderle.* | Elige el tercero, o escribe el nombre con un correo o un teléfono. |
+| *El correo \{email\} no tiene un formato válido. Escríbalo como nombre@dominio.com, sin espacios.* | Escribe el correo como nombre@dominio.com, sin espacios. |
+| *Escriba el asunto de la solicitud.* | Escribe un asunto que no sean solo espacios. |
+| *Su perfil no puede escribir en \{entity\}, así que no puede traer el estándar de su industria. Pida el permiso a un administrador.* | Pide el permiso a un administrador, o pídele que traiga el estándar. |
+
+### Atender
+
+| Qué lees | Qué hacer |
+| --- | --- |
+| *Elija el diagnóstico del radicado \{ticket\} antes de resolverlo.* | Elige el diagnóstico en el diálogo de resolver. |
+| *El radicado \{ticket\} no está en trámite ni devuelto, así que no se puede resolver.* | Solo se resuelven radicados Recibidos, En trámite o Devueltos. |
+| *Al radicado \{ticket\} no se le puede pedir información al solicitante en su estado actual: debe estar recibido, en trámite o devuelto.* | Pide información solo desde Recibido, En trámite o Devuelto. |
+| *La empresa no detiene el plazo mientras espera al solicitante: escriba el requerimiento como una entrada del radicado \{ticket\}, o active la espera en Configuración de tickets.* | Escribe el requerimiento como una entrada del radicado, o activa la espera al solicitante en la configuración de tickets. |
+| *La espera del radicado \{ticket\} no tiene fecha de vencimiento, así que su desistimiento no se puede declarar: registre la respuesta del solicitante para retomarlo.* | Registra la respuesta del solicitante para retomar el radicado. |
+| *El solicitante todavía tiene plazo para responder lo que se le pidió en el radicado \{ticket\}; el desistimiento se declara cuando ese plazo venza.* | Declara el desistimiento cuando venza la fecha de espera. |
+| *La empresa está configurada para cerrar por falta de respuesta los radicados que el solicitante no contesta, no para declarar su desistimiento: el del radicado \{ticket\} no se puede declarar.* | La empresa cierra estos radicados por falta de respuesta; no hay nada que declarar. |
+| *El radicado \{ticket\} ya está en manos de \{holder\}.* | Elige otra persona, otro rol u otra etapa. |
+| *La etapa \{stage\} pertenece al estado \{stage_status\} y el radicado \{ticket\} está \{status\}: elija una etapa de su estado.* | Elige una etapa del estado en que está el radicado. |
+| *El radicado \{ticket\} es personal y el rol \{role\} no está entre los que leen los radicados personales de la empresa: entréguelo a una persona, o a un rol que los lea.* | Entrégalo a una persona, o a un rol que lea radicados personales. |
+
+### Prorrogar el plazo
+
+| Qué lees | Qué hacer |
+| --- | --- |
+| *Indica el nuevo vencimiento.* | Escribe el nuevo vencimiento. |
+| *No entendimos el nuevo vencimiento. Indícalo como fecha y hora.* | Escribe el nuevo vencimiento como una fecha y una hora. |
+| *El radicado \{ticket\} vence el \{due_at\}. Indica una fecha posterior, hasta el \{max_due_at\}.* | Escribe una fecha posterior al vencimiento y hasta la fecha que da el mensaje. |
+| *El radicado \{ticket\} vence el \{due_at\}. Indica una fecha posterior.* | Escribe una fecha posterior al vencimiento. |
+| *El radicado \{ticket\} se puede prorrogar hasta el \{max_due_at\} como máximo. Indica una fecha anterior.* | Escribe una fecha hasta el máximo que da el mensaje. |
+| *Escriba el motivo de la prórroga del radicado \{ticket\}; es el aviso que recibe el solicitante.* | Escribe el motivo: queda registrado como el aviso para el solicitante. |
+| *El radicado \{ticket\} ya está resuelto o cerrado, así que su término no se puede prorrogar.* | Nada que hacer: un radicado resuelto o cerrado no se prorroga. |
+| *El término legal del radicado \{ticket\} no admite prórroga.* | No hay nada que hacer: ese término legal no admite prórroga. |
+| *El término del radicado \{ticket\} ya fue prorrogado una vez.* | No hay nada que hacer: un término se prorroga una sola vez. |
+| *El término del radicado \{ticket\} ya venció; la prórroga debía avisarse antes del vencimiento.* | No hay nada que hacer: la prórroga debía avisarse antes del vencimiento. |
+
+### Cerrar y radicados finalizados
+
+| Qué lees | Qué hacer |
+| --- | --- |
+| *El radicado \{ticket\} no está resuelto, así que no hay respuesta que aceptar.* | El radicado debe estar Resuelto antes de registrar la aceptación. |
+| *Escriba por qué se rechaza la respuesta del radicado \{ticket\}.* | Escribe por qué el solicitante devuelve la respuesta. |
+| *El radicado \{ticket\} está \{status\}: admite notas internas, pero no respuestas al solicitante.* | Escribe una nota interna. |
+| *El radicado \{ticket\} hace parte del registro y no se elimina.* | No hay nada que hacer: ningún radicado se elimina. |
+
+### Leer y consultar
+
+| Qué lees | Qué hacer |
+| --- | --- |
+| *No encontramos ese radicado entre los que su usuario puede consultar. Verifique el número, o pídale a la empresa que lo asocie al tercero que representa.* | Verifica el número, o pide a la empresa que asocie el radicado al tercero que representas. |
+| *La fecha inicial del periodo es posterior a la final.* | Pon la fecha inicial antes de la final. |
+| *Elija el primer día del periodo.* | Elige la fecha de inicio. |
+| *Elija el último día del periodo.* | Elige la fecha de finalización. |
+| *La fecha final no puede ser anterior a la inicial.* | Pon la fecha final igual o posterior a la inicial. |
+| *No encontramos radicados suyos en esta empresa. Si radicó con otro correo, pídale a la empresa que le comparta la consulta con ese correo.* | Pide a la empresa que comparta la consulta con el correo con el que radicaste. |
+
+### Calidad del solicitante
+
+| Qué lees | Qué hacer |
+| --- | --- |
+| *La calidad indicada no está disponible para su empresa. Escoja una calidad activa de su lista.* | Elige una calidad activa de la lista. |
+| *La calidad \{capacity\} exige un tercero. Escoja el tercero o una calidad para quien no está registrado.* | Elige el tercero, o una calidad para quien no está registrado. |
+| *El tercero no tiene el rol que pide la calidad \{capacity\}.* | Elige un tercero que tenga el rol, u otra calidad. |
+| *La calidad \{capacity\} es para quien no es un tercero registrado, así que la solicitud no puede llevar un tercero.* | Quita el tercero, u elige otra calidad. |
+
+## Guías relacionadas
+
+<CardGroup cols={2}>
+  <Card title="Límites actuales" icon="triangle-exclamation" href="/es/tickets/limits">
+    Lo que el módulo todavía no hace.
+  </Card>
+  <Card title="Configura tu mesa de tickets" icon="gear" href="/es/tickets/first-steps">
+    Resuelve los rechazos más comunes al radicar.
+  </Card>
+</CardGroup>

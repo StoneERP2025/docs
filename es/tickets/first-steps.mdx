@@ -1,0 +1,101 @@
+---
+title: "Configura tu mesa de tickets"
+description: "Trae el estándar de tu industria, nombra un responsable y decide cómo se cuentan los vencimientos antes de radicar la primera solicitud."
+icon: "gear"
+---
+
+Una empresa no puede radicar solicitudes hasta que su mesa de tickets tiene cuatro cosas: la configuración de tickets, una persona responsable por defecto, una forma de fechar cada radicado y una semana u horario de atención en que contar esa fecha. La forma más rápida de conseguir casi todo es traer el estándar de tu industria.
+
+## Traer estándar de mi industria
+
+El botón **Traer estándar de mi industria** copia el estándar de tu industria como filas que tu empresa posee y puede editar. Lo encuentras en dos lugares:
+
+- En el formulario de la configuración de tickets, en la sección **Estándar de la industria**.
+- En la **Bandeja de radicados**, junto a **Radicar solicitud**. Solo se muestra a quien puede escribir el estándar, y solo mientras la empresa todavía no tiene configuración de tickets.
+
+El botón trabaja en dos pasos, así que no se escribe nada sin tu confirmación:
+
+<Steps>
+  <Step title="Vista previa">
+    El botón corre la copia como vista previa y te muestra lo que haría, por ejemplo cuántas filas se copiarían y cuántas ya tiene la empresa. También lista lo que a la empresa todavía le faltaría para radicar.
+  </Step>
+  <Step title="Confirmar">
+    Si respondes **Sí** a *¿Quieres traerlo?*, la copia corre de verdad y un mensaje te dice qué se copió. Si respondes **No**, no se escribe nada. Si no hay nada nuevo que copiar, no aparece la pregunta: solo lees el mensaje.
+  </Step>
+</Steps>
+
+Lo que trae la copia:
+
+- La **configuración de tickets**.
+- Las **etapas** (por defecto: Recibido, En trámite, Esperando al solicitante, Resuelto, Cerrado).
+- Las **promesas de servicio** sin cliente.
+- Las **reglas de notificación** y las **reglas de agente** del estándar. Se copian solo como datos: nada envía mensajes ni ningún agente responde. Consulta [Límites actuales](/es/tickets/limits).
+
+Reglas con las que puedes contar:
+
+- **Nunca copia dos veces la misma fila.** Si vuelves a pulsar el botón, copia solo lo nuevo, aunque hayas renombrado una fila.
+- **Omite una etapa cuando la empresa, o una plantilla más cercana a ella, ya tiene una etapa activa para el mismo estado**, sin importar su nombre.
+- **Nunca copia el responsable, el consecutivo, el prefijo de numeración ni el rol de respaldo de una regla de agente.** Esos son de tu empresa.
+- **Si la empresa ya tiene configuración de tickets**, la copia conserva todos los valores y solo completa el tipo de solicitud por defecto cuando estaba vacío y es uno que la empresa puede usar. Nunca cambia un valor que fijaste ni una opción de sí o no.
+- **Una notificación copiada cuyo texto de mensaje la empresa no puede leer, y una regla de agente copiada cuyo agente la empresa no puede usar, llegan apagadas.**
+
+Para traer todo el estándar necesitas permiso para crear la configuración, las etapas, las promesas de servicio, las reglas de notificación y las reglas de agente, y para modificar la configuración. Un administrador lo tiene. Un invitado no puede usar el botón. Sin permiso lees un mensaje que nombra el área que no puedes escribir y te pide solicitar el permiso a un administrador.
+
+## Nombra un responsable
+
+El sistema se niega a radicar cuando la configuración no tiene responsable por defecto, porque un radicado nunca debe nacer sin alguien que lo atienda. En la configuración de tickets, elige el **Responsable por omisión**. Mientras esté vacío no se puede radicar. Es lo único que la copia te deja a ti.
+
+## Decide cómo se cuentan los vencimientos
+
+Todo radicado necesita una fecha de vencimiento, y la fecha sale de una de dos fuentes:
+
+- Un **término legal**: el plazo que fija la ley para el tipo de solicitud (la Ley 1755 para las peticiones, por ejemplo). La empresa enciende esta fuente con **Usa términos legales** en la configuración.
+- Una **promesa de servicio** (**Promesa de nivel de servicio**): un plazo que la empresa promete para una prioridad, y opcionalmente para un cliente, un tipo de solicitud o una calidad del solicitante.
+
+Cuando los términos legales están encendidos y el tipo de solicitud tiene uno vigente, el término legal fecha el radicado. Si no, el sistema usa la promesa de la prioridad del radicado; gana la promesa más específica (primero el cliente, luego la calidad, luego el tipo de solicitud). Una promesa también fecha la primera respuesta; un término legal no.
+
+**Copiar las promesas estándar**, en la pantalla de promesas de servicio, copia en un solo paso y sin vista previa ni confirmación las promesas estándar de tu industria que tu empresa todavía no tiene, y cuenta como ya copiada una que luego acotaste a un cliente. Un mensaje te dice cuántas se copiaron. Necesita permiso para crear promesas de servicio: sin él lees un mensaje que nombra el área que no puedes escribir y te pide solicitar el permiso a un administrador. Un invitado no puede usarlo. También puedes traer todo el estándar con el botón principal.
+
+Si la empresa no tiene cómo fechar un radicado, radicar se rechaza. Cuando los términos legales están apagados, el mensaje nombra la prioridad y te dice qué hacer:
+
+*La empresa no usa plazos legales y ningún acuerdo de servicio vigente aplica a esta solicitud con prioridad \{priority\}. Enciéndalos en la configuración de radicados o cree un acuerdo de servicio.*
+
+Cuando están encendidos, lees:
+
+*No hay un término legal vigente ni una promesa de servicio que dé el vencimiento de esta solicitud. Configure el término de su tipo de solicitud o la promesa de su prioridad.*
+
+## Elige la semana en que se cuenta el plazo
+
+Un plazo se cuenta en días hábiles, días calendario, horas hábiles, horas calendario o meses, sobre una semana u horario de atención:
+
+- Un **término legal** se cuenta sobre la **Semana de los términos legales** de la configuración. Si la dejas vacía, se cuenta sobre la semana estándar del país: lunes a viernes sin festivos. Si la empresa no puede leer esa semana, se cuenta sobre el horario de atención por defecto.
+- Una **promesa** se cuenta sobre su propio **Horario de atención**. Si no nombra ninguno, se cuenta sobre el horario de atención por defecto de la configuración.
+- Un plazo en días hábiles vence al cierre de un día laborable.
+
+Si el horario no puede contar el plazo (se retiró, no tiene ningún día laborable, o los festivos y cierres no dejan espacio), radicar se rechaza con un mensaje que nombra el problema. Consulta [Preguntas frecuentes](/es/tickets/faq).
+
+## Lo que lees mientras la empresa no puede radicar
+
+- En la bandeja, el texto bajo **Radicar solicitud** aparece para cualquier persona de la empresa, se muestre o no el botón. Dice que la empresa todavía no puede radicar solicitudes y nombra lo que falta con palabras claras, por ejemplo "Falta: el «Responsable por omisión» en la configuración."
+- Cuando guardas la configuración de tickets y la empresa todavía no puede radicar, aparece un mensaje con la misma lista. El guardado se mantiene.
+- La falta de una etapa activa para el estado Recibido es un consejo, no un bloqueo: radicar funciona sin ella, pero los radicados nuevos no pertenecen a ninguna etapa. El consejo aparece en la confirmación del botón del formulario de configuración, no en la bandeja. Dice: *Conviene tener una etapa activa para el estado Recibido; sin ella los radicados nuevos no quedan en ninguna etapa.*
+
+La lista nombra solo lo que seguro impide radicar. Una lista vacía no promete que todo radicado pasará: cada radicado se juzga además con su propio tipo, prioridad y solicitante.
+
+## Configuración opcional
+
+- **Prefijo del número de radicado**: el texto con que empieza cada número, como en PQRSD-000123. Cambiarlo no renumera los radicados ya hechos.
+- **Prioridad por omisión** y **Tipo de solicitud por omisión** para un radicado cuyo autor no elige.
+- **Espera al solicitante**, **Espera máxima**, **Unidad de la espera** y **Al vencer la espera**: si el reloj se detiene mientras la empresa espera al solicitante, cuánto espera, y si el radicado pasa entonces a desistido o a cerrado por falta de respuesta.
+- **Cierre automático de radicados resueltos**: cuánto espera un radicado resuelto la aceptación antes de cerrarse solo.
+
+## Guías relacionadas
+
+<CardGroup cols={2}>
+  <Card title="Radicar una solicitud" icon="file-circle-plus" href="/es/tickets/file-a-request">
+    Tu primer radicado.
+  </Card>
+  <Card title="Cerrar una solicitud" icon="circle-check" href="/es/tickets/close-a-request">
+    El cierre automático y la espera al solicitante.
+  </Card>
+</CardGroup>

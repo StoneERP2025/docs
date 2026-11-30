@@ -1,0 +1,96 @@
+---
+title: "Attend a request"
+description: "Answer, request information, record the requester's reply, reassign, extend the term and resolve a filing."
+icon: "headset"
+---
+
+Open a filing from the **Filings inbox**. The filing form has these tabs: **Information**, **Filing route**, **Conversation**, **Custody** and **Extensions**. The buttons you can press depend on the status of the filing. The system judges every action again, so a button that appears is not a promise that the action will pass.
+
+| Status | Buttons offered |
+| --- | --- |
+| Received, Being worked on | **Resolve filing**, **Request information**, **Reassign filing**, **Extend term** |
+| Returned by the requester | **Resolve filing**, **Take up filing again**, **Request information**, **Reassign filing**, **Extend term** |
+| Waiting for the requester | **Record the requester's answer**, **Declare the withdrawal**, **Reassign filing** |
+| Resolved, waiting for acceptance | **Record acceptance and close**, **Record the return** |
+
+**Request information** is not offered when the company does not wait for the requester (the **Waits for the requester** setting is off). **Declare the withdrawal** is not offered unless the company is set to withdraw filings when the wait runs out. **Extend term** appears while the filing is Received, Being worked on or Returned, runs a legal term and has not been extended yet. Every action opens a dialog where you write the text the action needs.
+
+## Answer the requester
+
+An answer is an entry in the filing's conversation. Use the **Conversation** tab to write an answer (**Answer to the requester**) or an internal note. Nothing is sent: entries are recorded on the filing. See [Notes, answers and channels](/tickets/notes-and-channel).
+
+The first answer to the requester that is not internal sets the date of the first response, once, and moves a Received filing to Being worked on.
+
+## Resolve a filing
+
+**Resolve filing** is available from Received, Being worked on and Returned.
+
+1. Write the answer for the requester.
+2. Choose the diagnosis, the cause of the case: *What was done with the product*, *How the product was set up*, *A fault of the product*, *Something the product does not do yet*, *What the person needs is training* or *It waits on work already scheduled*.
+3. Confirm the **Answer channel (recorded only)** (it starts as the reception channel of the filing).
+
+The filing becomes Resolved, waiting for acceptance. The clock stops and the filing passes to the requester's side. If the settings have an automatic closure term, the filing gets its closing date now. See [Close a request](/tickets/close-a-request).
+
+## Request information
+
+**Request information** asks the requester for what the filing lacks. Write what you ask for.
+
+- The filing becomes Waiting for the requester and the term **stops**.
+- The wait is dated by the shorter of two limits: the company's **Longest wait** and the legal term's own completion term. The company can shorten the legal wait and never lengthen it.
+- With neither limit, the filing waits with no date. Nothing closes it by itself and you cannot declare its withdrawal until the requester answers.
+- A company that does not stop the term while waiting cannot use this action, and the button does not show. To ask the requester for something, write the request as an answer in the **Conversation** tab, or turn on **Waits for the requester** in the ticket settings.
+
+## Record the requester's answer
+
+When the requester answers by a channel other than the portal, use **Record the requester's answer** and write the answer.
+
+- The filing returns to Being worked on, with the same responsible person.
+- The term runs again and the due date recovers the time it was stopped. A business-day term that stops and resumes within one working day does not move.
+- An answer that arrives after the wait date is accepted while the filing still waits.
+
+## Declare the withdrawal
+
+**Declare the withdrawal** closes a waiting filing as Withdrawn by a reasoned decision. Write the decision. It is allowed only when the wait has run out and the company is set to withdraw. A person must declare it when the legal term requires a reasoned decision; the scheduled task never does it for that case.
+
+## Reassign a filing
+
+**Reassign filing** hands a filing to another person or role, or moves it to another stage, from the **Custody** tab. You give a reason: classification, transfer, stage change, escalation or return from an escalation. Other events, such as filing, requesting information, answering, resolving and closing, are recorded by their own action.
+
+- You choose a person or a role of the company. A person must be an active user of the company; a role must be active and not a guest role.
+- Handing a filing to who already holds it, with the same role and stage, is refused.
+- If you change only the stage, the person and role stay.
+- The stage must belong to the status of the filing, except that a Being worked on stage on a Received filing is accepted. The stage selector offers only acceptable stages.
+- A personal filing can only go to a person, or to a role that reads personal filings.
+
+## Extend the term
+
+**Extend term** moves the due date later, once, before it expires.
+
+1. Read the line at the top of the dialog: it tells you when the filing is due and how far you can extend (for example *Due on 12/12/2026 17:00 · You can extend up to 28/12/2026 17:00*). When the extension would not be taken, the line only says when the filing is due (*Due on 12/12/2026 17:00*). The dates are on the clock of the company.
+2. Write the new due date and the reason. The reason is the notice for the requester. It is recorded in the conversation; nothing is sent.
+3. Confirm the **Answer channel (recorded only)**.
+
+Rules:
+
+- The legal term of the filing must allow an extension.
+- A filing can be extended once.
+- The notice must be given before the term expires.
+- The new date must be later than the due date and not beyond the maximum of the legal term, counted with the same week or hours of the filing.
+- A resolved or closed filing cannot be extended.
+
+If the date breaks a rule, the message tells you the dates. See [Frequently asked questions](/tickets/faq).
+
+## A finished filing is frozen
+
+A finished filing cannot be edited, receives no answers from the company or the requester, and its messages cannot change or be deleted. Internal notes still enter. No filing is ever deleted.
+
+## Related guides
+
+<CardGroup cols={2}>
+  <Card title="Close a request" icon="circle-check" href="/tickets/close-a-request">
+    Acceptance, return and automatic closing.
+  </Card>
+  <Card title="Route and traceability" icon="route" href="/tickets/route-and-traceability">
+    See every step the filing took.
+  </Card>
+</CardGroup>

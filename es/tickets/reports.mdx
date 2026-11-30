@@ -1,0 +1,58 @@
+---
+title: "Reportes de tickets"
+description: "Lee la bandeja de radicados y el informe mensual, y entiende cómo se mide el cumplimiento."
+icon: "chart-line"
+---
+
+## La Bandeja de radicados
+
+La **Bandeja de radicados** lista los radicados que puedes leer. Abre con todo radicado que no está finalizado, incluidos los Resueltos en espera de aceptación, para que quien atiende los encuentre y registre la aceptación o la devolución del solicitante. Usa la sección de búsqueda (**Buscar radicados**) y sus filtros para ampliar o acotar la lista. Desde una fila seleccionada, **Ver trazabilidad** abre el historial completo del radicado.
+
+Un filtro que nombra un campo que la bandeja no tiene, que está mal escrito o que compara un valor del tipo equivocado se rechaza con un mensaje que te dice qué revisar. Si el filtro no devuelve nada, lees que no hay radicados que tu usuario pueda consultar con esos filtros.
+
+## El informe mensual
+
+La página **Reporte mensual de tickets** pide una **Fecha de inicio**, una **Fecha de finalización** y el **Cliente**. Pulsa **Ver reporte**. Las fechas son días de tu empresa: el día final se incluye. La página propone hoy como fecha final y rechaza un periodo invertido o incompleto sin abrir el reporte.
+
+El informe le da a una empresa la información que le debe a su cliente cada mes, directo de los datos:
+
+- Un resumen del mes por estado y cuántos se atendieron sobre el total.
+- La tabla del mes, una fila por radicado, con su vencimiento, el plazo prometido para su prioridad, la fecha de la primera atención y la fecha en que pasó al solicitante.
+- Si cada radicado superó su tiempo, medido contra dos relojes (ver abajo).
+- El diagnóstico del mes.
+- El nivel de servicio ponderado del contrato.
+- El acumulado del año a la fecha y los radicados pendientes de periodos anteriores.
+
+### Cómo se mide el cumplimiento
+
+- **El mes se mide al cierre**, nunca el día en que lo lees. Un radicado que estaba vencido y sin responder el último día de agosto queda incumplido en agosto para siempre, aunque lo resuelvas en septiembre. Un ajuste hecho dentro de agosto sí lo mueve.
+- **Dos relojes.** El *cumplimiento contractual* corre contra el vencimiento que la empresa prometió, que una prórroga mueve. El *cumplimiento legal* corre contra el vencimiento original que dio la ley, que ninguna prórroga mueve. La tabla muestra cuál de los dos se incumplió.
+- **Un radicado vencido y sin entregar cuenta como incumplimiento.** El informe no mide solo lo que llegó al cliente.
+- **El puntaje del contrato se calcula sobre lo que se pudo medir.** Una prioridad que nadie radicó no puntúa ni pesa. Una prioridad sin nada vencido ni entregado al cierre tampoco puntúa ni pesa. Una promesa sin peso puntúa cero y sus radicados se reportan igual. El total es un porcentaje de los pesos que participaron, y el informe muestra el peso que participó junto al peso que el contrato pactó.
+- **Un puntaje que falta se dice, no se imprime como 0 %.** Cuando no hay ningún peso vigente, o nada venció ni se entregó, el informe dice por qué.
+
+Con un ejemplo inventado: si el contrato pacta 100 puntos de peso y solo participaron 80 puntos de prioridades, un puntaje de 40 significa el 40 % de los 80 puntos que participaron, sobre 100 pactados.
+
+### Leer el informe
+
+- Si el periodo no tiene radicados: *No hay radicados en el periodo consultado.*
+- Si tiene radicados pero nada se puede puntuar: *El periodo tiene radicados pero todavía no hay cumplimiento que calcular: o el contrato no tiene pesos vigentes, o ningún radicado ha vencido ni se ha entregado. El detalle por prioridad sí está.*
+- Si el periodo es demasiado grande: *El periodo consultado supera las \{max_rows\} filas permitidas. Acote el rango o los filtros.*
+- Si el informe tarda demasiado: *El informe tardó más de lo que el servidor permite y se canceló. Acote el periodo o los filtros y vuelva a intentarlo.*
+
+Lees solo lo que puedes leer. Un solicitante con cuenta de invitado ve el informe de su propio alcance, no el mes de la empresa.
+
+## El informe mensual por calidad
+
+El módulo puede contar volumen y cumplimiento por calidad del solicitante y muestra los radicados sin calidad como *Sin calidad*. El informe mensual impreso todavía no incluye ese capítulo. Consulta [Calidades del solicitante](/es/tickets/requester-capacities).
+
+## Guías relacionadas
+
+<CardGroup cols={2}>
+  <Card title="Recorrido y trazabilidad" icon="route" href="/es/tickets/route-and-traceability">
+    El historial de un radicado.
+  </Card>
+  <Card title="Configura tu mesa de tickets" icon="gear" href="/es/tickets/first-steps">
+    Los pesos y promesas que mide el informe.
+  </Card>
+</CardGroup>

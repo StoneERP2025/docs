@@ -1,0 +1,51 @@
+---
+title: "Route and traceability"
+description: "Read the history of a filing: who did what, when it changed hands and what happened to its term."
+icon: "route"
+---
+
+Every filing keeps its history. You read it in two places that show the same steps: the **Filing route** tab of the filing and the traceability report.
+
+## The Filing route tab
+
+The tab **Filing route** (**Recorrido**) sits right after **Information**. It is hidden while the filing is new and fills as soon as the filing is saved. It refreshes after each action you take on the filing.
+
+Each row is one action. The most recent action comes first. The columns are:
+
+- **Date and time**.
+- **What happened**: the action in words, such as *The request was filed*, *The term is extended*, *The requester accepted the answer and it was closed*.
+- **Done by**.
+- **Passed to**: the side that now holds the filing (**The company** or **The requester**) and, when you may see it, the person who received it.
+- **Stage**.
+- **Filing term**: what happened to the clock: **Starts**, **Halted**, **Resumed**, **Extended** or **Ended**.
+- **New due date**.
+- **Detail**: the text of the entry or note.
+- **Internal**: marks the text that the row shows as internal.
+
+How rows are built:
+
+- **One row per action.** The entry, the custody change and the clock movement of the same action, by the same person at the same moment, show as one row. A clock movement with no author joins the single person who acted at that moment.
+- **Nothing is lost.** If one person makes two entries, two custody changes or two clock movements at the same instant, the steps cannot be told apart from two actions and each stays in its own row. If one moment holds a public entry and an internal note, each stays in its own row.
+- **An extension is one row**: the notice, the clock movement and the new due date.
+- **A requester's reply written directly on the conversation** does not merge with the custody change and clock movement the system writes just after it, so they show as separate rows.
+- **An automatic closing says how it closed**: closed for lack of an answer, withdrawn, or, only when the requester's acceptance is in the row, accepted. It never says *answered*.
+
+## Who sees what
+
+- If you cannot open a filing, the route returns nothing. You read: *We found no such filing among the ones your user may read. Check the number, or ask the company to associate you with the third party you represent.*
+- Notes of a handover or of the clock, the person who received a custody, and internal entries reach only people who can read internal entries of the company. A requester never sees them.
+
+## The traceability report
+
+Press **View traceability** (**Ver trazabilidad**) on the filing, or open the **Filing traceability** page. The page asks for the **Filing number** and **Include internal notes**, and **View report** prints each step. The report reads the same steps as the route, for the same reader. A person without permission to read internal entries never gets them, even if they ask.
+
+## Related guides
+
+<CardGroup cols={2}>
+  <Card title="Reports" icon="chart-line" href="/tickets/reports">
+    The inbox and the monthly report.
+  </Card>
+  <Card title="Notes, answers and channels" icon="comments" href="/tickets/notes-and-channel">
+    What the conversation entries mean.
+  </Card>
+</CardGroup>

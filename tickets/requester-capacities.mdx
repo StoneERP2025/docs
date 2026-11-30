@@ -1,0 +1,53 @@
+---
+title: "Requester capacities"
+description: "The capacity in which a person files a request, and how it chooses the term and the promise."
+icon: "id-badge"
+---
+
+The same person can ask for different things in different roles. A transport company answers a driver with one clock and a vehicle owner with another, and one person can be both. For that reason the **capacity** in which someone files is chosen when they file; the system does not guess it from the person.
+
+<Warning>
+Today the system accepts, validates and reports the capacity, but no screen asks for it. The filing form does not offer it, so filings made from the form carry no capacity. This page describes what is already in place.
+</Warning>
+
+## What a capacity is
+
+A capacity has a short code, a name, whether it is active, and the **role of the third party** it relies on:
+
+- **Driver**, **Customer**, **Supplier**, **Employee**, **Patient**, **Vehicle owner**, **Vehicle holder**: the person must hold that role in your company.
+- **Any third party**: the person must be a registered third party, with any role.
+- **No third party**: for someone who is not registered. The filing carries the name, email and phone instead.
+
+Capacities belong to the industry. They are written once on the template of the industry and every company reads them, adding its own. The standard brings two: *Persona sin vínculo* (no third party) and *Tercero* (any third party). The standard has no capacities for a specific sector.
+
+## What the system checks when a capacity is given
+
+When a filing carries a capacity, the system checks it and refuses the filing with one of these messages if it fails:
+
+- *The capacity sent is not available to your company. Choose an active capacity from your list.*
+- *The capacity \{capacity\} is for someone who is not a registered third party, so the request cannot carry a third party.*
+- *The capacity \{capacity\} needs a third party. Choose the third party or a capacity for someone who is not registered.*
+- *The third party does not hold the role the capacity \{capacity\} asks for.*
+
+A guest who files without a capacity takes the only capacity their third party fits, besides the one open to any third party. If it fits none or several, the filing carries none. A guest may also send a capacity; the same checks apply to it.
+
+## How a capacity chooses the term
+
+A legal term or a service promise can be written for one capacity. A row left empty applies to every capacity. When both exist, the row written for the filing's capacity wins over the one for all. For a promise, the order is third party first, then capacity, then kind of request.
+
+## What exists without a screen
+
+- **Suggest capacities.** For a third party, the system lists the capacities in which they can file, according to the roles your company holds for them. It suggests; it never chooses for the person.
+- **Link a filing to a third party.** A filing made without a registered third party can be linked later to one, changing its capacity. The name, email and phone it was filed with stay and the due date does not change. The system writes an internal note that says who linked it, to which third party, in which capacity and which one it had before. A finished filing cannot be linked, and only a person of the company who may update filings can link; without that permission you read *Your profile cannot update filings, so it cannot link this filing to a third party. Ask an administrator for the permission.* Changing the third party of a filing whose capacity is for someone not registered is refused with the message about that capacity above.
+- **The monthly summary by capacity.** It counts volume and compliance per capacity. Filings with no capacity appear under *Without capacity*. The printed monthly report does not include it yet.
+
+## Related guides
+
+<CardGroup cols={2}>
+  <Card title="File a request" icon="file-circle-plus" href="/tickets/file-a-request">
+    The filing form.
+  </Card>
+  <Card title="Ticket reports" icon="chart-line" href="/tickets/reports">
+    The monthly report.
+  </Card>
+</CardGroup>

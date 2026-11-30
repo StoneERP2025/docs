@@ -1,0 +1,57 @@
+---
+title: "Close a request"
+description: "Record the requester's acceptance or return, and understand when a filing closes by itself."
+icon: "circle-check"
+---
+
+A filing closes in one of four ways: the requester accepts the answer, the closing term of a resolved filing passes, the wait for the requester runs out and the company closes it, or a person declares the withdrawal. Closing is final.
+
+## Record the acceptance
+
+When a filing is Resolved, waiting for acceptance, press **Record acceptance and close** (**Registrar aceptación y cerrar**).
+
+1. Optionally write **Requester's remarks (optional)**. If you want to give another answer without closing, the help of the field sends you to the **Conversation** tab.
+2. Confirm. The dialog asks you to confirm before it records anything. The text names the filing number and says that the requester accepted the answer and that the filing cannot be reopened.
+3. The filing becomes Closed.
+
+If you cancel the confirmation, nothing is sent and the dialog stays open. If you write no remarks, the system records the standard note *Answer accepted.*
+
+The warning is true: no action leaves the Closed status, and an extension is refused on a closed filing.
+
+## Record the return
+
+When the requester does not accept the answer, press **Record the return** (**Registrar devolución**) and write the reason.
+
+- The filing becomes Returned by the requester with observations.
+- The term runs again and the count of returns of the requester goes up by one.
+- The original due date stays fixed from the first resolution, so a later return does not change what the first answer was measured against.
+- You attend the filing again: resolve it, or press **Take up filing again** to move it back to Being worked on.
+
+## Who records acceptance and return
+
+The requester accepts, returns and answers through services that have no screen of their own today. Until a screen exists, the company records the requester's acceptance, return or answer on their behalf with the buttons of the filing. See [Current limits](/tickets/limits).
+
+## Automatic closing
+
+Two settings let the system close filings that nobody moves. A scheduled task checks them about every 15 minutes.
+
+- **Resolved filings.** With a term in **Automatic closure of resolved filings** (with its unit), a resolved filing closes by itself when the requester neither accepts nor returns the answer in time. Returning the filing clears the date; resolving it again sets a new one. If the term cannot be counted, the filing is still resolved and simply has no closing date. Without a term, the filing stays open until the requester acts.
+- **Filings waiting for the requester.** When the wait runs out, the filing closes with the status the company chose in **When the wait runs out**: **Closed for lack of an answer** or **Withdrawn by a reasoned decision**. The conversation receives an entry that says why it closed. A filing whose requester already replied after the wait started is not closed: a person resumes it.
+- **The legal term requires a decision.** When the legal term requires a reasoned decision for withdrawal, the task does not close the filing. A person declares it with **Declare the withdrawal**. A company set to close for lack of an answer closes without a decision even then.
+
+The automatic entries read:
+
+- *Closed automatically: the requester neither accepted nor returned the answer within the time the company gives for it.*
+- *Closed automatically for lack of an answer: the requester did not answer what was requested within the wait.*
+- *Withdrawal declared automatically: the requester did not answer what was requested within the wait.*
+
+## Related guides
+
+<CardGroup cols={2}>
+  <Card title="Attend a request" icon="headset" href="/tickets/attend-a-request">
+    The steps before a filing is resolved.
+  </Card>
+  <Card title="Route and traceability" icon="route" href="/tickets/route-and-traceability">
+    How each closing appears in the route.
+  </Card>
+</CardGroup>
