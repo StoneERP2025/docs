@@ -1,0 +1,57 @@
+---
+title: "Cerrar una solicitud"
+description: "Registra la aceptación o la devolución del solicitante y entiende cuándo un radicado se cierra solo."
+icon: "circle-check"
+---
+
+Un radicado se cierra de una de cuatro formas: el solicitante acepta la respuesta, pasa el plazo de cierre de un radicado resuelto, se agota la espera al solicitante y la empresa lo cierra, o una persona declara el desistimiento. El cierre es definitivo.
+
+## Registrar la aceptación
+
+Cuando un radicado está Resuelto, en espera de aceptación, pulsa **Registrar aceptación y cerrar**.
+
+1. Opcionalmente escribe la **Observación del solicitante (opcional)**. Si quieres dar otra respuesta sin cerrar, la ayuda del campo te envía a la pestaña **Conversación**.
+2. Confirma. El diálogo te pide confirmar antes de registrar nada. El texto nombra el número del radicado y dice que el solicitante aceptó la respuesta y que el radicado no podrá reabrirse.
+3. El radicado pasa a Cerrado.
+
+Si cancelas la confirmación, no se envía nada y el diálogo queda abierto. Si no escribes observación, el sistema registra la nota estándar *Respuesta aceptada.*
+
+La advertencia es cierta: ninguna acción sale del estado Cerrado, y la prórroga se rechaza en un radicado cerrado.
+
+## Registrar la devolución
+
+Cuando el solicitante no acepta la respuesta, pulsa **Registrar devolución** y escribe el motivo.
+
+- El radicado pasa a Devuelto por el solicitante con observaciones.
+- El plazo vuelve a correr y el conteo de devoluciones del solicitante sube en uno.
+- El vencimiento original queda fijo desde la primera resolución, así que una devolución posterior no cambia contra qué se midió la primera respuesta.
+- Atiendes el radicado de nuevo: lo resuelves, o pulsas **Retomar radicado** para pasarlo otra vez a En trámite.
+
+## Quién registra la aceptación y la devolución
+
+El solicitante acepta, devuelve y responde por servicios que hoy no tienen pantalla propia. Mientras no exista una, la empresa registra la aceptación, la devolución o la respuesta del solicitante en su nombre con los botones del radicado. Consulta [Límites actuales](/es/tickets/limits).
+
+## Cierre automático
+
+Dos opciones de la configuración dejan que el sistema cierre radicados que nadie mueve. Una tarea programada las revisa más o menos cada 15 minutos.
+
+- **Radicados resueltos.** Con un plazo en **Cierre automático de radicados resueltos** (con su unidad), un radicado resuelto se cierra solo cuando el solicitante ni acepta ni devuelve la respuesta a tiempo. Devolver el radicado borra la fecha; resolverlo de nuevo fija una nueva. Si el plazo no se puede contar, el radicado igual queda resuelto y solo queda sin fecha de cierre. Sin plazo, el radicado queda abierto hasta que el solicitante actúe.
+- **Radicados en espera del solicitante.** Cuando se agota la espera, el radicado se cierra con el estado que la empresa eligió en **Al vencer la espera**: **Cerrado por falta de respuesta** o **Desistido por decisión motivada**. La conversación recibe una entrada que dice por qué se cerró. Un radicado cuyo solicitante ya respondió después de empezar la espera no se cierra: una persona lo retoma.
+- **El término legal exige una decisión.** Cuando el término legal exige una decisión motivada para el desistimiento, la tarea no cierra el radicado. Una persona lo declara con **Declarar el desistimiento**. Una empresa configurada para cerrar por falta de respuesta cierra sin decisión incluso en ese caso.
+
+Las entradas automáticas dicen:
+
+- *Cierre automático: el solicitante no aceptó ni devolvió la respuesta dentro del plazo que la empresa da para hacerlo.*
+- *Cierre automático por falta de respuesta: el solicitante no respondió lo que se le pidió dentro del plazo de espera.*
+- *Desistimiento declarado automáticamente: el solicitante no respondió lo que se le pidió dentro del plazo de espera.*
+
+## Guías relacionadas
+
+<CardGroup cols={2}>
+  <Card title="Atender una solicitud" icon="headset" href="/es/tickets/attend-a-request">
+    Los pasos antes de resolver un radicado.
+  </Card>
+  <Card title="Recorrido y trazabilidad" icon="route" href="/es/tickets/route-and-traceability">
+    Cómo aparece cada cierre en el recorrido.
+  </Card>
+</CardGroup>

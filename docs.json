@@ -85,6 +85,23 @@
                 ]
               },
               {
+                "group": "Tickets",
+                "pages": [
+                  "tickets/overview",
+                  "tickets/first-steps",
+                  "tickets/file-a-request",
+                  "tickets/attend-a-request",
+                  "tickets/close-a-request",
+                  "tickets/notes-and-channel",
+                  "tickets/route-and-traceability",
+                  "tickets/reports",
+                  "tickets/requester-view",
+                  "tickets/requester-capacities",
+                  "tickets/faq",
+                  "tickets/limits"
+                ]
+              },
+              {
                 "group": "Finance",
                 "pages": [
                   "finance/treasury",
@@ -238,6 +255,23 @@
                   "es/operations/inventory",
                   "es/finance/fixed-assets",
                   "es/operations/insurance-and-legal"
+                ]
+              },
+              {
+                "group": "Tickets (radicados)",
+                "pages": [
+                  "es/tickets/overview",
+                  "es/tickets/first-steps",
+                  "es/tickets/file-a-request",
+                  "es/tickets/attend-a-request",
+                  "es/tickets/close-a-request",
+                  "es/tickets/notes-and-channel",
+                  "es/tickets/route-and-traceability",
+                  "es/tickets/reports",
+                  "es/tickets/requester-view",
+                  "es/tickets/requester-capacities",
+                  "es/tickets/faq",
+                  "es/tickets/limits"
                 ]
               },
               {

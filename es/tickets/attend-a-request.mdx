@@ -1,0 +1,96 @@
+---
+title: "Atender una solicitud"
+description: "Responde, pide información, registra la respuesta del solicitante, reasigna, prorroga el plazo y resuelve un radicado."
+icon: "headset"
+---
+
+Abre un radicado desde la **Bandeja de radicados**. El formulario del radicado tiene estas pestañas: **Información**, **Recorrido**, **Conversación**, **Custodia** y **Prórrogas**. Los botones que puedes pulsar dependen del estado del radicado. El sistema juzga cada acción de nuevo, así que un botón visible no es una promesa de que la acción pasará.
+
+| Estado | Botones ofrecidos |
+| --- | --- |
+| Recibido, En trámite | **Resolver radicado**, **Pedir información**, **Reasignar radicado**, **Prorrogar plazo** |
+| Devuelto por el solicitante | **Resolver radicado**, **Retomar radicado**, **Pedir información**, **Reasignar radicado**, **Prorrogar plazo** |
+| En espera del solicitante | **Registrar respuesta del solicitante**, **Declarar el desistimiento**, **Reasignar radicado** |
+| Resuelto, en espera de aceptación | **Registrar aceptación y cerrar**, **Registrar devolución** |
+
+**Pedir información** no se ofrece cuando la empresa no espera al solicitante (la opción **Espera al solicitante** está apagada). **Declarar el desistimiento** no se ofrece salvo que la empresa esté configurada para declarar desistimientos cuando se agota la espera. **Prorrogar plazo** aparece mientras el radicado está Recibido, En trámite o Devuelto, tiene un término legal y todavía no se ha prorrogado. Cada acción abre un diálogo donde escribes el texto que la acción necesita.
+
+## Responder al solicitante
+
+Una respuesta es una entrada en la conversación del radicado. Usa la pestaña **Conversación** para escribir una respuesta (**Respuesta al solicitante**) o una nota interna. No se envía nada: las entradas quedan registradas en el radicado. Consulta [Notas, respuestas y canales](/es/tickets/notes-and-channel).
+
+La primera respuesta al solicitante que no es interna fecha la primera respuesta, una sola vez, y pasa un radicado Recibido a En trámite.
+
+## Resolver un radicado
+
+**Resolver radicado** está disponible desde Recibido, En trámite y Devuelto.
+
+1. Escribe la respuesta para el solicitante.
+2. Elige el diagnóstico, la causa del caso: *Lo que se hizo con el producto*, *Cómo se configuró el producto*, *Una falla del producto*, *Algo que el producto aún no hace*, *Lo que la persona necesita es capacitación* o *Espera un trabajo ya programado*.
+3. Confirma el **Canal de respuesta (solo queda registrado)** (empieza como el canal de recepción del radicado).
+
+El radicado pasa a Resuelto, en espera de aceptación. El reloj se detiene y el radicado pasa al lado del solicitante. Si la configuración tiene un plazo de cierre automático, el radicado recibe ahora su fecha de cierre. Consulta [Cerrar una solicitud](/es/tickets/close-a-request).
+
+## Pedir información
+
+**Pedir información** le pide al solicitante lo que le falta al radicado. Escribe qué le pides.
+
+- El radicado pasa a En espera del solicitante y el plazo **se detiene**.
+- La espera se fecha con el menor de dos límites: la espera máxima de la empresa y el plazo para completar del propio término legal. La empresa puede acortar la espera legal y nunca alargarla.
+- Sin ninguno de los dos límites, el radicado espera sin fecha. Nada lo cierra solo y no puedes declarar su desistimiento hasta que el solicitante responda.
+- Una empresa que no detiene el plazo mientras espera no puede usar esta acción, y el botón no se muestra. Para pedirle algo al solicitante, escribe el requerimiento como una respuesta en la pestaña **Conversación**, o enciende **Espera al solicitante** en la configuración de tickets.
+
+## Registrar la respuesta del solicitante
+
+Cuando el solicitante responde por un canal distinto al portal, usa **Registrar respuesta del solicitante** y escribe la respuesta.
+
+- El radicado vuelve a En trámite, con el mismo responsable.
+- El plazo vuelve a correr y el vencimiento recupera el tiempo que estuvo detenido. Un plazo en días hábiles que se detiene y se reanuda dentro del mismo día laborable no se mueve.
+- Una respuesta que llega después de la fecha de espera se recibe mientras el radicado siga esperando.
+
+## Declarar el desistimiento
+
+**Declarar el desistimiento** cierra un radicado en espera como Desistido por decisión motivada. Escribe la decisión. Solo se permite cuando la espera se agotó y la empresa está configurada para declarar desistimientos. Una persona debe declararlo cuando el término legal exige una decisión motivada; en ese caso la tarea programada nunca lo hace.
+
+## Reasignar un radicado
+
+**Reasignar radicado** entrega un radicado a otra persona o rol, o lo pasa a otra etapa, desde la pestaña **Custodia**. Indicas un motivo: clasificación, traslado, cambio de etapa, escalamiento o devolución de un escalamiento. Los demás hechos, como radicar, pedir información, responder, resolver y cerrar, los registra su propia acción.
+
+- Eliges una persona o un rol de la empresa. La persona debe ser un usuario activo de la empresa; el rol debe estar activo y no ser un rol de invitados.
+- Entregar un radicado a quien ya lo tiene, con el mismo rol y la misma etapa, se rechaza.
+- Si cambias solo la etapa, la persona y el rol se mantienen.
+- La etapa debe pertenecer al estado del radicado, salvo que una etapa de En trámite sobre un radicado Recibido se acepta. El selector de etapa ofrece solo las aceptables.
+- Un radicado personal solo puede ir a una persona, o a un rol que lea radicados personales.
+
+## Prorrogar el plazo
+
+**Prorrogar plazo** mueve el vencimiento más adelante, una sola vez, antes de que venza.
+
+1. Lee la línea al inicio del diálogo: te dice cuándo vence el radicado y hasta dónde puedes prorrogar (por ejemplo *Vence el 12/12/2026 17:00 · Puedes prorrogar hasta el 28/12/2026 17:00*). Cuando la prórroga no se aceptaría, la línea solo dice cuándo vence el radicado (*Vence el 12/12/2026 17:00*). Las fechas están en el reloj de la empresa.
+2. Escribe el nuevo vencimiento y el motivo. El motivo es el aviso para el solicitante. Queda registrado en la conversación; no se envía nada.
+3. Confirma el **Canal de respuesta (solo queda registrado)**.
+
+Reglas:
+
+- El término legal del radicado debe admitir prórroga.
+- Un radicado se prorroga una sola vez.
+- El aviso debe darse antes de que el plazo venza.
+- La nueva fecha debe ser posterior al vencimiento y no pasar del máximo del término legal, contado con la misma semana u horario del radicado.
+- Un radicado resuelto o cerrado no se prorroga.
+
+Si la fecha incumple una regla, el mensaje te dice las fechas. Consulta [Preguntas frecuentes](/es/tickets/faq).
+
+## Un radicado finalizado queda congelado
+
+Un radicado finalizado no se edita, no recibe respuestas de la empresa ni del solicitante, y sus mensajes no se modifican ni se borran. Las notas internas sí entran. Ningún radicado se elimina.
+
+## Guías relacionadas
+
+<CardGroup cols={2}>
+  <Card title="Cerrar una solicitud" icon="circle-check" href="/es/tickets/close-a-request">
+    Aceptación, devolución y cierre automático.
+  </Card>
+  <Card title="Recorrido y trazabilidad" icon="route" href="/es/tickets/route-and-traceability">
+    Mira cada paso que dio el radicado.
+  </Card>
+</CardGroup>

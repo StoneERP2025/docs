@@ -1,0 +1,58 @@
+---
+title: "Resumen de tickets"
+description: "Qué hace el módulo de tickets, quién lo usa y cómo viaja una solicitud desde que se radica hasta que se cierra."
+icon: "ticket"
+---
+
+El módulo de tickets registra cada solicitud que tu empresa recibe de una persona o de otra empresa, cuenta el tiempo que tiene para responder y conserva el historial completo de quién hizo qué. Sirve con las mismas pantallas a dos tipos de empresa: una organización que debe responder solicitudes bajo la ley colombiana (PQRSD bajo la Ley 1755 de 2015) y una empresa que le promete a sus clientes un tiempo de respuesta y quiere demostrar que lo cumplió.
+
+Cada solicitud se convierte en un **radicado**. El radicado tiene un número, una fecha de vencimiento, un responsable, una conversación y un recorrido que muestra cada paso.
+
+## Dónde encontrarlo
+
+Cuando el módulo está habilitado en tu espacio de trabajo, las páginas aparecen en la sección **Programas**. La **Bandeja de radicados** lista los radicados que puedes leer y **Trazabilidad del radicado** imprime el historial de uno. La configuración, el informe mensual y la consulta del solicitante son páginas que tu empresa ubica en su propio menú **Programas**. El acceso depende de tu rol y tus permisos.
+
+## Quién lo usa
+
+- **Quienes atienden solicitudes** radican, responden, piden información, reasignan, prorrogan y resuelven radicados.
+- **Los administradores** configuran la mesa de tickets: responsable, términos legales, promesas de servicio y horarios de atención. Consulta [Configura tu mesa de tickets](/es/tickets/first-steps).
+- **Los gerentes** leen la bandeja y el informe mensual.
+- **Los solicitantes** son quienes hicieron la solicitud. Son invitados de tu espacio de trabajo y pueden leer sus propios radicados en una página de consulta. Consulta [Qué ve el solicitante](/es/tickets/requester-view).
+
+## La vida de un radicado
+
+Un radicado siempre está en uno de estos estados:
+
+| Estado | Qué significa |
+| --- | --- |
+| **Recibido** | Radicado, todavía nadie ha respondido. |
+| **En trámite** | La empresa lo está atendiendo. La primera respuesta al solicitante pasa un radicado recibido a este estado. |
+| **En espera del solicitante** | La empresa pidió lo que le falta al radicado. El plazo se detiene mientras el solicitante responde. |
+| **Resuelto, en espera de aceptación** | La empresa dio su respuesta y espera que el solicitante la acepte o la devuelva. |
+| **Devuelto por el solicitante con observaciones** | El solicitante no aceptó la respuesta. La empresa lo atiende de nuevo. |
+| **Cerrado** | El solicitante aceptó la respuesta, o pasó el plazo de cierre. |
+| **Desistido por decisión motivada** | El solicitante no respondió a tiempo y una persona declaró el desistimiento. |
+| **Cerrado por falta de respuesta** | El solicitante no respondió a tiempo y la empresa está configurada para cerrar así. |
+
+Los radicados cerrados, desistidos y cerrados por falta de respuesta están finalizados. Un radicado finalizado no se reabre, no se edita y no se elimina. Las notas internas sí se pueden agregar. Consulta [Cerrar una solicitud](/es/tickets/close-a-request).
+
+## Con qué empieza un espacio de trabajo nuevo
+
+Un espacio de trabajo nuevo empieza sin radicados y sin configuración de tickets. Lee del estándar de su industria dos catálogos, sin poder editarlos: los **tipos de solicitud** y los **términos legales** de la Ley 1755. Todo lo demás es de la empresa. La empresa puede copiar el resto del estándar (etapas, promesas de servicio, configuración) con un solo botón. Consulta [Configura tu mesa de tickets](/es/tickets/first-steps).
+
+## Guías relacionadas
+
+<CardGroup cols={2}>
+  <Card title="Configura tu mesa de tickets" icon="gear" href="/es/tickets/first-steps">
+    Trae el estándar de tu industria, nombra un responsable y decide cómo se cuentan los vencimientos.
+  </Card>
+  <Card title="Radicar una solicitud" icon="file-circle-plus" href="/es/tickets/file-a-request">
+    Registra una solicitud nueva y mira qué hace el sistema con ella.
+  </Card>
+  <Card title="Atender una solicitud" icon="headset" href="/es/tickets/attend-a-request">
+    Responder, pedir información, reasignar, prorrogar el plazo y resolver.
+  </Card>
+  <Card title="Límites actuales" icon="triangle-exclamation" href="/es/tickets/limits">
+    Lo que el módulo todavía no hace.
+  </Card>
+</CardGroup>

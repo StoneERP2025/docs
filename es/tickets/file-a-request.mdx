@@ -1,0 +1,64 @@
+---
+title: "Radicar una solicitud"
+description: "Registra una solicitud nueva, identifica quién la hizo y mira qué hace el sistema con ella en el momento de radicarla."
+icon: "file-circle-plus"
+---
+
+Radicas una solicitud desde la **Bandeja de radicados** con **Radicar solicitud**. El formulario abre como un radicado nuevo. Al guardar, el sistema lo radica, lo numera, cuenta su fecha de vencimiento y abre su primera custodia en un solo paso.
+
+Antes de empezar, la empresa debe poder radicar. Consulta [Configura tu mesa de tickets](/es/tickets/first-steps).
+
+## Quién hizo la solicitud
+
+Identifica al solicitante de una de dos formas:
+
+- **Un tercero de la empresa.** Elige el tercero en **Tercero**. El formulario muestra su tipo de documento y su nombre.
+- **Una persona que no está registrada.** Escribe el **nombre** del solicitante y al menos una forma de responderle: un **correo** o un **teléfono**.
+
+Si no eliges ninguna, el formulario te pide elegir el tercero o escribir el nombre con un correo o un teléfono.
+
+Se revisan dos formatos:
+
+- El **correo** debe verse como nombre@dominio.com, sin espacios.
+- El **teléfono** acepta de 7 a 15 dígitos, con un + inicial opcional y espacios, guiones, puntos o paréntesis. No acepta letras.
+
+## Qué llenas
+
+- **Tipo de solicitud**: la clase de solicitud. Elige un tipo activo de tu empresa. Si no eliges ninguno, el radicado toma el tipo por defecto de la configuración; si la configuración tampoco tiene, el radicado se rechaza.
+- **Canal de recepción** (obligatorio): cómo llegó la solicitud. Los canales son WhatsApp, correo electrónico, teléfono, formulario web, portal del solicitante, radicado en persona y correo físico.
+- **Asunto**: obligatorio. Un asunto hecho de espacios se rechaza.
+- **Descripción**, **Sucursal** y **Referencia externa**. La referencia externa acepta hasta 50 caracteres.
+- **Prioridad**: Baja, Media, Alta o Urgente. El formulario abre con la prioridad por defecto de la configuración.
+- **Requiere atención prioritaria**.
+- **Visibilidad**: o bien todo usuario de la empresa lee el radicado, o solo quien lo radicó, quien lo atiende y los roles que la empresa declaró para radicados personales. Si la empresa no declaró ningún rol, un radicado personal lo leen solo el solicitante y quien lo atiende.
+
+## Qué pasa al radicar
+
+- **El radicado recibe un número** del consecutivo de la empresa, como en PQRSD-000123, o solo el número cuando la empresa no tiene prefijo. Un mensaje lo confirma.
+- **Se cuenta el vencimiento.** El sistema usa el término legal o la promesa de servicio que aplica, en la unidad de ese plazo, sobre la semana o el horario de atención que corresponde. Una promesa también fija el vencimiento de la primera respuesta. Consulta [Configura tu mesa de tickets](/es/tickets/first-steps).
+- **El radicado conserva su semana y su unidad.** Editar después el término legal o la promesa no cambia cómo se cuenta un plazo que ya corre.
+- **El radicado se asigna** al responsable por defecto de la configuración, en la primera etapa activa del estado Recibido, y el reloj arranca.
+- **El radicado queda Recibido.** El formulario se vuelve a abrir como el radicado mismo, con sus pestañas.
+
+Si un número ya está tomado, no se radica nada y se te pide intentarlo de nuevo.
+
+## Qué puede detener el radicado
+
+Los rechazos más comunes y qué hacer están en [Preguntas frecuentes](/es/tickets/faq). Incluyen una empresa sin configuración, sin responsable por defecto, sin término legal ni promesa que dé una fecha, y horarios de atención que no pueden contar el plazo.
+
+Un invitado (un solicitante con su propia cuenta) radica bajo su propio tercero, o uno que esté a su alcance.
+
+## Calidad del solicitante
+
+El módulo puede registrar la calidad en que radica el solicitante, como conductor o propietario de vehículo. El formulario de radicación todavía no la pide, así que los radicados hechos desde el formulario no llevan calidad. Consulta [Calidades del solicitante](/es/tickets/requester-capacities).
+
+## Guías relacionadas
+
+<CardGroup cols={2}>
+  <Card title="Atender una solicitud" icon="headset" href="/es/tickets/attend-a-request">
+    Qué hacer con un radicado una vez existe.
+  </Card>
+  <Card title="Preguntas frecuentes" icon="circle-question" href="/es/tickets/faq">
+    Los mensajes exactos que puedes leer y qué hacer.
+  </Card>
+</CardGroup>

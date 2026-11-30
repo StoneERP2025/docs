@@ -1,0 +1,51 @@
+---
+title: "Recorrido y trazabilidad"
+description: "Lee el historial de un radicado: quién hizo qué, cuándo cambió de manos y qué pasó con su plazo."
+icon: "route"
+---
+
+Cada radicado conserva su historial. Lo lees en dos lugares que muestran los mismos pasos: la pestaña **Recorrido** del radicado y el informe de trazabilidad.
+
+## La pestaña Recorrido
+
+La pestaña **Recorrido** queda justo después de **Información**. Está oculta mientras el radicado es nuevo y se llena en cuanto el radicado se guarda. Se actualiza después de cada acción que haces sobre el radicado.
+
+Cada fila es una acción. La acción más reciente va primero. Las columnas son:
+
+- **Fecha y hora**.
+- **Qué pasó**: la acción en palabras, como *Se radicó la solicitud*, *El término se prorroga* o *El solicitante aceptó la respuesta y se cerró*.
+- **Quién lo hizo**.
+- **Pasó a**: el lado que ahora tiene el radicado (**La empresa** o **El solicitante**) y, cuando puedes verlo, la persona que lo recibió.
+- **Etapa**.
+- **Plazo**: qué pasó con el reloj: **Empieza**, **Detenido**, **Se reanuda**, **Prorrogado** o **Terminado**.
+- **Nuevo vencimiento**.
+- **Detalle**: el texto de la entrada o de la nota.
+- **Interno**: marca el texto que la fila muestra como interno.
+
+Cómo se arman las filas:
+
+- **Una fila por acción.** La entrada, el cambio de custodia y el movimiento del reloj de una misma acción, de la misma persona en el mismo momento, salen como una sola fila. Un movimiento del reloj sin autor se une a la única persona que actuó en ese momento.
+- **No se pierde nada.** Si una persona hace dos entradas, dos cambios de custodia o dos movimientos del reloj en el mismo instante, los pasos no se distinguen de dos acciones y cada uno queda en su propia fila. Si un mismo momento tiene una entrada pública y una nota interna, cada una queda en su fila.
+- **Una prórroga es una sola fila**: el aviso, el movimiento del reloj y el nuevo vencimiento.
+- **Una respuesta del solicitante escrita directamente en la conversación** no se une con el cambio de custodia y el movimiento del reloj que el sistema escribe un instante después, así que salen como filas separadas.
+- **Un cierre automático dice cómo se cerró**: cerrado por falta de respuesta, desistido o, solo cuando la aceptación del solicitante está en la fila, aceptado. Nunca dice *respondido*.
+
+## Quién ve qué
+
+- Si no puedes abrir un radicado, el recorrido no devuelve nada. Lees: *No encontramos ese radicado entre los que su usuario puede consultar. Verifique el número, o pídale a la empresa que lo asocie al tercero que representa.*
+- Las notas de una entrega o del reloj, la persona que recibió una custodia y las entradas internas llegan solo a quienes pueden leer las entradas internas de la empresa. Un solicitante nunca las ve.
+
+## El informe de trazabilidad
+
+Pulsa **Ver trazabilidad** en el radicado, o abre la página **Trazabilidad del radicado**. La página pide el **Número de radicado** y **Incluir notas internas**, y **Ver reporte** imprime cada paso. El informe lee los mismos pasos que el recorrido, para el mismo lector. Quien no tiene permiso para leer entradas internas nunca las recibe, aunque las pida.
+
+## Guías relacionadas
+
+<CardGroup cols={2}>
+  <Card title="Reportes de tickets" icon="chart-line" href="/es/tickets/reports">
+    La bandeja y el informe mensual.
+  </Card>
+  <Card title="Notas, respuestas y canales" icon="comments" href="/es/tickets/notes-and-channel">
+    Qué significan las entradas de la conversación.
+  </Card>
+</CardGroup>

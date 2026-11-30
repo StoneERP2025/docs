@@ -1,0 +1,101 @@
+---
+title: "Set up your ticket desk"
+description: "Bring your industry standard, name a responsible person, and decide how due dates are counted before you file the first request."
+icon: "gear"
+---
+
+A company cannot file requests until its ticket desk has four things: ticket settings, a person responsible by default, a way to date every filing, and a week or attention hours to count that date on. The fastest way to get most of them is to bring the standard of your industry.
+
+## Bring my industry standard
+
+The button **Bring my industry standard** (**Traer estándar de mi industria**) copies the standard of your industry as rows your company owns and can edit. You find it in two places:
+
+- In the ticket settings form, in the **Industry standard** section.
+- In the **Filings inbox**, next to **File a request**. It shows only to a person who may write the standard, and only while the company has no ticket settings yet.
+
+The button works in two steps, so nothing is written without your confirmation:
+
+<Steps>
+  <Step title="Preview">
+    The button runs the copy as a preview and shows what it would do, for example how many rows would be copied and how many the company already holds. It also lists what the company would still lack to file.
+  </Step>
+  <Step title="Confirm">
+    If you answer **Yes** to *Do you want to bring it?*, the copy runs for real and a message tells you what was copied. If you answer **No**, nothing is written. If there is nothing new to copy, no question appears: you only read the message.
+  </Step>
+</Steps>
+
+What the copy brings:
+
+- The **ticket settings**.
+- The **stages** (by default, named in Spanish: *Recibido*, *En trámite*, *Esperando al solicitante*, *Resuelto*, *Cerrado*).
+- The **service promises** without a client.
+- The **notification rules** and **agent rules** of the standard. They are copied as data only: nothing sends a message and no agent answers. See [Current limits](/tickets/limits).
+
+Rules you can rely on:
+
+- **It never copies the same row twice.** Running the button again copies only what is new, even if you renamed a row.
+- **It skips a stage when the company, or a template nearer to it, already has an active stage for the same status**, whatever its name.
+- **It never copies the responsible person, the filing counter, the number prefix or the fallback role of an agent rule.** Those belong to your company.
+- **If the company already has ticket settings**, the copy keeps every value and only completes the default kind of request when it was empty and the kind is one the company can use. It never changes a value you set, and never changes a yes-or-no option.
+- **A copied notification whose message template your company cannot read, and a copied agent rule whose agent your company cannot use, arrive switched off.**
+
+To bring the whole standard you need permission to create the settings, stages, service promises, notification rules and agent rules, and to change the settings. An administrator has it. A guest cannot use the button. Without permission you read a message that names the area you cannot write and asks you to request the permission from an administrator.
+
+## Name a responsible person
+
+The system refuses to file when the settings have no default responsible, because a filing must never be born without someone to attend it. In the ticket settings, choose the **Default assignee**. Nothing can be filed while it is empty. This is the only item the copy leaves for you.
+
+## Decide how due dates are counted
+
+Every filing needs a due date, and the date comes from one of two sources:
+
+- A **legal term**: the term the law sets for the kind of request (Law 1755 for petitions, for example). The company turns this source on with **Uses legal terms** in the settings.
+- A **service promise** (**Service Level Promise**): a term the company promises for a priority, optionally for one client, one kind of request or one requester capacity.
+
+When legal terms are on and the kind of request has one in force, the legal term dates the filing. Otherwise the system uses the promise of the filing's priority; the most specific promise wins (client first, then capacity, then kind of request). A promise also dates the first answer; a legal term does not.
+
+**Copy the standard promises**, on the service promise screen, copies in one step, without a preview or a confirmation, the standard promises of your industry that your company does not hold yet, counting a copy you later narrowed to a client as held. A message tells you how many were copied. It needs permission to create service promises: without it you read a message that names the area you cannot write and asks you to request the permission from an administrator. A guest cannot use it. You can also bring the whole standard with the main button.
+
+If the company has no way to date a filing, filing is refused. When legal terms are off, the message names the priority and tells you what to do:
+
+*The company does not use legal terms and no service agreement in force applies to this request with \{priority\} priority. Turn them on in the filing settings or create a service agreement.*
+
+When legal terms are on, you read:
+
+*There is no legal term in force nor a service promise that gives this request its due date. Set the term of its kind of request or the promise of its priority.*
+
+## Choose the week the term is counted on
+
+A term is counted in business days, calendar days, business hours, calendar hours or months, on a week or attention hours:
+
+- A **legal term** counts on the **Week of the legal terms** of the settings. If you leave it empty, it counts on the standard week of the country: Monday to Friday without public holidays. If the company cannot read that week, it counts on the default attention hours.
+- A **promise** counts on its own **Attention hours**. If it names none, it counts on the default attention hours of the settings.
+- A term in business days ends at the close of a working day.
+
+If the hours cannot count the term (they were retired, they have no working day, or holidays and closures leave no room), filing is refused with a message that names the problem. See [Frequently asked questions](/tickets/faq).
+
+## What you read while the company cannot file
+
+- In the inbox, the guidance under **File a request** appears for anyone in the company, whether or not the button shows. It says that the company cannot file requests yet and names what is missing in plain words, for example "Missing: the Default assignee in the settings."
+- When you save the ticket settings and the company still cannot file, a message with the same list appears. The save stands.
+- A missing active stage for the Received status is advice, not a block: filing works without it, but new filings then belong to no stage. The advice shows in the confirmation of the button on the settings form, not in the inbox. It reads: *It is advisable to have an active stage for the Received status; without it new filings sit in no stage.*
+
+The list names only what surely prevents filing. A clean list does not promise that every filing will pass: each filing is still judged with its own kind, priority and requester.
+
+## Optional settings
+
+- **Filing number prefix**: the text every number starts with, as in PQRSD-000123. Changing it does not renumber filings already made.
+- **Default priority** and **Default request type** for a filing whose author does not choose.
+- **Waits for the requester**, **Longest wait**, **Wait unit** and **When the wait runs out**: whether the clock stops while the company waits for the requester, how long it waits, and whether the filing then becomes withdrawn or closed for lack of an answer.
+- **Automatic closure of resolved filings**: how long a resolved filing waits for acceptance before it closes by itself.
+
+## Related guides
+
+<CardGroup cols={2}>
+  <Card title="File a request" icon="file-circle-plus" href="/tickets/file-a-request">
+    Your first filing.
+  </Card>
+  <Card title="Close a request" icon="circle-check" href="/tickets/close-a-request">
+    Automatic closing and the wait for the requester.
+  </Card>
+</CardGroup>

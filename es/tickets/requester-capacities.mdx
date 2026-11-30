@@ -1,0 +1,53 @@
+---
+title: "Calidades del solicitante"
+description: "La calidad en que una persona radica una solicitud y cómo elige el plazo y la promesa."
+icon: "id-badge"
+---
+
+Una misma persona puede pedir cosas distintas en roles distintos. Una transportadora le contesta a un conductor con un reloj y a un propietario de vehículo con otro, y la misma persona puede ser las dos cosas. Por eso la **calidad** en que alguien radica se elige al radicar; el sistema no la adivina de la persona.
+
+<Warning>
+Hoy el sistema acepta, valida y reporta la calidad, pero ninguna pantalla la pide. El formulario de radicación no la ofrece, así que los radicados hechos desde el formulario no llevan calidad. Esta página describe lo que ya existe.
+</Warning>
+
+## Qué es una calidad
+
+Una calidad tiene un código corto, un nombre, si está activa y el **rol del tercero** en que se apoya:
+
+- **Conductor**, **Cliente**, **Proveedor**, **Empleado**, **Paciente**, **Propietario del vehículo**, **Tenedor del vehículo**: la persona debe tener ese rol en tu empresa.
+- **Cualquier tercero**: la persona debe ser un tercero registrado, con cualquier rol.
+- **Sin tercero**: para quien no está registrado. El radicado lleva en su lugar el nombre, el correo y el teléfono.
+
+Las calidades pertenecen a la industria. Se escriben una vez en la plantilla de la industria y cada empresa las lee, sumando las suyas. El estándar trae dos: *Persona sin vínculo* (sin tercero) y *Tercero* (cualquier tercero). El estándar no trae calidades de un sector específico.
+
+## Qué revisa el sistema cuando se da una calidad
+
+Cuando un radicado lleva una calidad, el sistema la revisa y rechaza el radicado con uno de estos mensajes si falla:
+
+- *La calidad indicada no está disponible para su empresa. Escoja una calidad activa de su lista.*
+- *La calidad \{capacity\} es para quien no es un tercero registrado, así que la solicitud no puede llevar un tercero.*
+- *La calidad \{capacity\} exige un tercero. Escoja el tercero o una calidad para quien no está registrado.*
+- *El tercero no tiene el rol que pide la calidad \{capacity\}.*
+
+Un invitado que radica sin calidad toma la única calidad que su tercero cumple, además de la abierta a cualquier tercero. Si no cumple ninguna o cumple varias, el radicado no lleva calidad. Un invitado también puede enviar una calidad; se le aplican las mismas validaciones.
+
+## Cómo una calidad elige el plazo
+
+Un término legal o una promesa de servicio se pueden escribir para una calidad. Una fila sin calidad aplica a todas. Cuando existen las dos, gana la fila escrita para la calidad del radicado sobre la de todas. Para una promesa, el orden es primero el tercero, luego la calidad y luego el tipo de solicitud.
+
+## Qué existe sin pantalla
+
+- **Sugerir calidades.** Para un tercero, el sistema lista las calidades en que puede radicar, según los roles que tu empresa le guarda. Sugiere; nunca elige por la persona.
+- **Ligar un radicado a un tercero.** Un radicado hecho sin tercero registrado se puede ligar después a uno, cambiando su calidad. El nombre, el correo y el teléfono con que se radicó se conservan y el vencimiento no cambia. El sistema escribe una nota interna que dice quién lo ligó, a qué tercero, en qué calidad y cuál tenía antes. Un radicado finalizado no se liga, y solo puede ligar una persona de la empresa que pueda modificar radicados; sin ese permiso lees *Su perfil no puede modificar radicados, así que no puede vincular este radicado a un tercero. Pida el permiso a un administrador.* Cambiar el tercero de un radicado cuya calidad es para quien no está registrado se rechaza con el mensaje de esa calidad que aparece arriba.
+- **El resumen mensual por calidad.** Cuenta volumen y cumplimiento por calidad. Los radicados sin calidad salen bajo *Sin calidad*. El informe mensual impreso todavía no lo incluye.
+
+## Guías relacionadas
+
+<CardGroup cols={2}>
+  <Card title="Radicar una solicitud" icon="file-circle-plus" href="/es/tickets/file-a-request">
+    El formulario de radicación.
+  </Card>
+  <Card title="Reportes de tickets" icon="chart-line" href="/es/tickets/reports">
+    El informe mensual.
+  </Card>
+</CardGroup>
