@@ -8,7 +8,7 @@ Verify the configuration before invoicing, and review the document after saving 
 
 ## Tax simulator
 
-The **Tax simulator** (**Simulador fiscal**) settles an operation without saving any document. Use it to test:
+The **Tax simulator** (**Simulador fiscal**) settles an operation without saving any document. Open it from **ERP → Accounting → Taxes → Tax simulator**. Every workspace has it. Use it to test:
 
 - A new stakeholder, before selling to them or buying from them.
 - A product type you just classified.
@@ -16,6 +16,16 @@ The **Tax simulator** (**Simulador fiscal**) settles an operation without saving
 - A new municipality in the line location.
 
 Write the operation as you would write it in the document: stakeholder, product, amount, operation date, and line location. The simulator shows the same results the document will show: each tax with its base, rate, and amount, and the ones that did not apply with their reason.
+
+How to use it:
+
+1. Click **New**.
+2. In **Document**, choose **Purchase** or **Sale**, the date, the stakeholder, and the **Zone** (the city).
+3. In **Line**, choose a product, or only the tax category, then the quantity and the value. To test a special case, choose a **Product fact**, type its value (Yes or No for a yes/no fact), and click **Add fact**. The price of the line goes in **Value**, not in the fact's value.
+4. Click **Add line**, then **Simulate**.
+5. Read **Result**: the tax summary, the taxes by line with the rule that settled each one, and **Excluded taxes** with the reason each rule did not apply.
+
+Your company's and the stakeholder's data come from their Tax profiles, so complete the profiles first and simulate afterwards.
 
 ## The line location decides the municipality
 
@@ -52,7 +62,7 @@ Always start with the **not applied** grid: the reason is written there.
 |---|---|---|
 | The document settles no tax | The product type has no tax category | Classify the product type |
 | It settles VAT but withholds nothing | Your company is not listed as a withholding agent, or the supplier is a self-withholder or in the Simple regime | Check both tax profiles |
-| VAT comes out as cost and not as deductible | Your company is not listed as VAT responsible, or the product is marked as fixed asset or own consumption | Complete your company's profile or check the product |
+| VAT comes out as cost and not as deductible | Your company is not listed as VAT responsible, or the product is marked as fixed asset or non-deductible VAT | Complete your company's profile or check the product |
 | It withholds at the highest rate | Nobody answered whether the supplier files income tax | Answer the supplier's **Files income tax** |
 | It withholds too little on small documents, or does not withhold | The base did not reach the minimum in UVT | Nothing: the reason carries both figures |
 | On a sale, income withholding or ReteICA does not come out | The customer is not a withholding agent, or is not a ReteICA agent in the line's municipality | Check the customer's Tax profile |

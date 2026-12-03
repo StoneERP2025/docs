@@ -59,6 +59,7 @@ Son Sí/No y no llevan zona. Lo normal es que salgan solos del RUT, de la casill
 | `agente_retenedor_iva` | Es agente de retención de IVA | 23 | Sin valor por defecto |
 | `regimen_simple` | Está en el Régimen Simple | 47 | No |
 | `regimen_tributario_especial` | Es ESAL, fundación o cooperativa en régimen especial | 04 | No |
+| `responsable_inc` | Cobra el impuesto nacional al consumo (INC), por ejemplo un restaurante o un bar | 33 | Sin valor por defecto |
 
 ### Datos generales
 
@@ -107,7 +108,9 @@ En la ficha de tu propia empresa salen cuatro filas más, que tu empresa contest
 | Grupo de autorretención | Sale solo del CIIU principal. Decide si tu empresa está en un grupo de autorretención y a qué tarifa |
 | Opera bajo franquicia | Lo contesta tu empresa |
 | Productor o importador | Lo contesta tu empresa |
-| Responsable de INC | Lo contesta tu empresa si es responsable del impuesto nacional al consumo |
+| Presta servicios de salud excluidos de IVA | Tu empresa contesta Sí si presta servicios de salud humana (una clínica, un centro médico). Con Sí, los bienes de los tipos marcados **Se entrega dentro del servicio de salud** se venden sin IVA. Consulta [Bienes que se entregan dentro de un servicio de salud](/es/finance/tax-products#bienes-que-se-entregan-dentro-de-un-servicio-de-salud) |
+
+La responsabilidad de INC es una fila del RUT como las demás: la de tu empresa sale de su propio RUT, y la de un proveedor, del suyo. Una compra a un restaurante o un bar lleva INC cuando el proveedor es responsable de INC y no está en el Régimen Simple.
 
 Para tu propia empresa, las responsabilidades que importan más son las del RUT y las del municipio. Consulta [Casos según el tamaño de la empresa](/es/finance/tax-company-size-cases).
 
