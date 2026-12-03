@@ -59,6 +59,7 @@ These are Yes/No and carry no zone. They normally come out on their own from the
 | `agente_retenedor_iva` | They are a VAT withholding agent | 23 | No default |
 | `regimen_simple` | They are in the Simple regime | 47 | No |
 | `regimen_tributario_especial` | They are a nonprofit, foundation, or cooperative in the special regime | 04 | No |
+| `responsable_inc` | They charge the national consumption tax (INC), for example a restaurant or a bar | 33 | No default |
 
 ### General data
 
@@ -107,7 +108,9 @@ In your own company's record, four more rows show up, which your company answers
 | Self-withholding group | Comes from the principal CIIU. It decides whether your company is in a self-withholding group and at what rate |
 | Operates under a franchise | Your company answers it |
 | Producer or importer | Your company answers it |
-| INC responsible | Your company answers it if it is responsible for the national consumption tax |
+| Provides health services excluded from VAT | Your company answers Yes if it provides human health services (a clinic, a medical center). With Yes, the goods of the types marked **Delivered within the health service** are sold without VAT. See [Goods delivered within a health service](/finance/tax-products#goods-delivered-within-a-health-service) |
+
+INC responsibility is a RUT row like the others: your company's comes from its own RUT, and a supplier's from theirs. A purchase from a restaurant or bar carries INC when the supplier is INC responsible and not in the Simple regime.
 
 For your own company, the responsibilities that matter most are the RUT ones and the municipality ones. See [Cases by company size](/finance/tax-company-size-cases).
 

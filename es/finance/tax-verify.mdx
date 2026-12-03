@@ -1,6 +1,6 @@
 ---
 title: "Verificar los impuestos"
-description: "Cómo probar una operación con la Simulador fiscal, qué datos pueden faltar y qué revisar cuando un impuesto no salió."
+description: "Cómo probar una operación con el Simulador fiscal, qué datos pueden faltar y qué revisar cuando un impuesto no salió."
 icon: "magnifying-glass"
 ---
 
@@ -8,7 +8,7 @@ Verifica la configuración antes de facturar, y revisa el documento después de 
 
 ## Simulador fiscal
 
-El **Simulador fiscal** liquida una operación sin guardar ningún documento. Úsalo para probar:
+El **Simulador fiscal** liquida una operación sin guardar ningún documento. Ábrelo en **ERP → Contabilidad → Impuestos → Simulador fiscal**. Todos los espacios de trabajo lo tienen. Úsalo para probar:
 
 - Un tercero nuevo, antes de venderle o comprarle.
 - Un tipo de producto recién clasificado.
@@ -16,6 +16,16 @@ El **Simulador fiscal** liquida una operación sin guardar ningún documento. Ú
 - Un municipio nuevo en la ubicación del renglón.
 
 Escribe la operación como la escribirías en el documento: tercero, producto, valor, fecha de operación y ubicación del renglón. El simulador muestra los mismos resultados que mostrará el documento: cada impuesto con su base, tarifa y valor, y los que no aplicaron con su motivo.
+
+Cómo se usa:
+
+1. Pulsa **Nuevo**.
+2. En **Documento**, elige **Compra** o **Venta**, la fecha, el tercero y la **Zona** (la ciudad).
+3. En **Línea**, elige un producto, o solo la categoría fiscal, y luego la cantidad y el valor. Para probar un caso especial, elige un **Hecho del producto**, escribe su valor (Sí o No en un hecho de sí o no) y pulsa **Agregar hecho**. El precio de la línea va en **Valor**, no en el valor del hecho.
+4. Pulsa **Agregar línea** y después **Simular**.
+5. Lee el **Resultado**: el resumen de impuestos, los impuestos por línea con la regla que liquidó cada uno, y los **Impuestos excluidos** con el motivo por el que cada regla no aplicó.
+
+Los datos de tu empresa y del tercero salen de sus Perfiles fiscales, así que primero completa los perfiles y después simula.
 
 ## La ubicación del renglón decide el municipio
 
@@ -52,7 +62,7 @@ Empieza siempre por la grilla de **no aplicados**: ahí está escrito el motivo.
 |---|---|---|
 | El documento no liquida ningún impuesto | El tipo de producto no tiene categoría fiscal | Clasifica el tipo de producto |
 | Liquida IVA pero no retiene nada | Tu empresa no figura como agente de retención, o el proveedor es autorretenedor o del Régimen Simple | Revisa los dos perfiles fiscales |
-| El IVA sale como costo y no como descontable | Tu empresa no figura como responsable de IVA, o el producto está marcado como activo fijo o consumo propio | Completa el perfil de tu empresa o revisa el producto |
+| El IVA sale como costo y no como descontable | Tu empresa no figura como responsable de IVA, o el producto está marcado como activo fijo o IVA no descontable | Completa el perfil de tu empresa o revisa el producto |
 | Retiene a la tarifa más alta | Nadie contestó si el proveedor declara renta | Contesta **Declarante de renta** del proveedor |
 | Retiene de menos en documentos pequeños, o no retiene | La base no alcanzó el mínimo en UVT | Nada: el motivo trae las dos cifras |
 | En una venta no sale la retención en la fuente ni el ReteICA | El cliente no es agente de retención, o no es agente de ReteICA en el municipio del renglón | Revisa el Perfil fiscal del cliente |

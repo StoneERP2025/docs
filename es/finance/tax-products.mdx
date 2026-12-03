@@ -19,8 +19,10 @@ Abre **Inventario → Tipos de producto**.
 | **Categoría fiscal** (de IVA) | Qué IVA o impuesto al consumo causa lo que compras o vendes | Sí |
 | **Categoría de retención** | Qué retención en la fuente aplica | Sí |
 | **Cuentas de devolución** | Las cuentas de devolución en ventas, de costo y de inventario del tipo. Si faltan, la devolución te avisa cuál falta | Para poder devolver |
-| **Activo fijo** | En una compra, el IVA va al costo del activo | No |
-| **Consumo propio** | En una compra, el IVA va al gasto | No |
+| **Activo fijo** | En una compra, el IVA va al costo del activo. Solo un tipo de servicio puede ser activo fijo | No |
+| **IVA no descontable (mayor valor del gasto)** | En una compra, el IVA va al costo y no se descuenta | No |
+| **Cuenta de IVA mayor valor** | La cuenta que recibe el IVA no descontado de un tipo de servicio marcado como activo fijo o IVA no descontable. Un tipo de bien deja ese IVA en el costo del bien | Cuando el tipo es un servicio con una de esas marcas |
+| **Se entrega dentro del servicio de salud** | Solo para prestadores de servicios de salud. La venta de estos bienes no lleva IVA. Consulta [Bienes que se entregan dentro de un servicio de salud](#bienes-que-se-entregan-dentro-de-un-servicio-de-salud) | No |
 | **CIIU de venta** | La actividad económica con la que se venden estos productos. Ofrece solo los CIIU vivos de tu empresa, o de tu persona si eres persona natural | No |
 | **Actividad ICA de compra** | La actividad con la que se compra el producto, para el ReteICA. Es un selector sobre la tabla de actividades de los municipios | No |
 
@@ -34,7 +36,7 @@ Elige por **lo que es** lo que compras o vendes, no por la cuenta contable a la 
 | Bien o servicio de tarifa reducida | Gravado a la tarifa del 5 por ciento | IVA 5 % |
 | Bien exento | Exento de IVA | IVA 0 %, con derecho a descuento |
 | Bien excluido | Excluido de IVA | Sin IVA |
-| Restaurante, cafetería o bar | Restaurante, cafetería, bar | Impuesto al consumo 8 % |
+| Restaurante, cafetería o bar | Restaurante, cafetería, bar | Impuesto al consumo 8 %. En una venta, tu empresa lo cobra si es responsable de INC. En una compra, va al costo cuando el proveedor es responsable de INC |
 
 ### Categoría de retención
 
@@ -56,9 +58,34 @@ Algunos ejemplos, con la UVT de 2026:
 **Ingresos para terceros** es para lo que cobras en nombre de otro y no es ingreso tuyo. Con esta categoría no se liquida nunca ICA ni ReteICA.
 </Note>
 
-### Activo fijo y consumo propio
+### Activo fijo e IVA no descontable
 
-**Activo fijo** y **Consumo propio** son excluyentes: un tipo no puede ser los dos. Cada uno se contesta con Sí o No. En una compra, el IVA que no se descuenta va al costo del activo si es activo fijo, y al gasto si es consumo propio.
+**Activo fijo** e **IVA no descontable** son excluyentes: un tipo no puede ser los dos. Cada uno se contesta con Sí o No.
+
+- **Activo fijo** solo se puede marcar en un tipo de servicio. Un tipo de bien es inventario y nunca es activo fijo.
+- En una compra, el IVA que no se descuenta va al costo. En un tipo de bien se queda en el costo del bien. En un tipo de servicio va a la **Cuenta de IVA mayor valor** del tipo.
+
+### Bienes que se entregan dentro de un servicio de salud
+
+Un prestador de servicios de salud (una clínica, un centro médico) entrega a sus pacientes medicamentos, insumos y otros bienes gravados como parte del servicio de salud. El servicio de salud está excluido de IVA, y el bien que se entrega dentro de él sigue al servicio: esa venta no lleva IVA. Un bien que el prestador vende suelto, por fuera del servicio, conserva su IVA.
+
+Para configurarlo:
+
+1. En el [Perfil fiscal](/es/finance/tax-fiscal-profile#tu-propia-empresa) de tu empresa, contesta **Presta servicios de salud excluidos de IVA** con Sí.
+2. En cada tipo de producto que entregas dentro del servicio, marca **Se entrega dentro del servicio de salud**. El campo solo aparece en los espacios de trabajo de la industria de salud.
+3. Deja los bienes que también vendes sueltos en un tipo **sin** la marca.
+
+Qué cambia y qué no:
+
+| Operación | Resultado |
+|---|---|
+| Venta de un bien gravado (19 % o 5 %) de un tipo marcado, por una empresa que contestó Sí | Sin IVA |
+| La misma venta, por una empresa que no contestó Sí | IVA como siempre |
+| Venta de un bien de un tipo sin la marca | IVA como siempre |
+| Venta de un servicio gravado, aunque sea de un prestador de salud | IVA como siempre |
+| Compra de un bien de un tipo marcado | No cambia. El IVA sigue descontable, o va al costo si el tipo también tiene **IVA no descontable** |
+
+Si el IVA de la compra de esos bienes va al costo o se prorratea es una decisión de tu contador. El punto de venta toma la marca del tipo de producto.
 
 ### CIIU de venta
 
@@ -71,10 +98,10 @@ Un producto hereda lo del tipo. En el bloque **Ficha fiscal** del producto, tabl
 | Atributo | Para qué |
 |---|---|
 | Activo fijo | El producto se compra como activo fijo aunque su tipo no lo sea |
-| Consumo propio | El producto se compra para consumo propio aunque su tipo no lo sea |
+| IVA no descontable | El IVA de la compra del producto va al costo aunque su tipo no lo diga |
 | Grupo de actividad ICA | La actividad con la que se liquida el ICA y el ReteICA de este producto |
 
-Lo que pongas en la ficha prevalece sobre el tipo **para ese producto**, y los demás productos del tipo no cambian. También son excluyentes: no puedes marcar activo fijo y consumo propio a la vez.
+Lo que pongas en la ficha prevalece sobre el tipo **para ese producto**, y los demás productos del tipo no cambian. También son excluyentes: no puedes marcar activo fijo e IVA no descontable a la vez.
 
 ## Cargue masivo
 

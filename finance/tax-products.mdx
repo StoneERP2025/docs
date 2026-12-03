@@ -19,8 +19,10 @@ Open **Inventory → Product types**.
 | **Tax category** (VAT) | Which VAT or consumption tax what you buy or sell causes | Yes |
 | **Withholding category** | Which income withholding applies | Yes |
 | **Return accounts** | The sales return, cost, and inventory accounts of the type. If they are missing, the return tells you which one | To be able to return |
-| **Fixed asset** | On a purchase, the VAT goes to the asset's cost | No |
-| **Own consumption** | On a purchase, the VAT goes to expense | No |
+| **Fixed asset** | On a purchase, the VAT goes to the asset's cost. Only a service type can be a fixed asset | No |
+| **Non-deductible VAT (higher value of the expense)** | On a purchase, the VAT goes to cost and is not deducted | No |
+| **Higher-value VAT account** | The account that receives the non-deducted VAT of a service type marked as fixed asset or non-deductible VAT. A goods type keeps that VAT in the cost of the goods | When the type is a service with one of those marks |
+| **Delivered within the health service** | Only for health service providers. The sale of these goods carries no VAT. See [Goods delivered within a health service](#goods-delivered-within-a-health-service) | No |
 | **Sales CIIU** | The economic activity under which these products are sold. It offers only your company's live CIIU, or your own person's if you are a natural person | No |
 | **Purchase ICA activity** | The activity under which the product is bought, for ReteICA. It is a selector over the municipalities' activity table | No |
 
@@ -34,7 +36,7 @@ Choose by **what** you buy or sell is, not by the accounting account you post it
 | A reduced-rate good or service | Taxed at the 5 percent rate | VAT 5 % |
 | An exempt good | VAT exempt | VAT 0 %, with the right to deduct |
 | An excluded good | VAT excluded | No VAT |
-| Restaurant, cafeteria, or bar | Restaurant, cafeteria, bar | Consumption tax 8 % |
+| Restaurant, cafeteria, or bar | Restaurant, cafeteria, bar | Consumption tax 8 %. On a sale, your company charges it if it is INC responsible. On a purchase, it goes to cost when the supplier is INC responsible |
 
 ### Withholding category
 
@@ -56,9 +58,34 @@ Some examples, with the 2026 UVT:
 **Income for third parties** is for what you collect on behalf of someone else and is not your income. With this category, ICA and ReteICA are never settled.
 </Note>
 
-### Fixed asset and own consumption
+### Fixed asset and non-deductible VAT
 
-**Fixed asset** and **Own consumption** are mutually exclusive: a type cannot be both. Each one is answered Yes or No. On a purchase, the VAT that is not deducted goes to the asset's cost if it is a fixed asset, and to expense if it is own consumption.
+**Fixed asset** and **Non-deductible VAT** are mutually exclusive: a type cannot be both. Each one is answered Yes or No.
+
+- **Fixed asset** can only be marked on a service type. A goods type is inventory and is never a fixed asset.
+- On a purchase, the VAT that is not deducted goes to cost. For a goods type it stays in the cost of the goods. For a service type it goes to the **Higher-value VAT account** of the type.
+
+### Goods delivered within a health service
+
+A health service provider (a clinic, a medical center) delivers medicines, supplies, and other taxable goods to its patients as part of the health service. The health service is excluded from VAT, and a good delivered within it follows the service: that sale carries no VAT. A good the provider sells on its own, outside the service, keeps its own VAT.
+
+To set it up:
+
+1. In your company's [Tax profile](/finance/tax-fiscal-profile#your-own-company), answer **Provides health services excluded from VAT** with Yes.
+2. In each product type that you deliver within the service, mark **Delivered within the health service**. The field appears only for workspaces of the health industry.
+3. Keep the goods you also sell on their own in a type **without** the mark.
+
+What changes and what does not:
+
+| Operation | Result |
+|---|---|
+| Sale of a taxed good (19 % or 5 %) of a marked type, by a company that answered Yes | No VAT |
+| The same sale by a company that did not answer Yes | VAT as usual |
+| Sale of a good of a type without the mark | VAT as usual |
+| Sale of a taxed service, even by a health provider | VAT as usual |
+| Purchase of a good of a marked type | No change. The VAT stays deductible, or goes to cost if the type also has **Non-deductible VAT** |
+
+Whether the purchase VAT of those goods goes to cost or is prorated is your accountant's decision. The point of sale takes the mark from the product type.
 
 ### Sales CIIU
 
@@ -71,10 +98,10 @@ A product inherits from its type. In the product's **Fiscal sheet** (Ficha fisca
 | Attribute | What for |
 |---|---|
 | Fixed asset | The product is bought as a fixed asset even if its type is not |
-| Own consumption | The product is bought for own consumption even if its type is not |
+| Non-deductible VAT | The product's purchase VAT goes to cost even if its type does not say so |
 | ICA activity group | The activity under which this product's ICA and ReteICA are settled |
 
-What you put in the sheet prevails over the type **for that product**, and the other products of the type do not change. They are also mutually exclusive: you cannot mark fixed asset and own consumption at the same time.
+What you put in the sheet prevails over the type **for that product**, and the other products of the type do not change. They are also mutually exclusive: you cannot mark fixed asset and non-deductible VAT at the same time.
 
 ## Bulk upload
 
