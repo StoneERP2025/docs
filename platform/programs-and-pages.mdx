@@ -1,69 +1,55 @@
 ---
-title: "Programs and pages"
-description: "Organize your workspace's navigation tree — create pages, nest and reorder items, and control who sees what."
+title: "Pages"
+description: "Create a page from the sidebar, name it, change its icon, and nest pages inside pages."
 icon: "folder-tree"
 ---
 
-**Programs** is the navigation tree of your workspace, shown in the sidebar. It is configured per workspace, which is why every company's tree looks different: it reflects your modules, your processes, and your permissions.
+**Pages** is the section of the sidebar where your workspace keeps its pages. Select **+** next to **Pages** to create a new page.
 
-## What lives in the tree
+A page is a place to store your information: tables, charts, and notes. Everything on a page is built from blocks. A block can be a heading, a list, a table, or a chart. You add those blocks in **Notes**. See [Notes](/platform/block-editor).
 
-Two kinds of items appear under Programs:
-
-- **Pages** — block-based screens holding tables, forms, reports, and dashboards. See [Build pages with blocks](/platform/block-editor).
-- **Workflows** — automations you can open and edit from the tree. See [Workflows](/automation/workflows).
-
-Items you can open but not modify show a view-only indicator.
+You can add as many blocks as you need. A page can contain other pages, with no limit. Your changes save on their own.
 
 ## Create a page
 
 <Steps>
-  <Step title="Open the create menu">
-    Hover over the **Programs** header in the sidebar and select the **+** button.
+  <Step title="Select +">
+    In the sidebar, next to **Pages**, select **+**.
   </Step>
-  <Step title="Choose what to create">
-    Pick **Create page** (or **Create workflow** if you're building an automation).
+  <Step title="Name the page">
+    The page opens in **Notes**. Select the title and type the name.
   </Step>
-  <Step title="Build the page">
-    The new page opens in the block editor. Add a title and start composing with blocks — see [Build pages with blocks](/platform/block-editor).
+  <Step title="Change the icon">
+    Select the page icon to change it.
   </Step>
 </Steps>
 
-## Reorganize the tree
+A page you can open but not change is marked view-only.
+
+## Put a page inside a page
+
+In **Notes**, type **/** or select **+**, then choose **Page**. The subpage sits inside the current page and appears under it in **Pages**. That subpage can contain pages of its own.
+
+The [Notes](/platform/block-editor) guide builds a sample page, **Candidatos**, for the people applying to a job opening.
+
+## Choose who can see a page
 
 <Steps>
-  <Step title="Drag to reorder">
-    Drag an item up or down to change its position among its siblings.
+  <Step title="Open the page menu">
+    Open the menu on the page in **Pages**.
   </Step>
-  <Step title="Drag to nest">
-    Drop an item onto another item to nest it underneath, building sections and sub-pages.
+  <Step title="Select Permissions">
+    Select **Permissions** and choose the roles that can see the page.
   </Step>
-  <Step title="Collapse when it gets long">
-    Use the collapse-all control that appears when you hover over the Programs header to fold the whole tree at once.
-  </Step>
-</Steps>
-
-## Restrict a page to specific roles
-
-<Steps>
-  <Step title="Open the item's menu">
-    Open the context menu on the page in the Programs tree.
-  </Step>
-  <Step title="Choose Permissions">
-    Select **Permissions** and choose which roles can see the item.
-  </Step>
-  <Step title="Check the children">
-    The permission applies to the item's children too — everything nested under a restricted page is restricted with it.
+  <Step title="Include the pages inside it">
+    Those roles also apply to every page nested under it.
   </Step>
 </Steps>
 
-Roles themselves are managed elsewhere — see [Roles and permissions](/admin/roles-and-permissions).
+Roles are set in [Roles and permissions](/admin/roles-and-permissions).
 
-## Other item actions
-
-- **Delete** — remove an item from the tree via its context menu. Like **Permissions**, this action is permission-gated, so not everyone sees it.
-- **Duplicate** — workflow items also offer a duplicate action, handy for iterating on an automation without touching the original.
+To remove a page, open its menu and select **Delete**. **Permissions** and **Delete** show up only when your role includes them.
 
 <Note>
-  What you can do in the tree depends on your permissions. If an action doesn't appear for you, ask a workspace administrator.
+  What you can do in **Pages** depends on your role. If an action does not appear, ask a workspace administrator.
 </Note>
