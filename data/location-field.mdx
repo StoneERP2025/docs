@@ -1,0 +1,61 @@
+---
+title: Location field
+description: Pick an address on the map, reuse the addresses your workspace already has, and create a city that is missing.
+icon: location-dot
+---
+
+A Location field stores an address: the street and number, its point on the map, its postal code and the city it belongs to. You use it on stakeholders, branches, warehouses and transport documents.
+
+## Pick an address
+
+1. Click the field to open its map.
+2. Type the address in the search box.
+3. Pick one of the suggestions, or click the map to place the point yourself.
+
+The field takes the address and its city right away. Clicking the map again moves the point.
+
+### Saved addresses come first
+
+From the third character you type, the search box lists up to five **Saved addresses** above the map suggestions. They are the addresses your workspace already uses on its own record, its stakeholders, its branches and its warehouses, and they start the way you typed. Each one shows its city.
+
+Pick a saved address to reuse it as it is. No new address is created, so the same place is not saved twice. Addresses in your workspace's country come first.
+
+Only your workspace's addresses are listed. Another workspace's addresses never appear.
+
+### When the address already exists at that point
+
+If you pick a map suggestion whose exact point already has an address, the field reuses that address instead of creating a copy.
+
+## Create a city that is missing
+
+When the city of an address is not in the list, click **Can't find the city? Create it** under the search box or the map. The **Create city** window opens.
+
+1. Choose the **Country**. Each country shows its flag, and the map moves to it.
+2. Choose the **State**, or pick **Create a new one...** and type its name.
+3. Type the **City**. When you leave the field, the map moves to it.
+4. Optionally, type the **Village (optional)**: a neighbourhood, hamlet or district inside the city, never the street address.
+5. Type the **Address (street and number)**.
+6. Click the map to place the pin.
+7. Click **Create and use this city**.
+
+When you open the window from a place the search already found, it opens filled with its country, state, city, street and pin. Anything you change yourself is kept. If the place cannot be read, the window says so and you fill it in.
+
+### Checks before creating
+
+- **Is it one of these?** If cities or villages with a similar name already exist in that country, the window lists them with their state. Click **Use this one** to link the address to an existing place, or **None of these, create it**.
+- **The pin is in another state.** If the map places the pin in another country or state than the one you chose, the window warns you. Move the pin, or press **Create and use this city** again to keep it there.
+- **The pin is far from the place.** A pin more than 5 km outside the place you chose, or outside the city you picked from the list, is refused with a message that names that place.
+
+Names are saved well written. When the map knows the name, it is saved the way the map spells it, with its accents. Otherwise a name typed all in capitals or all in lower case is saved with capital initials, for example "Villa de Leyva".
+
+### Countries with an official catalog
+
+Some countries, such as Colombia, use an official list of states and cities that taxes and transport reports depend on. For those countries the window shows a note, and the state and city fields stay off. Ask Fail Fast to add the missing city.
+
+### Provisional places
+
+A city or state you create is available to every workspace right away, marked as **provisional** until Fail Fast reviews it. Provisional places show that label in the **Is it one of these?** list.
+
+## Read-only addresses
+
+When a record is read-only, the field shows a small map with the pin, the address and its coordinates. Click **View on map** to open the large map. You cannot change the address there.
