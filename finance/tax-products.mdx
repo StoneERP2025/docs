@@ -127,16 +127,37 @@ How to use it:
 
 1. Open the product and go to its **Fiscal sheet** tab.
 2. Edit the **Value** cell of each fact. Yes/no facts offer a list, the ICA activity group offers its list, numbers take a number and the rest take text.
-3. Save the product. **Nothing is saved while you edit a cell:** the product's save button saves the product first and then the sheet.
+3. Save the product. **Nothing is saved while you edit a cell:** what you type stays in a draft until the product's save button saves the product first and then the sheet. If the save is refused, the draft stays as you left it, so you can fix it and save again.
 
 Rules when you save:
 
 - The save is all or nothing. If one row fails, no row is saved and each failing row has its own message.
 - A number cannot be negative. A yes/no fact takes only yes or no. The ICA activity group must be one of the list. The contract signing year must have four digits, for example 2026.
-- **Fixed asset** and **Non-deductible VAT** cannot both be Yes.
+- **Fixed asset** and **Non-deductible VAT** cannot both be Yes. The message names both facts.
+- **Total value of the works or related contract, in pesos** and **Contract signing year** cannot be sent unless **Is a works contract** is saved as Yes. The message names the three facts.
 - A fact cannot appear twice.
 - If you empty a value, its answer is deleted.
+- If you change **Is a works contract** to No, or empty it, the stored contract value and signing year are deleted, so the Pro Universidad Nacional stamp stops reading them.
 - When the save succeeds the screen tells you how many rows changed.
+
+### Facts of an industry
+
+The sheet shows each company only the facts of its industry:
+
+- **Is a works contract**, **Total value of the works or related contract, in pesos** and **Contract signing year** are asked only of workspaces of the Construction industry or an industry under it.
+- **Delivered within the health service** is asked only of workspaces of the Health industry.
+
+Other workspaces do not see those facts on the sheet. A workspace outside Construction that signs public works contracts therefore does not get the Pro Universidad Nacional stamp computed from the sheet.
+
+### Contract value and signing year
+
+The contract value and the signing year depend on **Is a works contract**:
+
+1. Answer **Is a works contract** with Yes and save the product.
+2. Two rows appear right below it: first the contract value, then the signing year.
+3. Fill both and save again.
+
+Until **Is a works contract** is saved as Yes, the two rows are not shown. A value or a year sent without that Yes is refused.
 
 <Note>
 A new product shows its fiscal sheet only after its first save. If you change the product type, the sheet shows the facts of the new type only after you save.

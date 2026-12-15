@@ -127,16 +127,37 @@ Cómo usarla:
 
 1. Abre el producto y ve a su pestaña **Ficha fiscal**.
 2. Edita la celda **Valor** de cada hecho. Los hechos de sí/no ofrecen una lista, el grupo de actividad ICA ofrece la suya, los números reciben un número y el resto recibe texto.
-3. Guarda el producto. **Nada se guarda mientras editas una celda:** el botón de guardar del producto guarda primero el producto y luego la ficha.
+3. Guarda el producto. **Nada se guarda mientras editas una celda:** lo que escribes queda en un borrador hasta que el botón de guardar del producto guarda primero el producto y luego la ficha. Si el guardado se rechaza, el borrador queda como lo dejaste, para que lo corrijas y guardes de nuevo.
 
 Reglas al guardar:
 
 - El guardado es todo o nada. Si una fila falla, no se guarda ninguna y cada fila con error trae su propio mensaje.
 - Un número no puede ser negativo. Un hecho de sí/no solo admite sí o no. El grupo de actividad ICA debe ser uno de la lista. El año de firma del contrato debe tener cuatro dígitos, por ejemplo 2026.
-- **Activo fijo** e **IVA no descontable** no pueden ser Sí a la vez.
+- **Activo fijo** e **IVA no descontable** no pueden ser Sí a la vez. El mensaje nombra los dos hechos.
+- **Valor total del contrato de obra o conexo, en pesos** y **Año de firma del contrato** no se pueden enviar si **Es un contrato de obra** no está guardado en Sí. El mensaje nombra los tres hechos.
 - Un hecho no puede aparecer dos veces.
 - Si vacías un valor, se borra su respuesta.
+- Si cambias **Es un contrato de obra** a No, o lo vacías, se borran el valor del contrato y el año de firma guardados, así que la estampilla Pro Universidad Nacional deja de leerlos.
 - Cuando el guardado sale bien, la pantalla te dice cuántas filas cambiaron.
+
+### Hechos de una industria
+
+La ficha le muestra a cada empresa solo los hechos de su industria:
+
+- **Es un contrato de obra**, **Valor total del contrato de obra o conexo, en pesos** y **Año de firma del contrato** se preguntan solo a los espacios de trabajo de la industria de la construcción o de una industria que depende de ella.
+- **Se entrega dentro del servicio de salud** se pregunta solo a los espacios de trabajo de la industria de la salud.
+
+Los demás espacios de trabajo no ven esos hechos en la ficha. Por eso, un espacio de trabajo fuera de la construcción que firma contratos de obra pública no obtiene la estampilla Pro Universidad Nacional calculada desde la ficha.
+
+### Valor del contrato y año de firma
+
+El valor del contrato y el año de firma dependen de **Es un contrato de obra**:
+
+1. Contesta **Es un contrato de obra** con Sí y guarda el producto.
+2. Aparecen dos filas justo debajo: primero el valor del contrato y luego el año de firma.
+3. Llena las dos y guarda de nuevo.
+
+Mientras **Es un contrato de obra** no esté guardado en Sí, las dos filas no se muestran. Un valor o un año enviado sin ese Sí se rechaza.
 
 <Note>
 Un producto nuevo muestra su ficha fiscal solo después del primer guardado. Si cambias el tipo de producto, la ficha muestra los hechos del tipo nuevo solo después de guardar.
