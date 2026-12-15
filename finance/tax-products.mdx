@@ -135,6 +135,7 @@ Rules when you save:
 - A number cannot be negative. A yes/no fact takes only yes or no. The ICA activity group must be one of the list. The contract signing year must have four digits, for example 2026.
 - **Fixed asset** and **Non-deductible VAT** cannot both be Yes. The message names both facts.
 - **Valor total del contrato de obra o conexo, en pesos** and **Año de firma del contrato** are accepted only when **Es contrato de obra** is Yes, already saved or in the same save. Each refused row names its fact and **Es contrato de obra**.
+- **Es contrato de obra** cannot be left as Yes while the contract value or the signing year is empty. The message names the empty facts.
 - A fact cannot appear twice.
 - If you empty a value, its answer is deleted.
 - If you change **Es contrato de obra** to No, or empty it, the stored contract value and signing year are deleted, so the Pro Universidad Nacional stamp stops reading them.
@@ -153,13 +154,12 @@ Other workspaces do not see those facts on the sheet. A workspace outside Constr
 
 The contract value and the signing year depend on **Es contrato de obra**:
 
-1. Answer **Es contrato de obra** with Yes and save the product.
-2. Two rows appear right below it: first the contract value, then the signing year.
-3. Fill both and save again.
+1. The two rows always appear right below **Es contrato de obra**: first the contract value, then the signing year.
+2. Answer **Es contrato de obra** with Yes, fill the contract value and the signing year, and save the product once.
 
-Until **Es contrato de obra** is saved as Yes, the two rows are not shown. A value or a year sent without that Yes is refused.
+While **Es contrato de obra** is Yes, both rows are required and show as missing until you fill them. A Yes with an empty value or year is refused, and so is a value or a year without that Yes.
 
-The **Works contract** mark of the product type does not answer this fact on the sheet. Even when the type is marked, answer **Es contrato de obra** with Yes on the product's sheet to see and fill the contract value and the signing year.
+Only the Yes saved on the product's sheet counts. The **Works contract** mark of the product type does not answer this fact on the sheet: even when the type is marked, answer **Es contrato de obra** with Yes and fill both rows.
 
 <Note>
 A new product shows its fiscal sheet only after its first save. If you change the product type, the sheet shows the facts of the new type only after you save.

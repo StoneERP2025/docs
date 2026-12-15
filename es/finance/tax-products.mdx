@@ -135,6 +135,7 @@ Reglas al guardar:
 - Un número no puede ser negativo. Un hecho de sí/no solo admite sí o no. El grupo de actividad ICA debe ser uno de la lista. El año de firma del contrato debe tener cuatro dígitos, por ejemplo 2026.
 - **Activo fijo** e **IVA no descontable** no pueden ser Sí a la vez. El mensaje nombra los dos hechos.
 - **Valor total del contrato de obra o conexo, en pesos** y **Año de firma del contrato** se aceptan solo cuando **Es contrato de obra** es Sí, ya guardado o en el mismo guardado. Cada fila rechazada nombra su hecho y **Es contrato de obra**.
+- **Es contrato de obra** no puede quedar en Sí mientras el valor del contrato o el año de firma estén vacíos. El mensaje nombra los hechos vacíos.
 - Un hecho no puede aparecer dos veces.
 - Si vacías un valor, se borra su respuesta.
 - Si cambias **Es contrato de obra** a No, o lo vacías, se borran el valor del contrato y el año de firma guardados, así que la estampilla Pro Universidad Nacional deja de leerlos.
@@ -153,13 +154,12 @@ Los demás espacios de trabajo no ven esos hechos en la ficha. Por eso, un espac
 
 El valor del contrato y el año de firma dependen de **Es contrato de obra**:
 
-1. Contesta **Es contrato de obra** con Sí y guarda el producto.
-2. Aparecen dos filas justo debajo: primero el valor del contrato y luego el año de firma.
-3. Llena las dos y guarda de nuevo.
+1. Las dos filas aparecen siempre justo debajo de **Es contrato de obra**: primero el valor del contrato y luego el año de firma.
+2. Contesta **Es contrato de obra** con Sí, llena el valor del contrato y el año de firma, y guarda el producto una sola vez.
 
-Mientras **Es contrato de obra** no esté guardado en Sí, las dos filas no se muestran. Un valor o un año enviado sin ese Sí se rechaza.
+Mientras **Es contrato de obra** esté en Sí, las dos filas son obligatorias y se marcan como faltantes hasta que las llenes. Un Sí con el valor o el año vacío se rechaza, y también un valor o un año sin ese Sí.
 
-La marca **Contrato de obra** del tipo de producto no responde este hecho en la ficha. Aunque el tipo esté marcado, contesta **Es contrato de obra** con Sí en la ficha del producto para ver y llenar el valor del contrato y el año de firma.
+Solo cuenta el Sí guardado en la ficha del producto. La marca **Contrato de obra** del tipo de producto no responde este hecho en la ficha: aunque el tipo esté marcado, contesta **Es contrato de obra** con Sí y llena las dos filas.
 
 <Note>
 Un producto nuevo muestra su ficha fiscal solo después del primer guardado. Si cambias el tipo de producto, la ficha muestra los hechos del tipo nuevo solo después de guardar.
