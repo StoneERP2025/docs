@@ -1,0 +1,94 @@
+---
+title: "Estampillas y contribución de obra pública"
+description: "Las estampillas departamentales, la estampilla Pro Universidad Nacional y la contribución especial de obra pública que te retiene un cliente público: qué necesita cada una, los rangos, un ejemplo y la lista de configuración."
+icon: "landmark"
+---
+
+Cuando vendes a una entidad pública, el cliente puede retenerte estampillas y la contribución de obra pública de lo que te paga. En Fail Fast son cuatro conceptos de impuesto. El sistema los calcula en la factura con los datos de abajo. Tú no los digitas.
+
+En los cuatro, el impuesto **reduce lo que te paga el cliente** y **no viaja en la factura electrónica** a la DIAN. La base es el valor antes de IVA, renglón por renglón.
+
+## Los cuatro conceptos
+
+| Concepto | Tarifa | Dónde aplica | Aplica cuando |
+|---|---|---|---|
+| Estampilla Prodesarrollo departamental | 2 % | La Guajira | El cliente retiene estampillas y el lugar del renglón es La Guajira |
+| Estampilla Prouniversidad departamental | 2 % | La Guajira | El cliente retiene estampillas y el lugar del renglón es La Guajira |
+| Estampilla Pro Universidad Nacional | 0,5 %, 1 % o 2 % por rango | Todo el país | El cliente la retiene y el producto tiene un valor de contrato que cae en un rango |
+| Contribución especial de obra pública | 5 % | Todo el país | El cliente la retiene y el producto es un contrato de obra |
+
+Las dos estampillas de La Guajira aplican juntas: una factura en La Guajira puede llevar un 2 % de Prodesarrollo y un 2 % de Prouniversidad.
+
+<Note>
+Los demás departamentos no están cargados. Si el departamento de tu cliente también cobra una estampilla, registra una excepción de regla en tu empresa o pide la regla. Consulta [Excepción por regla](/es/finance/tax-rule-exceptions).
+</Note>
+
+## Qué necesita cada concepto
+
+### En el cliente
+
+Responde estos hechos en el [Perfil fiscal](/es/finance/tax-fiscal-profile) del cliente. Todos son Sí o No, y el sistema los deja sin responder para las empresas.
+
+| Hecho | Activa |
+|---|---|
+| **Retiene estampillas** | Las dos estampillas de La Guajira |
+| **Retiene contribución de obra pública** | La contribución del 5 % |
+| **Retiene estampilla Pro Universidad Nacional** | La estampilla Pro Universidad Nacional |
+
+El sistema no comprueba si el cliente es una entidad del orden nacional. Responde **Retiene estampilla Pro Universidad Nacional** con Sí solo para los clientes que son entidades públicas del orden nacional.
+
+### En el producto
+
+| Qué | Aplica a | Dónde |
+|---|---|---|
+| Marca **Contrato de obra** | Solo la contribución de obra pública del 5 %. No activa Pro Universidad Nacional | Tipo de producto. Solo la ven los espacios de construcción |
+| **Valor total del contrato de obra o conexo, en pesos** | Pro Universidad Nacional | **Ficha fiscal** del producto |
+| **Año de firma del contrato** | Pro Universidad Nacional | **Ficha fiscal** del producto |
+
+Los contratos de interventoría, consultoría y suministro no son contratos de obra: no los marques. Cada contrato que necesite la estampilla Pro Universidad Nacional tiene su propio producto con sus propias respuestas en la ficha fiscal. Consulta [Productos](/es/finance/tax-products).
+
+### En el renglón
+
+Las estampillas departamentales aplican cuando el lugar del renglón está en La Guajira: el departamento mismo o cualquiera de sus municipios. La contribución de obra pública y Pro Universidad Nacional son nacionales y no dependen del lugar.
+
+Cuando registras a mano una estampilla que te retuvo un cliente, el lugar va en el nivel en que se declara el impuesto: el departamento para las estampillas de La Guajira y ninguno para las nacionales. En la ventana de renglones de impuesto del recibo, el selector de lugar ofrece solo los lugares del nivel que pide el impuesto. En las notas de clientes y proveedores, las notas de banco y caja y la liquidación de pagos, el sistema rechaza un lugar de nivel equivocado con un mensaje que te pide escoger un lugar del nivel en que se declara el impuesto, o dejar el lugar vacío cuando el impuesto es nacional.
+
+## Rangos de Pro Universidad Nacional
+
+El sistema convierte el valor del contrato a UVT con la UVT del año en que se firmó el contrato y elige la tarifa por rango.
+
+| Valor del contrato | Tarifa |
+|---|---|
+| Menos de 26 UVT | Nada |
+| Desde 26 UVT hasta menos de 52.652 UVT | 0,5 % |
+| Desde 52.652 UVT hasta 157.904 UVT | 1 % |
+| Más de 157.904 UVT | 2 % |
+
+Si la ficha fiscal no tiene el valor del contrato o el año de firma, o la UVT de ese año no está cargada, la estampilla no aplica y el sistema no te avisa. La ficha fiscal del producto muestra la respuesta que falta.
+
+**Ejemplo.** Valor del contrato 2.400.000.000 de pesos, firmado en 2026. La UVT de 2026 es 52.374.
+
+1. 2.400.000.000 ÷ 52.374 = 45.824,2639 UVT.
+2. Está entre 26 y menos de 52.652 UVT, así que la tarifa es 0,5 %.
+3. Factura antes de IVA: 200.000.000. Estampilla: 200.000.000 × 0,5 % = 1.000.000.
+
+En la misma factura, con un cliente que retiene los cuatro conceptos en La Guajira y un producto de contrato de obra: Prodesarrollo 4.000.000 (2 %), Prouniversidad 4.000.000 (2 %) y contribución de obra pública 10.000.000 (5 %). El cliente te paga menos por la suma de lo que retiene.
+
+## Mapa de cuentas
+
+Cada concepto necesita su propia fila en el [Mapa de cuentas de impuestos](/es/finance/tax-account-map), con el papel **Lo que me retiene el cliente**. Sin la fila, la factura no se contabiliza, y el mensaje nombra el impuesto, el rol y el lado que faltan.
+
+## Impuesto al consumo de licores, componente específico
+
+El componente específico del impuesto al consumo de licores es un concepto propio, separado del componente ad valorem. Necesita su propia fila en el mapa de cuentas, con el papel **Lo que causo yo**, además de la fila del componente ad valorem. Sin ella, la venta de un productor o importador no se puede contabilizar.
+
+## Lista de configuración
+
+| Paso | Dónde | Listo cuando |
+|---|---|---|
+| Responde los tres hechos del cliente | Perfil fiscal del cliente | Cada hecho dice Sí o No |
+| Marca los productos de contrato de obra | Tipo de producto | Solo los contratos de obra están marcados |
+| Llena valor del contrato y año de firma | Ficha fiscal del producto | Ambas respuestas están en cada producto de Pro Universidad Nacional |
+| Define el lugar de cada renglón | Renglón de la factura | Un lugar de La Guajira para las estampillas de La Guajira |
+| Agrega una fila por concepto | Mapa de cuentas de impuestos | Papel **Lo que me retiene el cliente** |
+| Agrega la fila de licores, si vendes licores | Mapa de cuentas de impuestos | Papel **Lo que causo yo** |

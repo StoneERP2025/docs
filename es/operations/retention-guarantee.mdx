@@ -1,0 +1,94 @@
+---
+title: "Retegarantía"
+description: "Cómo facturar con retegarantía: configuración, cálculo, qué contabiliza el procesamiento, cómo liberarla con un recibo, notas crédito y cada mensaje de rechazo."
+icon: "hand-holding-dollar"
+---
+
+La retegarantía es un porcentaje de la factura que el cliente retiene hasta recibir la obra. No es un impuesto. El total de la factura, la factura electrónica, el ingreso y el IVA no cambian.
+
+Lo que cambia es la cartera. El sistema la divide en las cuotas normales, que vencen como siempre, más un saldo aparte de **Retegarantía** sin fecha de vencimiento. Ese saldo nunca está vencido y el reporte de antigüedad lo muestra por separado.
+
+## Quién ve los campos
+
+Los campos de retegarantía de la condición comercial, del tipo de cliente y la marca **Contrato de obra** del tipo de producto los ven solo los espacios de trabajo de la industria de la construcción. En la condición comercial, los campos aparecen solo cuando la condición tiene cuotas. Los campos de porcentaje y valor de la factura están en el formulario de la factura.
+
+## Configúrala
+
+<Steps>
+  <Step title="Condición comercial">
+    Abre la condición comercial. Debe tener cuotas, porque la retegarantía necesita una condición a crédito. Llena **Porcentaje de retegarantía** y elige **Base de la retegarantía**: **Subtotal antes de IVA** o **Total con IVA**. La condición rechaza un porcentaje de 100 o más, uno negativo, un porcentaje sin base y un porcentaje sin cuotas.
+  </Step>
+  <Step title="Tipo de cliente">
+    Abre el tipo de cliente y elige la **Cuenta de retegarantía**. Es la cuenta por cobrar donde queda lo que los clientes de este tipo retienen.
+  </Step>
+  <Step title="Porcentaje de la factura (opcional)">
+    En la factura, **Porcentaje de retegarantía** empieza vacío. Déjalo vacío para tomar el porcentaje de la condición. Escribe un porcentaje para reemplazar el de la condición. Escribe cero para no retener nada en esta factura. **Valor de la retegarantía** es de solo lectura: el sistema lo escribe al procesar.
+  </Step>
+</Steps>
+
+| Porcentaje de la factura | Qué retiene la factura |
+|---|---|
+| Vacío | El porcentaje de la condición comercial |
+| Un número | Ese número, aunque la condición diga otro |
+| Cero | Nada |
+
+## El cálculo
+
+Retegarantía = base × porcentaje ÷ 100, redondeada a centavos. Las cuotas se reparten el resto del total. Las retenciones no bajan la base.
+
+**Ejemplo con base Subtotal antes de IVA.** Subtotal 10.000.000, IVA 1.900.000, total 11.900.000, porcentaje 5 %.
+
+| Concepto | Valor |
+|---|---|
+| Base (subtotal) | 10.000.000 |
+| Retegarantía | 500.000 |
+| Se reparte en cuotas | 11.400.000 |
+
+**Ejemplo con base Total con IVA.** La misma factura, el mismo 5 %. La base es el total con IVA, antes de retenciones.
+
+| Concepto | Valor |
+|---|---|
+| Base (total) | 11.900.000 |
+| Retegarantía | 595.000 |
+| Se reparte en cuotas | 11.305.000 |
+
+En ambos casos el total de la factura sigue siendo 11.900.000.
+
+## Qué contabiliza el procesamiento
+
+| Parte | Adónde va |
+|---|---|
+| Cuotas | La cuenta por cobrar, con sus fechas de vencimiento |
+| Retegarantía | La **Cuenta de retegarantía** del tipo de cliente, con el centro de costo de la factura. El saldo no tiene fecha de vencimiento |
+
+El saldo se describe como "Retegarantía del porcentaje %".
+
+## Libérala con un recibo
+
+No hay un documento de liberación aparte. La liberas con un recibo ordinario.
+
+1. Crea un recibo de caja del cliente, como para cualquier cobro.
+2. En los saldos abiertos, el saldo de retegarantía aparece con **0** como pago. El sistema nunca reparte un pago sobre él por su cuenta.
+3. Escribe el valor que liberas sobre ese saldo.
+4. Procesa el recibo. El valor se acredita a la cuenta de retegarantía, no a la cuenta de clientes.
+
+## Notas crédito
+
+Una nota crédito sobre una factura con retegarantía es proporcional: la retegarantía toma la parte del crédito que corresponde a su peso en el total de la factura, sin pasar de lo que tiene abierto. Toma más solo cuando las cuotas abiertas no alcanzan a absorber el resto del crédito.
+
+Confirma las notas crédito de una misma factura una a la vez. Las devoluciones se rechazan: registra una nota crédito sobre la factura.
+
+## Mensajes que puedes ver
+
+| Mensaje | Por qué | Solución |
+|---|---|---|
+| "La retegarantía necesita una condición a crédito, sin pagos en la factura ni nota crédito automática; la condición es la condición." | La factura tiene condición de contado, renglones de pago o nota crédito automática | Usa una condición con cuotas, quita los pagos o pon cero en el porcentaje de la factura |
+| "La condición comercial no dice sobre qué se calcula la retegarantía." | La condición no tiene base | Elige **Base de la retegarantía** en la condición |
+| "El tipo de cliente no tiene cuenta de retegarantía." | El tipo de cliente no tiene cuenta | Elige **Cuenta de retegarantía** en el tipo de cliente |
+| "La retegarantía no deja nada por cobrar de la factura, cuyo total es el total." | La retegarantía iguala o supera lo que quedaría por cobrar | Baja el porcentaje |
+| "La factura tiene retegarantía y se confirma una nota crédito a la vez; confirme esta por separado." | Confirmaste varias notas crédito de la factura juntas | Confírmalas una por una |
+| "La factura tiene retegarantía y no admite devoluciones; registre una nota crédito sobre la factura." | Intentaste devolver una factura con retegarantía | Registra una nota crédito |
+
+<Note>
+Una factura procesada no se puede reabrir. Consulta [Factura de venta](/es/operations/customer-invoice).
+</Note>

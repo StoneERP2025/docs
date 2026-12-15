@@ -16,12 +16,67 @@ La pantalla de POS muestra un catálogo de productos y un carrito. Para vender:
 
 - Agrega productos al carrito — se admiten variantes, y un diálogo de peso captura la cantidad de los productos pesados.
 - Recibe el pago.
-- Completa la venta — los documentos (factura o remisión) se generan a partir de ella.
+- Completa la venta. La venta es su propio documento: al procesarla registra la salida de inventario, el asiento contable y los impuestos. No se convierte en una factura de cliente.
 - Agrega documentos de soporte cuando la venta los requiera.
 
 Un **tiquete abierto** es una orden temporal: puedes dejarla en espera mientras el cliente sigue comprando o se retira un momento, y se convierte en venta cuando la completas.
 
 Las **devoluciones** se admiten contra ventas anteriores, así la mercancía que regresa queda registrada contra la transacción original.
+
+## Impuestos en el punto de venta
+
+Una venta de punto de venta usa el mismo motor de impuestos que una factura de cliente. El sistema calcula los impuestos de cada renglón cuando se procesa la venta. No hay una pantalla de impuestos aparte.
+
+### De dónde salen los impuestos
+
+| Dato | Dónde lo configuras |
+|---|---|
+| Categoría de IVA y de retención de cada producto | El tipo de producto. Consulta [Productos](/es/finance/tax-products) |
+| Excepciones de un producto | La ficha fiscal del producto |
+| Los hechos fiscales del cliente | El [Perfil fiscal](/es/finance/tax-fiscal-profile) del cliente. Una venta de mostrador usa el **Cliente predeterminado** de la configuración de POS |
+| Los hechos fiscales de tu empresa | El Perfil fiscal de tu empresa |
+| Las cuentas de cada impuesto | El [Mapa de cuentas de impuestos](/es/finance/tax-account-map) |
+
+### Lista de configuración
+
+1. En **Configuración de sucursal**, define la operación de factura y la operación de devolución de la sucursal, su almacén, el tipo de lista de precios y la condición comercial.
+2. En **POS Configuración**, define el **Cliente predeterminado** para las ventas de mostrador.
+3. En el mapa de cuentas de impuestos, agrega una fila por cada impuesto que una venta pueda producir, con la cuenta de devolución para las devoluciones.
+4. Si tu empresa causa su ICA propio por factura, contesta **Causa ICA por factura** = Sí en el Perfil fiscal de tu empresa. Consulta [CIIU, actividad ICA y ReteICA](/es/finance/tax-ica-activity#ica-propio-causado-por-factura).
+
+Si la sucursal no tiene operación de factura, la venta no se puede crear desde el tiquete abierto.
+
+### Qué municipio usa una venta
+
+El ICA y el ReteICA dependen del municipio. En el punto de venta es el lugar del **almacén de la sucursal**, porque el impuesto sigue a donde se movió el inventario. Un renglón que trae su propio lugar usa ese.
+
+### ICA propio y autorretención
+
+El ICA propio (cuando tu empresa contesta **Causa ICA por factura** = Sí) y la autorretención especial de renta son asientos contables para ti. **No suben el total de la venta** ni cambian lo que paga el cliente. Los dos necesitan cuenta, contrapartida y cuenta de devolución en el mapa de cuentas de impuestos. Si falta alguna, la venta no se puede procesar: queda en error y el mensaje nombra al cliente y el total. Agrega la fila que falta y procesa de nuevo. La venta de un activo fijo no causa ICA propio.
+
+### Estampillas y obra pública
+
+Un cliente de mostrador no tiene hechos de estampillas ni de obra pública, así que esos impuestos no aplican. Aplican solo si el Perfil fiscal del cliente lo dice.
+
+### Devoluciones
+
+Una devolución reversa los impuestos de la venta original en proporción a la cantidad devuelta, y los lleva a las cuentas de devolución en el lado contrario. La devolución necesita que la venta original esté procesada. Si un impuesto no tiene cuenta de devolución, la devolución se rechaza hasta que la agregues. No puedes devolver más de lo que se vendió.
+
+### Una venta procesada no se reabre
+
+Una venta o devolución procesada no se puede reabrir, anular ni volver a borrador. El sistema muestra: «El documento ya está cerrado: no se puede reabrir, anular ni volver a borrador. Para corregirlo, registre el documento que lo reversa.» Para corregir una venta, registra una devolución.
+
+### Bienes de salud sin IVA
+
+Si tu empresa contesta **Presta servicios de salud excluidos de IVA** con Sí, los bienes de un tipo de producto marcado **Se entrega dentro del servicio de salud** se venden sin IVA. El punto de venta toma esa marca del tipo de producto y no te deja cambiarla por renglón. Un bien que vendes suelto debe ser de un tipo sin la marca. Consulta [Bienes que se entregan dentro de un servicio de salud](/es/finance/tax-products#bienes-que-se-entregan-dentro-de-un-servicio-de-salud).
+
+### Lo que el punto de venta no tiene
+
+- **Retegarantía.** Una venta de punto de venta nunca la retiene, aunque la condición comercial tenga un porcentaje.
+- **Consorcio.** La venta nunca se divide entre consorciados.
+- **Las pestañas de opciones de la factura** (Salud, Comodines, Referencias a documentos y Consorcio). Son de la factura de cliente. Consulta [Factura de venta](/es/operations/customer-invoice).
+
+El cierre de sucursal no contabiliza los impuestos de las ventas. Verifica el total de cada venta y devolución contra lo registrado para la autoridad tributaria y contabiliza los impuestos de la liquidación de tarjetas.
 
 ## Sesiones de caja
 

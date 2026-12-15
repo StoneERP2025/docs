@@ -41,6 +41,27 @@ Con consecutivo anual, la pestaña **Consecutivo de Operación** te deja ver y a
 
 **Afecta contabilidad** decide *si* hay comprobante; **Resumen contable** decide *cómo se ve*. Resumido agrupa el documento en pocos renglones; detallado conserva un renglón por línea. En documentos de mucho volumen el resumen es la diferencia entre un comprobante legible y uno de cientos de renglones.
 
+### Configuración de una operación de factura de cliente
+
+El campo **Configuración** es de selección múltiple. En una operación de factura de cliente, cada opción que eliges agrega una pestaña al formulario de la factura:
+
+| Opción | Pestaña que agrega a la factura | Qué agrega |
+|---|---|---|
+| **Salud** | **Salud** | Los datos de facturación que respaldan el RIPS de la factura electrónica: perfil de facturación, código del prestador, modalidad de pago, cobertura, número de contrato, número de póliza y, de forma opcional, los datos del usuario |
+| **Comodines** | **Comodín** | Los renglones de comodín de la factura |
+| **Referencias a documentos** | **Referencias a documentos** | Referencias a otros documentos |
+| **Consorcio** | **Consorcio** | Los consorciados y su participación. La retención en la fuente se liquida por consorciado, y las participaciones deben sumar 100 antes de procesar |
+
+Cómo se comportan las pestañas:
+
+- Una factura guardada que no está procesada muestra las pestañas de las opciones que trae su operación. Si cambias la operación, las pestañas cambian.
+- Una factura nueva ya muestra la pestaña **Consorcio** cuando su operación trae **Consorcio**. Las demás pestañas aparecen después de guardar el encabezado.
+- Una factura procesada muestra las pestañas de las opciones de las que tiene datos, aunque la operación cambie después.
+- Al procesar una factura, se descartan los renglones de las opciones que su operación no trae.
+- El campo **Configuración** tiene otras opciones, como **Remesa** y **Periodo de Facturación**, que la factura de cliente no usa.
+
+Consulta [Factura de cliente](/es/operations/customer-invoice) para ver cada pestaña en detalle.
+
 ## Cuentas de la operación
 
 La pestaña **Cuenta de Operación** define a qué cuentas va el comprobante que genera la operación. Cada fila combina:

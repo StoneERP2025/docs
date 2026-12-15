@@ -43,7 +43,7 @@ Cuando llenas el dato, el aviso desaparece.
 
 ## Las filas de un tercero
 
-Un tercero tiene 16 filas.
+Un tercero tiene 16 filas, más las tres filas de cliente que se describen en [Datos del cliente para estampillas y obra pública](#datos-del-cliente-para-estampillas-y-obra-pública).
 
 ### Datos del RUT
 
@@ -89,6 +89,24 @@ Estas filas llevan **Zona**, que escoges primero. Si el tercero opera en varios 
 | `actividad_ica_codigo` | Selector de actividades del municipio de la fila | Municipio, y luego el código. Consulta [CIIU, actividad ICA y ReteICA](/es/finance/tax-ica-activity) |
 | `periodicidad_ica` | Bimestral o Anual | Municipio, y luego cada cuánto declara ICA allí |
 
+### Datos del cliente para estampillas y obra pública
+
+Tres filas de Sí/No dicen qué te retiene un cliente cuando le vendes. No llevan zona. Las contestas en el Perfil fiscal del cliente, a partir del contrato, del acta de pago o del comprobante del propio cliente.
+
+| Fila | Contesta Sí si… | Persona | Empresa |
+|---|---|---|---|
+| **Retiene estampillas** | El cliente retiene las estampillas departamentales | No por defecto | Sin responder |
+| **Retiene contribución de obra pública** | El cliente retiene la contribución de obra pública del 5 % | No por defecto | Sin responder |
+| **Retiene estampilla Pro Universidad Nacional** | El cliente retiene esa estampilla | No por defecto | Sin responder |
+
+En una empresa, una fila sin responder cuenta como que no retiene hasta que la contestes.
+
+<Warning>
+El sistema no verifica si el cliente es del orden nacional. Contesta **Retiene estampilla Pro Universidad Nacional** con Sí solo para entidades públicas del orden nacional. Si contestas Sí para otro cliente, la estampilla se aplica igual.
+</Warning>
+
+Consulta [Impuestos de obra pública](/es/finance/tax-public-works) para ver qué causa cada respuesta y qué necesita el producto.
+
 ## Reglas de zona
 
 La zona le dice al sistema en qué municipio vale la respuesta.
@@ -101,13 +119,14 @@ La zona le dice al sistema en qué municipio vale la respuesta.
 
 ## Tu propia empresa
 
-En la ficha de tu propia empresa salen cuatro filas más, que tu empresa contesta sobre sí misma. En la columna **Parte** dicen **Que contesta como empresa**:
+En la ficha de tu propia empresa salen cinco filas más, que tu empresa contesta sobre sí misma. En la columna **Parte** dicen **Que contesta como empresa**:
 
 | Fila | Para qué sirve |
 |---|---|
 | Grupo de autorretención | Sale solo del CIIU principal. Decide si tu empresa está en un grupo de autorretención y a qué tarifa |
 | Opera bajo franquicia | Lo contesta tu empresa |
 | Productor o importador | Lo contesta tu empresa |
+| **Causa ICA por factura** | Tu empresa contesta Sí si causa su ICA propio en cada venta y en cada venta de punto de venta. Sin responder equivale a No. Consulta [Tu ICA propio y el ReteICA que te practica el cliente](/es/finance/tax-ica-activity#tu-ica-propio-y-el-reteica-que-te-practica-el-cliente) |
 | Presta servicios de salud excluidos de IVA | Tu empresa contesta Sí si presta servicios de salud humana (una clínica, un centro médico). Con Sí, los bienes de los tipos marcados **Se entrega dentro del servicio de salud** se venden sin IVA. Consulta [Bienes que se entregan dentro de un servicio de salud](/es/finance/tax-products#bienes-que-se-entregan-dentro-de-un-servicio-de-salud) |
 
 La responsabilidad de INC es una fila del RUT como las demás: la de tu empresa sale de su propio RUT, y la de un proveedor, del suyo. Una compra a un restaurante o un bar lleva INC cuando el proveedor es responsable de INC y no está en el Régimen Simple.

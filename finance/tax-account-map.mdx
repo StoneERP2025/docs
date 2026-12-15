@@ -26,20 +26,27 @@ Rows follow the rule on their own when it changes version. You do not have to lo
 | VAT | **Creditable tax** (**Descontable**) | The VAT you pay and then deduct |
 | VAT | **Goes to the line cost** (**Va al costo de la línea**) | The VAT you do not deduct and add to the line's cost |
 | VAT | **Higher cost value** (**Mayor valor del costo**) | The VAT you do not deduct and add to the asset's or expense's cost |
-| VAT | **Generated** | The VAT you charge on your sales |
-| Income withholding | **Withheld** | What you withhold from the supplier and owe to the DIAN |
-| Income withholding | **Withholding they make on me** | What is withheld from you on your sales |
-| ICA withholding | **Withheld** / **Withholding they make on me** | The same, with the municipality |
-| VAT withholding | **Withheld** / **Withholding they make on me** | Only if you are a VAT withholding agent, or if you are withheld from |
-| Special income self-withholding | **Generated** | See the warning below |
+| VAT | **What I cause** | The VAT you charge on your sales |
+| Income withholding | **What I withhold from the supplier** | What you withhold from the supplier and owe to the DIAN |
+| Income withholding | **What the customer withholds from me** | What is withheld from you on your sales |
+| ICA withholding | **What I withhold from the supplier** / **What the customer withholds from me** | The same, with the municipality |
+| VAT withholding | **What I withhold from the supplier** / **What the customer withholds from me** | Only if you are a VAT withholding agent, or if you are withheld from |
+| Special income self-withholding | **What I cause** | See the warning below |
+| Own ICA per invoice | **What I cause** | The ICA you cause on your sales when your company answers **Causa ICA por factura** = Yes. See [CIIU, ICA activity, and ReteICA](/finance/tax-ica-activity#own-ica-caused-per-invoice) |
+| Stamps and public works contribution | **What the customer withholds from me** | What a public customer withholds from you. See [Public works taxes](/finance/tax-public-works) |
+| Liquor consumption tax, specific component | **What I cause** | Needs its own row, apart from the ad valorem component |
 
 Fill in the **zone** only when you need a different account per municipality, which is normal for ICA.
 
-Accounts that carry taxes must have **Requires tax** set to **Yes** and their tax concept. See [Create an account](/finance/accounting#create-an-account).
+Accounts that carry taxes must have **Require tax** set to **Yes** and their tax concept. See [Create an account](/finance/accounting#create-an-account).
 
 <Warning>
-**Special income self-withholding.** Its role is **Generated**, not **Withheld**. The **account** (credit) is the liability payable to the DIAN, for example `23657501`. The **counter account** (debit) is the advance or prepaid tax, for example `13551501`. The **return account** is the same liability account. If you swap the role or invert the accounts, the sale, point of sale included, is rejected with the notice that the account with role **Generated** is missing.
+**Special income self-withholding.** Its role is **What I cause**, not **What I withhold from the supplier**. The **account** (credit) is the liability payable to the DIAN, for example `23657501`. The **counter account** (debit) is the advance or prepaid tax, for example `13551501`. The **return account** is the same liability account. If you swap the role or invert the accounts, the sale, point of sale included, is rejected with the notice that the account with role **What I cause** is missing.
 </Warning>
+
+## A role the tax never produces is refused
+
+Each tax produces only some roles. If you save a row with a role that the tax never produces, the system refuses it with this message: "The tax does not produce the role, so an account cannot be assigned to that role. Roles it does produce: ..." followed by the list of valid roles. Pick one of them. The same message applies when you import the map. Rows saved earlier with an impossible role stay visible.
 
 ## The counter account
 
@@ -83,8 +90,11 @@ Do not wait for a document to fail: check that every tax your company causes has
 |---|---|
 | Buy with deductible VAT | VAT · Creditable tax |
 | Buy with VAT that goes to cost | VAT · Goes to the line cost or Higher cost value |
-| Withhold income tax from the supplier | Income withholding · Withheld |
-| Withhold ICA | ICA withholding · Withheld, with zone |
-| Sell with VAT | VAT · Generated |
-| Record what is withheld from you | Income withholding / ReteICA / ReteIVA · Withholding they make on me |
-| Self-withhold income tax | Self-withholding · Generated, with counter account and return account |
+| Withhold income tax from the supplier | Income withholding · What I withhold from the supplier |
+| Withhold ICA | ICA withholding · What I withhold from the supplier, with zone |
+| Sell with VAT | VAT · What I cause |
+| Record what is withheld from you | Income withholding / ReteICA / ReteIVA · What the customer withholds from me |
+| Self-withhold income tax | Self-withholding · What I cause, with counter account and return account |
+| Cause your own ICA per invoice | ICA · What I cause: the account (ICA payable), the counter account (ICA expense) and the return account. Both accounts with **Require tax** = Yes |
+| Be withheld stamps or the public works contribution | One row per concept (each stamp and the contribution) · What the customer withholds from me |
+| Sell liquor with the specific component | Liquor consumption tax, specific component · What I cause, apart from the row of the ad valorem component |

@@ -1,0 +1,162 @@
+---
+title: "Customer invoice"
+description: "How a customer invoice is billed: the operation's Configuration options, the consortium, health, retention guarantee, public works and ICA cases, and what to check before you process it."
+icon: "file-invoice-dollar"
+---
+
+The customer invoice is the billing document of [Sales](/operations/sales). What the invoice looks like and which extra data it asks for is decided by its **operation**, and by the options you tick in the operation's **Configuration** field. The taxes are not typed: the system calculates them when you save, from your tax setup (see [Taxes](/finance/tax-configuration)).
+
+## What decides how an invoice is billed
+
+Every invoice belongs to an operation. The operation says which options the invoice carries.
+
+| Option | Label in **Configuration** | Tab it adds to the invoice | Used by the customer invoice |
+|---|---|---|---|
+| Health | **Health** | **Health** | Yes |
+| Wildcards | **Wildcards** | **Wildcard** | Yes |
+| Document references | **Document References** | **Document References** | Yes |
+| Consortium | **Consortium** | **Consortium** | Yes |
+| Remittance | **Remittance** | None | No. It is in the list, but the customer invoice ignores it |
+| Billing period | **Billing Period** | None | No. It is in the list, but the customer invoice ignores it |
+
+You can tick several options on the same operation. The retention guarantee, the public works taxes and ICA are not options: they come from your commercial conditions, products and tax profile, and are described below.
+
+### Where to set the options
+
+1. Open the **Operation** form of the operation you invoice with. See [Operations](/finance/operations).
+2. In the **Configuration** field, tick the options this operation needs.
+3. Save the operation.
+
+### When each tab appears
+
+| Invoice state | Tabs you see |
+|---|---|
+| New invoice, header not saved yet | Only **Consortium**, if the operation carries it. Its list is empty and its new button is disabled until you save the header |
+| Saved draft | The tabs of the options the operation carries. If you change the operation, the tabs update |
+| Processed invoice | The tabs of the options the invoice holds data for, even if the operation changed afterwards |
+
+The **Health**, **Wildcard** and **Document References** tabs appear after the header is saved. When you process the invoice, the data of options that its operation does not carry is removed.
+
+Besides the option tabs, the invoice has **Customer data**, **Invoice Detail** and **Taxes**. **IFRS accounting** and **Tax accounting** exist but are hidden by default.
+
+## Ordinary invoice
+
+An invoice whose operation carries no option is an ordinary invoice. You choose the customer, the commercial condition and the lines, save, review the **Taxes** tab and process. Everything else on this page is an addition to this flow.
+
+## Consortium invoice
+
+Use it when the customer you bill is a consortium or union and each member must carry its part of the withholding.
+
+1. Tick **Consortium** in the operation's **Configuration**.
+2. Create the invoice and save its header. The **Consortium** tab accepts members once the header exists.
+3. In the **Consortium** tab, add one row per member: choose the **Document type** first, then the **Stakeholder** (the member), and type its **Share (%)**.
+4. Process the invoice.
+
+| Rule | What it means |
+|---|---|
+| Share | Each share is above 0 and at most 100 |
+| Total | The shares of the invoice add up to exactly 100 when you process it |
+| One row per member | A stakeholder can appear only once on the same invoice. The customer itself can be a member |
+| Locked after processing | You cannot add, edit or delete members once the invoice is processed, or if another module created it |
+
+### Messages you may see
+
+| Situation | English message |
+|---|---|
+| The operation bills a consortium and the invoice has no members | "The invoice has no consortium members: register them before processing it." |
+| The shares do not add up to 100 | "The consortium shares add up to the total shown and must add up to 100." |
+| A share is 0, negative or above 100 | "The stakeholder's share in the consortium must be above 0 and at most 100." |
+| You change the consortium of a processed invoice | "Cannot change the consortium of the invoice: it is processed or was created by another module." |
+
+The invoice is refused: you cannot process it without members. Register the members, or untick **Consortium** in the operation if the invoice is not a consortium invoice.
+
+### How the income withholding is split
+
+The income withholding (ReteFuente) is calculated once per member, on the member's share of each line, and it posts in the member's name. The minimum base of the withholding is also measured on the member's share, not on the whole invoice. The member's own tax profile is used, not your company's.
+
+Every other tax stays on the whole invoice: VAT, ICA, ReteIVA, ReteICA, stamps and contributions.
+
+**Example.** Services invoiced for 10,000,000 with a 4 % income withholding. Two members: member A with 60 % and member B with 40 %.
+
+| Member | Share | Base of the share | Withholding at 4 % |
+|---|---|---|---|
+| A | 60 % | 6,000,000 | 240,000 |
+| B | 40 % | 4,000,000 | 160,000 |
+
+Each base is compared with the minimum on its own. With the 2026 UVT, the services minimum is 104,748, and both shares are above it. If B's share were below the minimum, B would carry no withholding and A would still carry its own. VAT is calculated on the 10,000,000 as a whole.
+
+## Health invoice
+
+Use it when you bill health services and the electronic invoice must carry the RIPS billing data.
+
+1. Tick **Health** in the operation's **Configuration**.
+2. Save the invoice header.
+3. In the **Health** tab, fill the billing data.
+
+| Field | Required | What it holds |
+|---|---|---|
+| **Billing profile** | Yes | The profile that provides the user data, provider code, payment modality, coverage, contract and policy number |
+| **Provider code** | Yes | The code of the provider that renders the service |
+| **Payment modality** | Yes | How the service is paid |
+| **Coverage** | Yes | The coverage plan |
+| **Contract number** | Yes | The contract the service is billed under. If there is none, the system keeps it empty |
+| **Policy number** | Yes | The policy the service is billed under. If there is none, the system keeps it empty |
+| **Start date**, **End date** | No | The period of the service |
+| **Moderating fee**, **Copayment**, **Recovery fee**, **Shared payment** | No | The amounts the user pays |
+| **Authorization number**, **Mipres prescription number** | No | The authorization and prescription references |
+
+**User data** (**User type**, **Voluntary plan type**, **Document type**, **Document number**, **First name**, **Second name**, **First surname**, **Second surname**) is optional as a whole, but all or nothing: if you fill any of it, the system asks for the rest of it.
+
+The invoice is treated as a health document when a line charges a health service or when it has billing data. A document that mixes services reported in the RIPS with services that are not is flagged. Invoice the two kinds on separate invoices.
+
+## Wildcards and document references
+
+- **Wildcards**: the **Wildcard** tab appears on the invoice when the operation carries the option.
+- **Document references**: the **Document References** tab appears on the invoice when the operation carries the option, and it holds the references to other documents.
+
+Both tabs appear after the header is saved. If the operation does not carry the option when you process, the data of that tab is removed.
+
+## Invoice with retention guarantee
+
+The customer keeps a percentage of the invoice until it receives the work. The invoice total does not change. See [Retention guarantee](/operations/retention-guarantee) for the setup, the calculation and the release.
+
+## Invoice for public works
+
+Stamps and the public works contribution reduce what the customer pays and are not part of the electronic invoice. They depend on the customer's tax profile, the product and the place of the line. See [Stamps and public works taxes](/finance/tax-public-works).
+
+## Your own ICA and ReteICA on the invoice
+
+| Case | What happens | Changes the invoice total |
+|---|---|---|
+| Your company answers **Causa ICA por factura** (causes ICA per invoice) with Yes | The invoice causes your own ICA, with the municipality and activity of the line, and posts it to ICA payable against ICA expense | No |
+| Your company does not answer it | No own ICA on the invoice | No |
+| The customer is an ICA withholding agent in the line's municipality | ReteICA is withheld from you | Yes, it lowers what the customer pays |
+
+Your own ICA needs an account map row. See [CIIU, ICA activity and ReteICA](/finance/tax-ica-activity) and [Tax account map](/finance/tax-account-map). To load rates by activity, see [ICA activity rates](/finance/tax-activity-rates).
+
+## The Taxes tab and processing
+
+The **Taxes** tab shows what the system calculated from your setup. Review it before you process.
+
+Processing is all or nothing: if any check fails, the system refuses the invoice with a message and posts nothing. Fix what the message says and process again.
+
+<Warning>
+A processed invoice cannot be reopened, voided or sent back to draft. To correct it, register a credit note or a return.
+</Warning>
+
+## Point-of-sale sales are a separate document
+
+A sale at the point of sale is not a customer invoice. It uses the same tax engine, but it has no option tabs, no consortium and no retention guarantee. See [Point of sale](/operations/pos).
+
+## Before you invoice
+
+| Check | Where |
+|---|---|
+| The operation carries the options this invoice needs | **Configuration** field of the **Operation** form |
+| The customer has the tax facts the invoice needs | Customer's [Tax profile](/finance/tax-fiscal-profile) |
+| The products have a tax category and a withholding category | [Products](/finance/tax-products) |
+| Every line has its place when a municipal or departmental tax applies | Line of the invoice |
+| A consortium invoice has members whose shares add up to 100 | **Consortium** tab |
+| A health invoice has the required billing data | **Health** tab |
+| A retention guarantee invoice has a credit condition and the accounts | [Retention guarantee](/operations/retention-guarantee) |
+| Every tax the invoice produces has a row in the account map | [Tax account map](/finance/tax-account-map) |
