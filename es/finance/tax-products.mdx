@@ -23,6 +23,7 @@ Abre **Inventario → Tipos de producto**.
 | **IVA no descontable (mayor valor del gasto)** | En una compra, el IVA va al costo y no se descuenta | No |
 | **Cuenta de IVA mayor valor** | La cuenta que recibe el IVA no descontado de un tipo de servicio marcado como activo fijo o IVA no descontable. Un tipo de bien deja ese IVA en el costo del bien | Cuando el tipo es un servicio con una de esas marcas |
 | **Se entrega dentro del servicio de salud** | Solo para prestadores de servicios de salud. La venta de estos bienes no lleva IVA. Consulta [Bienes que se entregan dentro de un servicio de salud](#bienes-que-se-entregan-dentro-de-un-servicio-de-salud) | No |
+| **Contrato de obra** | Solo para espacios de trabajo de la industria de la construcción. Activa solo la contribución de obra pública del 5 % para los clientes que la retienen. Nunca activa Pro Universidad Nacional. Consulta [Contratos de obra](#contratos-de-obra) | No |
 | **CIIU de venta** | La actividad económica con la que se venden estos productos. Ofrece solo los CIIU vivos de tu empresa, o de tu persona si eres persona natural | No |
 | **Actividad ICA de compra** | La actividad con la que se compra el producto, para el ReteICA. Es un selector sobre la tabla de actividades de los municipios | No |
 
@@ -87,21 +88,82 @@ Qué cambia y qué no:
 
 Si el IVA de la compra de esos bienes va al costo o se prorratea es una decisión de tu contador. El punto de venta toma la marca del tipo de producto.
 
+### Contratos de obra
+
+La marca **Contrato de obra** aparece solo en los espacios de trabajo de la industria de la construcción. Márcala en los tipos de producto que son contratos de obra pública. Los contratos de interventoría, consultoría y suministro no son contratos de obra.
+
+- Con la marca, y cuando el cliente contesta **Retiene contribución de obra pública** con Sí, la venta causa la contribución de obra pública del 5 %.
+- Sin la marca, esa contribución nunca se causa.
+- La marca **no** activa la estampilla Pro Universidad Nacional. Esa estampilla lee dos hechos de la ficha fiscal del producto: **Valor total del contrato de obra o conexo, en pesos** y **Año de firma del contrato**. El sistema los convierte a UVT del año de firma para escoger la tarifa. Cada contrato necesita su propio producto con esas dos respuestas.
+
+Consulta [Impuestos de obra pública](/es/finance/tax-public-works) para las tarifas, los rangos y los hechos del cliente.
+
 ### CIIU de venta
 
 Úsalo cuando tu empresa tiene varias actividades y cada producto se vende con una distinta. Por ejemplo, una empresa de tecnología con los CIIU 6201, 6202 y 6311 puede asignar la consultoría a 6202 y el software en la nube a 6311. El sistema revisa que el CIIU sea de tu empresa cuando lo escoges. Abrir un tipo y guardarlo sin tocar el CIIU de venta nunca se bloquea, aunque ese CIIU ya no esté en tu ficha.
 
 ## La ficha fiscal del producto
 
-Un producto hereda lo del tipo. En el bloque **Ficha fiscal** del producto, tabla **Atributos fiscales**, puedes cambiar, solo para ese producto:
+Un producto hereda lo del tipo. En la pestaña **Ficha fiscal** del producto, la tabla lista todos los hechos fiscales que piden las reglas de impuestos del tipo de producto, más las marcas **Activo fijo** e **IVA no descontable**. Lo que contestes prevalece sobre el tipo **para ese producto**, y los demás productos del tipo no cambian.
 
-| Atributo | Para qué |
+| Columna | Qué muestra |
 |---|---|
-| Activo fijo | El producto se compra como activo fijo aunque su tipo no lo sea |
-| IVA no descontable | El IVA de la compra del producto va al costo aunque su tipo no lo diga |
-| Grupo de actividad ICA | La actividad con la que se liquida el ICA y el ReteICA de este producto |
+| **Hecho fiscal** | El hecho que piden las reglas |
+| **Valor** | La respuesta. La editas en esta celda |
+| **Estado** | **Falta**, **Respondido** o **Sin responder** |
+| **Categoría fiscal** | La categoría fiscal cuyas reglas leen ese hecho |
 
-Lo que pongas en la ficha prevalece sobre el tipo **para ese producto**, y los demás productos del tipo no cambian. También son excluyentes: no puedes marcar activo fijo e IVA no descontable a la vez.
+Estados:
+
+| Estado | Significado |
+|---|---|
+| **Falta** (rojo) | Una base de impuesto lee este hecho y no tiene respuesta. Ese impuesto se liquida en cero. Nada bloquea el documento, así que respóndelo |
+| **Respondido** | El hecho tiene valor |
+| **Sin responder** | El hecho es opcional y no tiene valor |
+
+La ficha lista primero los hechos que faltan y luego los demás por nombre.
+
+Cómo usarla:
+
+1. Abre el producto y ve a su pestaña **Ficha fiscal**.
+2. Edita la celda **Valor** de cada hecho. Los hechos de sí/no ofrecen una lista, el grupo de actividad ICA ofrece la suya, los números reciben un número y el resto recibe texto.
+3. Guarda el producto. **Nada se guarda mientras editas una celda:** lo que escribes queda en un borrador hasta que el botón de guardar del producto guarda primero el producto y luego la ficha.
+
+Reglas al guardar:
+
+- El guardado es todo o nada. Si una fila falla, no se guarda ninguna y cada fila con error trae su propio mensaje.
+- Un número no puede ser negativo. Un hecho de sí/no solo admite sí o no. El grupo de actividad ICA debe ser uno de la lista. El año de firma del contrato debe tener cuatro dígitos, por ejemplo 2026.
+- **Activo fijo** e **IVA no descontable** no pueden ser Sí a la vez. El mensaje nombra los dos hechos.
+- **Valor total del contrato de obra o conexo, en pesos** y **Año de firma del contrato** se aceptan solo cuando **Es contrato de obra** es Sí, ya guardado o en el mismo guardado. Cada fila rechazada nombra su hecho y **Es contrato de obra**.
+- **Es contrato de obra** no puede quedar en Sí mientras el valor del contrato o el año de firma estén vacíos. El mensaje nombra los hechos vacíos.
+- Un hecho no puede aparecer dos veces.
+- Si vacías un valor, se borra su respuesta.
+- Si cambias **Es contrato de obra** a No, o lo vacías, se borran el valor del contrato y el año de firma guardados, así que la estampilla Pro Universidad Nacional deja de leerlos.
+- Cuando el guardado sale bien, la pantalla te dice cuántas filas cambiaron.
+
+### Hechos de una industria
+
+La ficha le muestra a cada empresa solo los hechos de su industria:
+
+- **Es contrato de obra**, **Valor total del contrato de obra o conexo, en pesos** y **Año de firma del contrato** se preguntan solo a los espacios de trabajo de la industria de la construcción o de una industria que depende de ella.
+- **Se entrega dentro del servicio de salud** se pregunta solo a los espacios de trabajo de la industria de la salud o de una industria que depende de ella.
+
+Los demás espacios de trabajo no ven esos hechos en la ficha. Por eso, un espacio de trabajo fuera de la construcción que firma contratos de obra pública no obtiene la estampilla Pro Universidad Nacional calculada desde la ficha.
+
+### Valor del contrato y año de firma
+
+El valor del contrato y el año de firma dependen de **Es contrato de obra**:
+
+1. Las dos filas aparecen siempre justo debajo de **Es contrato de obra**: primero el valor del contrato y luego el año de firma.
+2. Contesta **Es contrato de obra** con Sí, llena el valor del contrato y el año de firma, y guarda el producto una sola vez.
+
+Mientras **Es contrato de obra** esté en Sí, las dos filas son obligatorias y se marcan como faltantes hasta que las llenes. Un Sí con el valor o el año vacío se rechaza, y también un valor o un año sin ese Sí.
+
+Solo cuenta el Sí guardado en la ficha del producto. La marca **Contrato de obra** del tipo de producto no responde este hecho en la ficha: aunque el tipo esté marcado, contesta **Es contrato de obra** con Sí y llena las dos filas.
+
+<Note>
+Un producto nuevo muestra su ficha fiscal solo después del primer guardado. Si cambias el tipo de producto, la ficha muestra los hechos del tipo nuevo solo después de guardar.
+</Note>
 
 ## Cargue masivo
 

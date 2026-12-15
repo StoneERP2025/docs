@@ -1,0 +1,85 @@
+---
+title: "Tarifas de ICA por actividad"
+description: "La pantalla Tarifas por actividad: qué significa cada columna, qué filas son de solo lectura, cómo ganan tus tarifas propias al catálogo, el catálogo de Cali y cómo cargar tu propia tarifa."
+icon: "table-list"
+---
+
+El ICA y el ReteICA dependen del municipio y de la actividad. La pantalla **Tarifas por actividad** lista la tarifa de cada actividad en cada municipio. Fail Fast carga un catálogo de tarifas y tú puedes agregar las tuyas.
+
+## Qué ves
+
+La pantalla muestra las tarifas vigentes hoy, en la zona horaria de tu país. Una tarifa de tu empresa oculta la del catálogo para el mismo municipio y código de actividad.
+
+| Columna | Qué significa | Obligatoria |
+|---|---|---|
+| **Municipio** | El municipio que fija la tarifa. Ofrece solo municipios del país de tu empresa | Sí |
+| **Código de actividad** | El código de la actividad según el acuerdo municipal, de cuatro a seis dígitos, con el cero inicial | Sí |
+| **Nombre de la actividad** | El nombre de la actividad como lo escribe el acuerdo | Sí |
+| **CIIU** | El CIIU al que corresponde el código de actividad. Queda vacío cuando el código es una división de un CIIU. Ofrece solo los CIIU de tu país | No |
+| **Grupo de ICA** | El grupo de actividad: comercio, servicios, industrial, financiero, transporte, construcción, consultoría o profesión liberal. Queda vacío cuando el acuerdo no lo agrupa | No |
+| **Tarifa** | La tarifa sobre el denominador, que se muestra con dos decimales | Sí |
+| **Denominador** | 1, 10, 100, 1000 o 10000. Usa 1000 para una tarifa por mil | Sí |
+| **Vigencia** | Fechas desde y hasta, que se muestran como días. Incluye el día de inicio y no el día final | Sí |
+| **Fuente** | La norma de la que sale la tarifa: acuerdo, artículo o anexo | Sí |
+
+La fila siempre pertenece a tu empresa: nadie la elige.
+
+### Filas del catálogo y filas propias
+
+| Fila | De quién es | Qué puedes hacer |
+|---|---|---|
+| Fila del catálogo | El catálogo del país | Solo lectura. Los botones de editar y borrar están deshabilitados. El sistema rechaza un cambio con: "La tarifa de la actividad del municipio es del catálogo del país y sólo se puede leer." |
+| Fila propia | Tu empresa | Agregar, editar y borrar |
+
+Para el mismo municipio y código de actividad, el sistema usa tu tarifa propia.
+
+## Validaciones
+
+| Problema | Mensaje |
+|---|---|
+| El municipio no es de tu país | "El municipio no es un municipio del país de la empresa; elija una ciudad del país." |
+| El código no tiene de 4 a 6 dígitos | "El código de actividad debe tener entre 4 y 6 dígitos." |
+| El denominador no es permitido | "El denominador no es válido; use 1, 10, 100, 1000 o 10000." |
+| La tarifa es negativa | "La tarifa no puede ser negativa." |
+| La vigencia termina antes de empezar | "La vigencia debe empezar antes de terminar: el inicio no es anterior al final." |
+| Otra tarifa tuya para la misma actividad y municipio cruza las fechas | "La actividad del municipio ya tiene una tarifa propia con vigencia que se cruza con esta." |
+| El CIIU no existe en el catálogo de tu país | "El CIIU no existe en el catálogo de actividades del país de la empresa." |
+
+## Catálogo de Cali
+
+Santiago de Cali tiene un catálogo de actividades vigente desde el **1 de enero de 2027**, del Acuerdo 0643 de 2026. Tiene 440 actividades, con tarifas por mil. Las actividades de salud siguen el acuerdo de salud. Las tarifas por grupo de Cali se quedan como respaldo para las actividades que el catálogo no lista.
+
+Para el ReteICA en Cali, la base mínima es 15 UVT para bienes y 3 UVT para servicios.
+
+## Cómo elige el sistema el código de actividad de un renglón
+
+El sistema busca el código en este orden y se queda con el primero que encuentra:
+
+1. El CIIU del **tipo de producto**: el CIIU de venta en una venta, la actividad ICA de compra en una compra.
+2. La actividad que el vendedor declaró para ese municipio en su Perfil fiscal.
+3. El CIIU principal del vendedor.
+
+El código debe coincidir exacto: el CIIU 4620 no encuentra 46201. Los códigos se completan a mínimo cuatro dígitos. Si ninguna actividad coincide, el sistema usa la tarifa del grupo de actividad. Consulta [CIIU, actividad ICA y ReteICA](/es/finance/tax-ica-activity) y [Productos](/es/finance/tax-products).
+
+## Carga tu propia tarifa
+
+<Steps>
+  <Step title="Abre la pantalla">
+    Abre **Tarifas por actividad**.
+  </Step>
+  <Step title="Agrega una fila">
+    Elige el **Municipio**, luego escribe el **Código de actividad** y el **Nombre de la actividad** como los escribe el acuerdo municipal.
+  </Step>
+  <Step title="Relaciónala">
+    Si quieres, elige el **CIIU** y el **Grupo de ICA**.
+  </Step>
+  <Step title="Define la tarifa">
+    Escribe la **Tarifa**, elige el **Denominador** (1000 para una tarifa por mil) y define la **Vigencia**. Recuerda que el día final no se incluye.
+  </Step>
+  <Step title="Cita la fuente">
+    Escribe la **Fuente**: el acuerdo, artículo o anexo.
+  </Step>
+  <Step title="Guarda y verifica">
+    Guarda. Si aparece un mensaje, corrige el campo que nombra. Luego procesa una factura de prueba y revisa la explicación del impuesto, que dice qué actividad y tarifa usó. Consulta [Verificar los impuestos](/es/finance/tax-verify).
+  </Step>
+</Steps>

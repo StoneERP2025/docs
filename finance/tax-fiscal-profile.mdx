@@ -43,7 +43,7 @@ When you fill in the data, the notice disappears.
 
 ## The rows of a stakeholder
 
-A stakeholder has 16 rows.
+A stakeholder has 16 rows, plus the three customer rows described in [Customer data for stamps and public works](#customer-data-for-stamps-and-public-works).
 
 ### RUT data
 
@@ -89,6 +89,24 @@ These rows carry **Zone**, which you choose first. If the stakeholder operates i
 | `actividad_ica_codigo` | Selector of the activities of the row's municipality | Municipality, then the code. See [CIIU, ICA activity, and ReteICA](/finance/tax-ica-activity) |
 | `periodicidad_ica` | Bimonthly or Annual | Municipality, then how often they file ICA there |
 
+### Customer data for stamps and public works
+
+Three Yes/No rows say what a customer withholds from you when you sell to it. They carry no zone. You answer them in the customer's Tax profile, from the contract, the payment record or the customer's own voucher.
+
+| Row | Answer Yes if… | Person | Company |
+|---|---|---|---|
+| **Retiene estampillas** (withholds stamps) | The customer withholds the departmental stamps | No by default | Unanswered |
+| **Retiene contribución de obra pública** (withholds the public works contribution) | The customer withholds the 5 % public works contribution | No by default | Unanswered |
+| **Retiene estampilla Pro Universidad Nacional** (withholds the Pro Universidad Nacional stamp) | The customer withholds that stamp | No by default | Unanswered |
+
+For a company, an unanswered row counts as not withholding until you answer it.
+
+<Warning>
+The system does not check whether the customer belongs to the national order. Answer **Retiene estampilla Pro Universidad Nacional** with Yes only for public entities of the national order. If you answer Yes for another customer, the stamp is applied anyway.
+</Warning>
+
+See [Public works taxes](/finance/tax-public-works) for what each answer causes and what the product needs.
+
 ## Zone rules
 
 The zone tells the system in which municipality the answer is valid.
@@ -101,13 +119,14 @@ The zone tells the system in which municipality the answer is valid.
 
 ## Your own company
 
-In your own company's record, four more rows show up, which your company answers about itself. In the **Party** column they say **Answered as the company**:
+In your own company's record, five more rows show up, which your company answers about itself. In the **Party** column they say **Answered as the company**:
 
 | Row | What it is for |
 |---|---|
 | Self-withholding group | Comes from the principal CIIU. It decides whether your company is in a self-withholding group and at what rate |
 | Operates under a franchise | Your company answers it |
 | Producer or importer | Your company answers it |
+| **Causa ICA por factura** (ICA caused per invoice) | Your company answers Yes if it causes its own ICA on every sale and point-of-sale sale. Unanswered means No. See [Your own ICA and the ReteICA your customer withholds](/finance/tax-ica-activity#your-own-ica-and-the-reteica-your-customer-withholds) |
 | Provides health services excluded from VAT | Your company answers Yes if it provides human health services (a clinic, a medical center). With Yes, the goods of the types marked **Delivered within the health service** are sold without VAT. See [Goods delivered within a health service](/finance/tax-products#goods-delivered-within-a-health-service) |
 
 INC responsibility is a RUT row like the others: your company's comes from its own RUT, and a supplier's from theirs. A purchase from a restaurant or bar carries INC when the supplier is INC responsible and not in the Simple regime.

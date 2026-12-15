@@ -16,12 +16,67 @@ The POS screen shows a product catalog and a cart. To sell:
 
 - Add products to the cart — variants are supported, and a weight dialog captures the quantity for weighed products.
 - Take the payment.
-- Complete the sale — the documents (invoice or remisión) are generated from the sale.
+- Complete the sale. The sale is its own document: processing it posts the inventory exit, the accounting entry and the taxes. It is not turned into a customer invoice.
 - Add supporting documents when the sale needs them.
 
 An **open ticket** is a temporary order: you can hold it while the customer keeps shopping or steps away, and it becomes a sale when you complete it.
 
 **Returns** are supported against previous sales, so goods coming back are recorded against the original transaction.
+
+## Taxes at the point of sale
+
+A point-of-sale sale uses the same tax engine as a customer invoice. The system calculates the taxes of each line when the sale is processed. There is no separate tax screen.
+
+### Where the taxes come from
+
+| Data | Where you set it |
+|---|---|
+| VAT and withholding category of each product | The product type. See [Products](/finance/tax-products) |
+| Exceptions of one product | The product's fiscal sheet |
+| The customer's tax facts | The customer's [Tax profile](/finance/tax-fiscal-profile). A walk-in sale uses the **Default customer** of the POS configuration |
+| Your company's tax facts | Your company's Tax profile |
+| Accounts of each tax | The [Tax account map](/finance/tax-account-map) |
+
+### Setup checklist
+
+1. In **Branch configuration**, set the invoice operation and the return operation of the branch, its warehouse, the price list type and the commercial condition.
+2. In **POS configuration**, set the **Default customer** for walk-in sales.
+3. In the tax account map, add a row for every tax a sale can produce, with the return account for returns.
+4. If your company causes its own ICA per invoice, answer **Causa ICA por factura** (ICA caused per invoice) = Yes in your company's Tax profile. See [CIIU, ICA activity, and ReteICA](/finance/tax-ica-activity#own-ica-caused-per-invoice).
+
+If the branch has no invoice operation, the sale cannot be created from the open ticket.
+
+### Which municipality a sale uses
+
+ICA and ReteICA depend on the municipality. At the point of sale it is the place of the **branch warehouse**, because the tax follows where the stock moved. A line that carries its own place uses that one instead.
+
+### Own ICA and self-withholding
+
+Own ICA (when your company answers **Causa ICA por factura** = Yes) and the special income self-withholding are accounting entries for you. They **do not raise the sale total** and do not change what the customer pays. Both need an account, a counter account and a return account in the tax account map. If one is missing, the sale cannot be processed: it stays in error and the message names the customer and the total. Add the missing row and process again. A fixed-asset sale causes no own ICA.
+
+### Taxes on stamps and public works
+
+A walk-in customer has no stamp or public works facts, so those taxes do not apply. They apply only if the customer's Tax profile says so.
+
+### Returns
+
+A return reverses the taxes of the original sale in proportion to the quantity returned, posting them to the return accounts on the opposite side. The return needs the original sale to have been processed. If a tax has no return account, the return is rejected until you add it. You cannot return more than was sold.
+
+### Posted sales cannot be reopened
+
+A processed sale or return cannot be reopened, voided or sent back to draft. The system shows: "The document is already closed: it cannot be reopened, voided or sent back to draft. To correct it, register the document that reverses it." To correct a sale, register a return.
+
+### Health goods without VAT
+
+If your company answers **Provides health services excluded from VAT** with Yes, goods of a product type marked **Delivered within the health service** are sold without VAT. The point of sale reads that mark from the product type and does not let you change it per line. A good you sell loose must belong to a type without the mark. See [Goods delivered within a health service](/finance/tax-products#goods-delivered-within-a-health-service).
+
+### What the point of sale does not have
+
+- **Retention guarantee.** A point-of-sale sale never keeps one, even if the commercial condition has a percentage.
+- **Consortium.** The sale is never split among members.
+- **The invoice option tabs** (Health, Wildcards, Document references and Consortium). They belong to the customer invoice. See [Customer invoice](/operations/customer-invoice).
+
+The branch closure does not post the taxes of the sales. It checks every sale and return total against what was recorded for the tax authority and posts the taxes of card liquidation.
 
 ## Cash sessions
 

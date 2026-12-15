@@ -72,13 +72,61 @@ The municipality does not come from the branch or from the stakeholder's domicil
 - ReteICA is withheld only if the buyer is an ICA withholding agent **in that municipality**. See [Tax profile](/finance/tax-fiscal-profile#ica-data-by-municipality).
 - If the line's municipality has no ReteICA rule at all, the system warns you **once** in the document, not on every line.
 
-## Your own ICA does not appear on the sales invoice
+## Your own ICA and the ReteICA your customer withholds
 
-The seller files and pays ICA on their income, every two months or every year. It is not charged to the customer and it is not settled invoice by invoice. That is why a sales invoice shows no line of own ICA.
+Two different ICA amounts can appear on a sale. They are not the same thing.
 
-The only ICA that appears on a sale is the **ReteICA withheld from your company**, when the customer is an ICA withholding agent in the line's municipality.
+| | Own ICA caused per invoice | ReteICA withheld by the customer |
+|---|---|---|
+| Who pays it | You, as the seller | The customer withholds it from what it pays you |
+| When it applies | Your company answers **Causa ICA por factura** (ICA caused per invoice) = Yes | The customer is an ICA withholding agent in the line's municipality |
+| Changes the invoice total | No | Yes, the customer pays you less |
+| Account map role | **What I cause** | **What the customer withholds from me** |
 
-Fail Fast does not calculate your own ICA per period yet: your accountant prepares the ICA return outside the system. The data below is what that calculation will read, so keep it complete.
+### Own ICA caused per invoice
+
+Your company decides this once, with the company fact **Causa ICA por factura** in its [Tax profile](/finance/tax-fiscal-profile). If you answer Yes, the system causes your own ICA on every sale and every point-of-sale sale. If you leave it unanswered or answer No, the system behaves as before and causes no own ICA on sales.
+
+When the fact is Yes:
+
+- The rate comes from the municipality and the activity of each line. See [Which activity the system uses](#which-activity-the-system-uses) and [Activity rates](/finance/tax-activity-rates).
+- The **invoice total does not change**. The customer pays the same. The ICA is an accounting entry for you: it posts to the **ICA payable** account against the **ICA expense** account.
+- A credit note or a return reverses the ICA in the same proportion, using the **return account** of the row.
+- The sale of a fixed asset (a product whose type has the **Fixed asset** mark) causes no own ICA and suffers no ReteICA.
+- Fees that are not settled invoice by invoice, such as notices and boards, are not part of this.
+
+To post it you need a row in the [tax account map](/finance/tax-account-map) for the ICA concept with the role **What I cause**: the account (ICA payable), the counter account (ICA expense) and the return account. Both accounts must have **Require tax** = Yes. If the row is missing, the system rejects the posting and tells you which tax, role and zone have no account configured, or that the account is not marked to carry tax, or that a credit note has no return account. Fix the map and process again.
+
+### ReteICA withheld by the customer
+
+When the customer is an ICA withholding agent in the line's municipality, the customer withholds ReteICA from you. It reduces what the customer pays, it does not depend on **Causa ICA por factura**, and it posts with the role **What the customer withholds from me**. Sellers that self-withhold ICA are excluded, and each municipality has its own minimum bases.
+
+<Note>
+The system does not calculate your ICA return by period. Your accountant still prepares it outside the system.
+</Note>
+
+## The place each tax asks for
+
+Not every tax is declared at the same level. When a tax line captures a place, the system checks that the place is at the level the tax asks for.
+
+| Tax | Place it asks for |
+|---|---|
+| ICA and ReteICA | Municipality |
+| Departmental stamps | Department |
+| Taxes declared for the whole country (such as income withholding, the public works contribution and Pro Universidad Nacional) | None: leave the place empty |
+
+A company exception placed on a city makes that tax ask your company for a city, even if the tax is national otherwise.
+
+The check applies to the tax lines of receipts, of customer and supplier notes, of bank and cash notes, and of payment settlement. If the place does not fit, the system refuses the whole save with one of two messages:
+
+- "The tax is declared for the whole country and takes no place. Leave the place empty."
+- "The place does not fit the tax. Choose a place of the country at the level the tax is declared in." The place must also belong to your company's country.
+
+In the tax lines window of a receipt, the place selector lists only places of your company's country, shows each municipality as "City - Department (DANE code)", for example "Ciudad Ejemplo - Departamento (00001)", and is filtered: it offers only the places at the level of the tax you chose, it clears when you change the tax, and it suggests the place of the invoice or branch taken to that level. In the other documents the system refuses a wrong place with the messages above but does not filter the selector.
+
+Rows saved before this check stay as they are.
+
+To see and edit the municipal rates, including the Cali activity table, see [Activity rates](/finance/tax-activity-rates).
 
 ## A carrier with ReteICA in several cities
 
@@ -90,6 +138,8 @@ A carrier provides the service in several cities. On the document line, the muni
 |---|---|
 | Your company's CIIU with the principal marked | Your company's record |
 | Your company's ICA activity and periodicity in each municipality where you sell | Your company's Tax profile |
+| The company fact **Causa ICA por factura** answered Yes, if you cause your own ICA per invoice | Your company's Tax profile |
+| The ICA rows in the tax account map (account, counter account, return account) | [Tax account map](/finance/tax-account-map) |
 | The sales CIIU of each product type, if your company has several activities | Product type |
 | That the customer is an ICA withholding agent in the municipality | The customer's Tax profile |
 | The supplier's ICA activity and periodicity, if the buyer withholds ICA | The supplier's Tax profile |

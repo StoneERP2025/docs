@@ -1,0 +1,85 @@
+---
+title: "ICA activity rates"
+description: "The Activity rates screen: what each column means, which rows are read only, how your own rates win over the catalog, the Cali catalog and how to load your own rate."
+icon: "table-list"
+---
+
+ICA and ReteICA depend on the municipality and on the activity. The **Activity rates** screen lists the rate of each activity in each municipality. Fail Fast loads a catalog of rates, and you can add your own.
+
+## What you see
+
+The screen shows the rates in force today, in your country's time zone. A rate of your company hides the catalog rate for the same municipality and activity code.
+
+| Column | What it means | Required |
+|---|---|---|
+| **Municipality** | The municipality that sets the rate. It offers only municipalities of your company's country | Yes |
+| **Activity code** | The activity code of the municipal agreement, four to six digits, with the leading zero | Yes |
+| **Activity name** | The activity name as the agreement writes it | Yes |
+| **CIIU** | The CIIU the activity code maps to. It stays empty when the code is a split of a CIIU. It offers only your country's CIIU | No |
+| **ICA group** | The activity group: commerce, services, industrial, financial, transport, construction, consulting or liberal profession. It stays empty when the agreement does not group it | No |
+| **Rate** | The rate over the denominator, shown with two decimals | Yes |
+| **Denominator** | 1, 10, 100, 1000 or 10000. Use 1000 for a rate per mil | Yes |
+| **Validity** | From and to dates, shown as days. The start day is included and the end day is excluded | Yes |
+| **Source** | The norm the rate comes from: agreement, article or annex | Yes |
+
+The row always belongs to your company: nobody chooses it.
+
+### Catalog rows and your own rows
+
+| Row | Who owns it | What you can do |
+|---|---|---|
+| Catalog row | The country catalog | Read only. The edit and delete buttons are disabled. The system refuses a change with: "The rate of the activity of the municipality belongs to the country catalog and can only be read." |
+| Your own row | Your company | Add, edit and delete |
+
+For the same municipality and activity code, your own rate is the one the system uses.
+
+## Validations
+
+| Problem | Message |
+|---|---|
+| The municipality is not in your country | "The municipality is not a municipality of the company's country; pick a city of the country." |
+| The code does not have 4 to 6 digits | "The activity code must have 4 to 6 digits." |
+| The denominator is not allowed | "The denominator is not valid; use 1, 10, 100, 1000 or 10000." |
+| The rate is negative | "The rate cannot be negative." |
+| The validity ends before it starts | "The validity must start before it ends: the start is not before the end." |
+| Another rate of yours for the same activity and municipality overlaps the dates | "The activity of the municipality already has an own rate valid in that period that overlaps this one." |
+| The CIIU does not exist in your country's catalog | "The CIIU does not exist in the activity catalog of the company's country." |
+
+## Cali catalog
+
+Santiago de Cali has an activity catalog valid from **January 1, 2027**, from Acuerdo 0643 of 2026. It has 440 activities, with rates per mil. Health activities follow the health acuerdo. The group rates of Cali stay as the fallback for activities the catalog does not list.
+
+For ReteICA in Cali, the minimum base is 15 UVT for goods and 3 UVT for services.
+
+## How the system picks the activity code of a line
+
+The system looks for the code in this order and keeps the first one it finds:
+
+1. The CIIU of the **product type**: the sales CIIU on a sale, the purchase ICA activity on a purchase.
+2. The activity the seller declared for that municipality in its Tax profile.
+3. The seller's principal CIIU.
+
+The code must match exactly: CIIU 4620 does not find 46201. Codes are padded to at least four digits. If no activity matches, the system uses the rate of the activity group. See [CIIU, ICA activity and ReteICA](/finance/tax-ica-activity) and [Products](/finance/tax-products).
+
+## Load your own rate
+
+<Steps>
+  <Step title="Open the screen">
+    Open **Activity rates**.
+  </Step>
+  <Step title="Add a row">
+    Choose the **Municipality**, then type the **Activity code** and the **Activity name** as the municipal agreement writes them.
+  </Step>
+  <Step title="Map it">
+    Optionally choose the **CIIU** and the **ICA group**.
+  </Step>
+  <Step title="Set the rate">
+    Type the **Rate**, choose the **Denominator** (1000 for a rate per mil), and set the **Validity**. Remember that the end day is excluded.
+  </Step>
+  <Step title="Cite the source">
+    Type the **Source**: the agreement, article or annex.
+  </Step>
+  <Step title="Save and check">
+    Save. If a message appears, fix the field it names. Then process a test invoice and review the tax explanation, which says which activity and rate it used. See [Verify taxes](/finance/tax-verify).
+  </Step>
+</Steps>

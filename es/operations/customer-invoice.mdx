@@ -1,0 +1,162 @@
+---
+title: "Factura de venta"
+description: "Cómo se factura una venta: las opciones de Configuración de la operación, el consorcio, la salud, la retegarantía, la obra pública y el ICA, y qué revisar antes de procesar."
+icon: "file-invoice-dollar"
+---
+
+La factura de venta es el documento de cobro de [Ventas](/es/operations/sales). Lo que muestra la factura y los datos adicionales que pide los decide su **operación**, y las opciones que marcas en el campo **Configuración** de la operación. Los impuestos no se digitan: el sistema los calcula al guardar, con tu configuración de impuestos (consulta [Impuestos](/es/finance/tax-configuration)).
+
+## Qué decide cómo se factura
+
+Toda factura pertenece a una operación. La operación dice qué opciones lleva la factura.
+
+| Opción | Etiqueta en **Configuración** | Pestaña que agrega a la factura | La usa la factura de venta |
+|---|---|---|---|
+| Salud | **Salud** | **Salud** | Sí |
+| Comodines | **Comodines** | **Comodín** | Sí |
+| Referencias a documentos | **Referencias a documentos** | **Referencias a documentos** | Sí |
+| Consorcio | **Consorcio** | **Consorcio** | Sí |
+| Remesa | **Remesa** | Ninguna | No. Está en la lista, pero la factura de venta la ignora |
+| Periodo de facturación | **Periodo de Facturación** | Ninguna | No. Está en la lista, pero la factura de venta la ignora |
+
+Puedes marcar varias opciones en la misma operación. La retegarantía, los impuestos de obra pública y el ICA no son opciones: salen de tus condiciones comerciales, productos y perfil fiscal, y se explican abajo.
+
+### Dónde configurar las opciones
+
+1. Abre el formulario **Operación** de la operación con la que facturas. Consulta [Operaciones](/es/finance/operations).
+2. En el campo **Configuración**, marca las opciones que necesita la operación.
+3. Guarda la operación.
+
+### Cuándo aparece cada pestaña
+
+| Estado de la factura | Pestañas que ves |
+|---|---|
+| Factura nueva, encabezado sin guardar | Solo **Consorcio**, si la operación lo lleva. Su lista está vacía y su botón de nuevo está deshabilitado hasta guardar el encabezado |
+| Borrador guardado | Las pestañas de las opciones que lleva la operación. Si cambias la operación, las pestañas se actualizan |
+| Factura procesada | Las pestañas de las opciones de las que la factura guarda datos, aunque la operación haya cambiado después |
+
+Las pestañas **Salud**, **Comodín** y **Referencias a documentos** aparecen después de guardar el encabezado. Al procesar la factura, se eliminan los datos de las opciones que su operación no lleva.
+
+Además de las pestañas de opciones, la factura tiene **Datos del cliente**, **Detalle de la factura** e **Impuestos**. **Contabilidad NIIF** y **Contabilidad fiscal** existen pero están ocultas por defecto.
+
+## Factura ordinaria
+
+Una factura cuya operación no lleva ninguna opción es una factura ordinaria. Eliges el cliente, la condición comercial y los renglones, guardas, revisas la pestaña **Impuestos** y procesas. Todo lo demás de esta página se suma a este flujo.
+
+## Factura de consorcio
+
+Úsala cuando el cliente al que facturas es un consorcio o una unión temporal y cada integrante debe cargar su parte de la retención.
+
+1. Marca **Consorcio** en la **Configuración** de la operación.
+2. Crea la factura y guarda su encabezado. La pestaña **Consorcio** recibe integrantes cuando el encabezado ya existe.
+3. En la pestaña **Consorcio**, agrega una fila por integrante: elige primero el **Tipo de documento**, luego el **Tercero** (el integrante) y escribe su **Participación (%)**.
+4. Procesa la factura.
+
+| Regla | Qué significa |
+|---|---|
+| Participación | Cada participación es mayor que 0 y como máximo 100 |
+| Total | Las participaciones de la factura suman exactamente 100 al procesarla |
+| Una fila por integrante | Un tercero puede aparecer una sola vez en la misma factura. El cliente mismo puede ser integrante |
+| Bloqueo al procesar | No puedes agregar, editar ni borrar integrantes cuando la factura está procesada o si la creó otro módulo |
+
+### Mensajes que puedes ver
+
+| Situación | Mensaje |
+|---|---|
+| La operación factura un consorcio y la factura no tiene integrantes | "La factura no tiene consorciados: regístrelos antes de procesarla." |
+| Las participaciones no suman 100 | "Los porcentajes del consorcio suman el total indicado y deben sumar 100." |
+| Una participación es 0, negativa o mayor que 100 | "La participación del tercero en el consorcio debe ser mayor que 0 y como máximo 100." |
+| Cambias el consorcio de una factura procesada | "No se puede modificar el consorcio de la factura: está procesada o la creó otro módulo." |
+
+La factura se rechaza: no se puede procesar sin integrantes. Registra los integrantes, o quita **Consorcio** de la operación si la factura no es de consorcio.
+
+### Cómo se reparte la retención en la fuente
+
+La retención en la fuente (ReteFuente) se calcula una vez por integrante, sobre su participación en cada renglón, y se contabiliza a nombre del integrante. El mínimo base de la retención también se mide sobre la participación del integrante, no sobre toda la factura. Se usa el perfil fiscal del integrante, no el de tu empresa.
+
+Todos los demás impuestos se quedan sobre toda la factura: IVA, ICA, ReteIVA, ReteICA, estampillas y contribuciones.
+
+**Ejemplo.** Servicios facturados por 10.000.000 con retención en la fuente del 4 %. Dos integrantes: A con 60 % y B con 40 %.
+
+| Integrante | Participación | Base de su parte | Retención al 4 % |
+|---|---|---|---|
+| A | 60 % | 6.000.000 | 240.000 |
+| B | 40 % | 4.000.000 | 160.000 |
+
+Cada base se compara con el mínimo por separado. Con la UVT de 2026, el mínimo de servicios es 104.748 y ambas partes lo superan. Si la parte de B estuviera por debajo del mínimo, B no tendría retención y A conservaría la suya. El IVA se calcula sobre los 10.000.000 completos.
+
+## Factura de salud
+
+Úsala cuando facturas servicios de salud y la factura electrónica debe llevar los datos de facturación de los RIPS.
+
+1. Marca **Salud** en la **Configuración** de la operación.
+2. Guarda el encabezado de la factura.
+3. En la pestaña **Salud**, llena los datos de facturación.
+
+| Campo | Obligatorio | Qué contiene |
+|---|---|---|
+| **Perfil de facturación** | Sí | El perfil que aporta los datos del usuario, el código del prestador, la modalidad de pago, la cobertura, el contrato y la póliza |
+| **Código del proveedor** | Sí | El código del prestador que presta el servicio |
+| **Modalidad de pago** | Sí | Cómo se paga el servicio |
+| **Cobertura** | Sí | El plan de cobertura |
+| **Número de contrato** | Sí | El contrato bajo el que se factura el servicio. Si no hay, el sistema lo guarda vacío |
+| **Número de póliza** | Sí | La póliza bajo la que se factura el servicio. Si no hay, el sistema la guarda vacía |
+| **Fecha de inicio**, **Fecha de finalización** | No | El periodo del servicio |
+| **Cuota moderadora**, **Copago**, **Cuota de recuperación**, **Pago compartido** | No | Los valores que paga el usuario |
+| **Número de Autorización**, **Número de prescripción Mipres** | No | Las referencias de autorización y de prescripción |
+
+Los **datos del usuario** (**Tipo de usuario**, **Tipo de plan voluntario**, **Tipo de documento**, **Número de documento**, **Primer nombre**, **Segundo nombre**, **Primer apellido**, **Segundo apellido**) son opcionales en conjunto, pero todo o nada: si llenas alguno, el sistema pide el resto.
+
+La factura se trata como documento de salud cuando un renglón cobra un servicio de salud o cuando tiene datos de facturación. Un documento que mezcla servicios reportados en los RIPS con servicios que no lo son queda señalado. Factura los dos tipos en facturas separadas.
+
+## Comodines y referencias a documentos
+
+- **Comodines**: la pestaña **Comodín** aparece en la factura cuando la operación lleva la opción.
+- **Referencias a documentos**: la pestaña **Referencias a documentos** aparece en la factura cuando la operación lleva la opción, y guarda las referencias a otros documentos.
+
+Ambas pestañas aparecen después de guardar el encabezado. Si al procesar la operación no lleva la opción, se eliminan los datos de esa pestaña.
+
+## Factura con retegarantía
+
+El cliente retiene un porcentaje de la factura hasta recibir la obra. El total de la factura no cambia. Consulta [Retegarantía](/es/operations/retention-guarantee) para la configuración, el cálculo y la liberación.
+
+## Factura de obra pública
+
+Las estampillas y la contribución de obra pública reducen lo que paga el cliente y no viajan en la factura electrónica. Dependen del perfil fiscal del cliente, del producto y del lugar del renglón. Consulta [Estampillas y contribución de obra pública](/es/finance/tax-public-works).
+
+## Tu propio ICA y el ReteICA en la factura
+
+| Caso | Qué pasa | Cambia el total de la factura |
+|---|---|---|
+| Tu empresa responde **Causa ICA por factura** con Sí | La factura causa tu propio ICA, con el municipio y la actividad del renglón, y lo contabiliza en ICA por pagar contra el gasto de ICA | No |
+| Tu empresa no lo responde | No hay ICA propio en la factura | No |
+| El cliente es agente retenedor de ICA en el municipio del renglón | Te retienen ReteICA | Sí, baja lo que paga el cliente |
+
+Tu propio ICA necesita una fila en el mapa de cuentas. Consulta [CIIU, actividad ICA y ReteICA](/es/finance/tax-ica-activity) y [Mapa de cuentas de impuestos](/es/finance/tax-account-map). Para cargar tarifas por actividad, consulta [Tarifas de ICA por actividad](/es/finance/tax-activity-rates).
+
+## La pestaña Impuestos y el procesamiento
+
+La pestaña **Impuestos** muestra lo que el sistema calculó con tu configuración. Revísala antes de procesar.
+
+El procesamiento es todo o nada: si falla alguna verificación, el sistema rechaza la factura con un mensaje y no contabiliza nada. Corrige lo que dice el mensaje y procesa de nuevo.
+
+<Warning>
+Una factura procesada no se puede reabrir, anular ni volver a borrador. Para corregirla, registra una nota crédito o una devolución.
+</Warning>
+
+## Las ventas del punto de venta son otro documento
+
+Una venta en el punto de venta no es una factura de venta. Usa el mismo motor de impuestos, pero no tiene pestañas de opciones, ni consorcio, ni retegarantía. Consulta [Punto de venta](/es/operations/pos).
+
+## Antes de facturar
+
+| Verifica | Dónde |
+|---|---|
+| La operación lleva las opciones que necesita esta factura | Campo **Configuración** del formulario **Operación** |
+| El cliente tiene los hechos fiscales que necesita la factura | [Perfil fiscal](/es/finance/tax-fiscal-profile) del cliente |
+| Los productos tienen categoría fiscal y categoría de retención | [Productos](/es/finance/tax-products) |
+| Cada renglón tiene su lugar cuando aplica un impuesto municipal o departamental | Renglón de la factura |
+| Una factura de consorcio tiene integrantes cuyas participaciones suman 100 | Pestaña **Consorcio** |
+| Una factura de salud tiene los datos de facturación obligatorios | Pestaña **Salud** |
+| Una factura con retegarantía tiene condición a crédito y las cuentas | [Retegarantía](/es/operations/retention-guarantee) |
+| Cada impuesto que produce la factura tiene fila en el mapa de cuentas | [Mapa de cuentas de impuestos](/es/finance/tax-account-map) |

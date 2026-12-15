@@ -1,0 +1,94 @@
+---
+title: "Retention guarantee"
+description: "How to bill with a retention guarantee: setup, calculation, what processing posts, how to release it with a receipt, credit notes and every refusal message."
+icon: "hand-holding-dollar"
+---
+
+A retention guarantee (retegarantía) is a percentage of an invoice that the customer keeps until it receives the work. It is not a tax. The invoice total, the electronic invoice, the income and the VAT do not change.
+
+What changes is the receivable. The system splits it into the normal installments, which fall due as usual, plus a separate **Retention guarantee** balance with no due date. That balance is never overdue and the aging report shows it apart.
+
+## Who sees the fields
+
+The retention guarantee fields of the commercial condition, the customer type and the product type mark **Works contract** are shown only to workspaces of the construction industry. On a commercial condition, the fields appear only when the condition has installments. The percentage and value fields of the invoice are on the invoice form.
+
+## Set it up
+
+<Steps>
+  <Step title="Commercial condition">
+    Open the commercial condition. It must have installments, because a retention guarantee needs a credit condition. Fill **Retention guarantee percentage** and choose **Retention guarantee base**: **Subtotal before VAT** or **Total with VAT**. The condition refuses a percentage of 100 or more, a negative one, a percentage without a base, and a percentage without installments.
+  </Step>
+  <Step title="Customer type">
+    Open the customer type and choose the **Retention guarantee account**. It is the receivable account where what customers of this type retain is recorded.
+  </Step>
+  <Step title="Invoice percentage (optional)">
+    On the invoice, **Retention guarantee percentage** starts empty. Leave it empty to take the condition's percentage. Type a percentage to override the condition's. Type zero to retain nothing on this invoice. **Retention guarantee value** is read only: the system writes it when you process.
+  </Step>
+</Steps>
+
+| Invoice percentage | What the invoice retains |
+|---|---|
+| Empty | The percentage of the commercial condition |
+| A number | That number, even if the condition says otherwise |
+| Zero | Nothing |
+
+## The calculation
+
+Retention = base × percentage ÷ 100, rounded to cents. The installments share the rest of the total. Withholdings do not lower the base.
+
+**Example with base Subtotal before VAT.** Subtotal 10,000,000, VAT 1,900,000, total 11,900,000, percentage 5 %.
+
+| Item | Value |
+|---|---|
+| Base (subtotal) | 10,000,000 |
+| Retention guarantee | 500,000 |
+| Installments share | 11,400,000 |
+
+**Example with base Total with VAT.** Same invoice, same 5 %. The base is the total with VAT, before withholdings.
+
+| Item | Value |
+|---|---|
+| Base (total) | 11,900,000 |
+| Retention guarantee | 595,000 |
+| Installments share | 11,305,000 |
+
+In both cases the invoice total stays 11,900,000.
+
+## What processing posts
+
+| Part | Where it goes |
+|---|---|
+| Installments | The receivable account, with their due dates |
+| Retention guarantee | The **Retention guarantee account** of the customer type, with the cost center of the invoice. The balance has no due date |
+
+The balance is described as "Retention guarantee of the percentage %".
+
+## Release it with a receipt
+
+There is no separate release document. You release with an ordinary receipt.
+
+1. Create a receipt for the customer, as for any collection.
+2. In the open balances, the retention guarantee balance appears with **0** as the payment. The system never spreads a payment on it by itself.
+3. Type the amount you release on that balance.
+4. Process the receipt. The amount credits the retention guarantee account, not the customers account.
+
+## Credit notes
+
+A credit note on an invoice with a retention guarantee is proportional: the retention takes the part of the credit that matches its weight in the invoice total, never more than it has open. It takes more only when the open installments cannot absorb the rest of the credit.
+
+Confirm credit notes of one such invoice one at a time. Returns are refused: register a credit note on the invoice instead.
+
+## Messages you may see
+
+| Message | Why | Fix |
+|---|---|---|
+| "A retention guarantee needs a credit condition, with no payments on the invoice and no automatic credit note; the condition is the condition." | The invoice has a cash condition, payment lines or an automatic credit note | Use a condition with installments, remove the payments, or set the invoice percentage to zero |
+| "The commercial condition does not say what the retention guarantee is calculated on." | The condition has no base | Choose **Retention guarantee base** in the condition |
+| "The customer type has no retention guarantee account." | The customer type has no account | Choose **Retention guarantee account** in the customer type |
+| "The retention guarantee leaves nothing receivable of the invoice, whose total is the total." | The retention equals or exceeds what would be receivable | Lower the percentage |
+| "The invoice has a retention guarantee and its credit notes are confirmed one at a time; confirm this one on its own." | You confirmed several credit notes of the invoice together | Confirm them one by one |
+| "The invoice has a retention guarantee and takes no returns; register a credit note on the invoice." | You tried to return an invoice with retention guarantee | Register a credit note |
+
+<Note>
+A processed invoice cannot be reopened. See [Customer invoice](/operations/customer-invoice).
+</Note>

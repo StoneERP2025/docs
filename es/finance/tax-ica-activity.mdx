@@ -72,13 +72,61 @@ El municipio no sale de la sucursal ni del domicilio del tercero: sale de la **u
 - El ReteICA se practica solo si el comprador es agente de retención de ICA **en ese municipio**. Consulta [Perfil fiscal](/es/finance/tax-fiscal-profile#datos-de-ica-por-municipio).
 - Si el municipio del renglón no tiene ninguna regla de ReteICA, el sistema lo avisa **una vez** en el documento, no en cada renglón.
 
-## El ICA propio no sale en la factura de venta
+## Tu ICA propio y el ReteICA que te practica el cliente
 
-El ICA lo declara y lo paga el vendedor sobre sus ingresos, cada bimestre o cada año. No se le cobra al cliente ni se liquida factura por factura. Por eso, en una factura de venta no aparece una línea de ICA propio.
+En una venta pueden aparecer dos ICA distintos. No son lo mismo.
 
-Lo único de ICA que aparece en una venta es el **ReteICA que le practican a tu empresa**, cuando el cliente es agente de retención de ICA en el municipio del renglón.
+| | ICA propio causado por factura | ReteICA que practica el cliente |
+|---|---|---|
+| Quién lo paga | Tú, como vendedor | El cliente te lo retiene de lo que te paga |
+| Cuándo aplica | Tu empresa responde **Causa ICA por factura** = Sí | El cliente es agente de retención de ICA en el municipio del renglón |
+| Cambia el total de la factura | No | Sí, el cliente te paga menos |
+| Rol en el mapa de cuentas | **Lo que causo yo** | **Lo que me retiene el cliente** |
 
-Fail Fast todavía no calcula el ICA propio por periodo: tu contador prepara la declaración de ICA por fuera del sistema. Los datos de abajo son los que ese cálculo va a leer, así que mantenlos completos.
+### ICA propio causado por factura
+
+Tu empresa lo decide una sola vez, con el hecho fiscal de empresa **Causa ICA por factura** en su [Perfil fiscal](/es/finance/tax-fiscal-profile). Si respondes Sí, el sistema causa tu ICA propio en cada venta y en cada venta de punto de venta. Si lo dejas sin responder o respondes No, el sistema se comporta como antes y no causa ICA propio en las ventas.
+
+Cuando el hecho es Sí:
+
+- La tarifa sale del municipio y de la actividad de cada renglón. Consulta [Qué actividad usa el sistema](#qué-actividad-usa-el-sistema) y [Tarifas por actividad](/es/finance/tax-activity-rates).
+- El **total de la factura no cambia**. El cliente paga lo mismo. El ICA es un asiento contable para ti: se contabiliza en la cuenta de **ICA por pagar** contra la cuenta de **gasto de ICA**.
+- Una nota crédito o una devolución reversa el ICA en la misma proporción, con la **cuenta de devolución** de la fila.
+- La venta de un activo fijo (un producto cuyo tipo tiene la marca **Activo fijo**) no causa ICA propio ni sufre ReteICA.
+- Lo que no se liquida factura por factura, como avisos y tableros, no hace parte de esto.
+
+Para contabilizarlo necesitas una fila en el [mapa de cuentas de impuestos](/es/finance/tax-account-map) para el concepto ICA con el rol **Lo que causo yo**: la cuenta (ICA por pagar), la contrapartida (gasto de ICA) y la cuenta de devolución. Ambas cuentas deben tener **Requiere impuesto** = Sí. Si falta la fila, el sistema rechaza la contabilización y te dice qué impuesto, rol y zona no tienen cuenta configurada, o que la cuenta no está marcada para llevar impuesto, o que una nota crédito no tiene cuenta de devolución. Corrige el mapa y procesa de nuevo.
+
+### ReteICA que practica el cliente
+
+Cuando el cliente es agente de retención de ICA en el municipio del renglón, te retiene ReteICA. Reduce lo que el cliente te paga, no depende de **Causa ICA por factura** y se contabiliza con el rol **Lo que me retiene el cliente**. Los vendedores autorretenedores de ICA quedan excluidos y cada municipio tiene sus propias bases mínimas.
+
+<Note>
+El sistema no calcula tu declaración de ICA por periodo. Tu contador la sigue preparando por fuera del sistema.
+</Note>
+
+## El lugar que pide cada impuesto
+
+No todos los impuestos se declaran en el mismo nivel. Cuando una línea de impuesto captura un lugar, el sistema revisa que el lugar sea del nivel que el impuesto pide.
+
+| Impuesto | Lugar que pide |
+|---|---|
+| ICA y ReteICA | Municipio |
+| Estampillas departamentales | Departamento |
+| Impuestos que se declaran para todo el país (como la retención en la fuente, la contribución de obra pública y Pro Universidad Nacional) | Ninguno: deja el lugar vacío |
+
+Una excepción de la empresa puesta sobre una ciudad hace que ese impuesto le pida una ciudad a tu empresa, aunque por lo demás sea nacional.
+
+La revisión aplica a las líneas de impuesto de los recibos, de las notas de clientes y de proveedores, de las notas de bancos y de caja y de la liquidación de pagos. Si el lugar no corresponde, el sistema rechaza todo el guardado con uno de dos mensajes:
+
+- "El impuesto se declara para todo el país y no lleva lugar. Deje vacío el lugar."
+- "El lugar no sirve para el impuesto. Escoja un lugar del país del nivel en que se declara el impuesto." El lugar también debe ser del país de tu empresa.
+
+En la ventana de líneas de impuesto de un recibo, el selector de lugar trae solo lugares del país de tu empresa, muestra cada municipio como "Ciudad - Departamento (código DANE)", por ejemplo "Ciudad Ejemplo - Departamento (00001)", y está filtrado: ofrece solo los lugares del nivel del impuesto que escogiste, se limpia cuando cambias el impuesto y sugiere el lugar de la factura o de la sucursal llevado a ese nivel. En los demás documentos el sistema rechaza un lugar equivocado con los mensajes de arriba, pero no filtra el selector.
+
+Las filas guardadas antes de esta revisión se quedan como están.
+
+Para ver y editar las tarifas municipales, incluida la tabla de actividades de Cali, consulta [Tarifas por actividad](/es/finance/tax-activity-rates).
 
 ## Un transportador con ReteICA en varias ciudades
 
@@ -90,6 +138,8 @@ Un transportador presta el servicio en varias ciudades. En el renglón del docum
 |---|---|
 | CIIU de tu empresa con el principal marcado | Ficha de tu empresa |
 | Actividad ICA y periodicidad de tu empresa en cada municipio donde vendes | Perfil fiscal de tu empresa |
+| El hecho de empresa **Causa ICA por factura** en Sí, si causas tu ICA propio por factura | Perfil fiscal de tu empresa |
+| Las filas de ICA en el mapa de cuentas (cuenta, contrapartida y cuenta de devolución) | [Mapa de cuentas de impuestos](/es/finance/tax-account-map) |
 | CIIU de venta de cada tipo de producto, si tu empresa tiene varias actividades | Tipo de producto |
 | Que el cliente sea agente de retención de ICA en el municipio | Perfil fiscal del cliente |
 | Actividad ICA y periodicidad del proveedor, si el comprador retiene ICA | Perfil fiscal del proveedor |

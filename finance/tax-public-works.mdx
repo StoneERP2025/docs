@@ -1,0 +1,94 @@
+---
+title: "Stamps and public works taxes"
+description: "The departmental stamps, the Pro Universidad Nacional stamp and the public works special contribution that a public customer withholds from you: what each needs, the brackets, an example and the setup checklist."
+icon: "landmark"
+---
+
+When you sell to a public entity, the customer may withhold stamps and the public works contribution from what it pays you. In Fail Fast these are four tax concepts. The system calculates them on the invoice from the data below. You do not type them.
+
+For all four, the tax **reduces what the customer pays you** and **does not travel in the electronic invoice** to the DIAN. The base is the amount before VAT, line by line.
+
+## The four concepts
+
+| Concept | Rate | Where it applies | It applies when |
+|---|---|---|---|
+| Prodesarrollo departmental stamp | 2 % | La Guajira | The customer withholds stamps and the line's place is in La Guajira |
+| Prouniversidad departmental stamp | 2 % | La Guajira | The customer withholds stamps and the line's place is in La Guajira |
+| Pro Universidad Nacional stamp | 0.5 %, 1 % or 2 % by bracket | Whole country | The customer withholds it and the product has a contract value that falls in a bracket |
+| Public works special contribution | 5 % | Whole country | The customer withholds it and the product is a works contract |
+
+Both La Guajira stamps apply together: an invoice in La Guajira can carry a 2 % Prodesarrollo and a 2 % Prouniversidad.
+
+<Note>
+Other departments are not loaded. If your customer's department also charges a stamp, register a rule exception in your company or ask for the rule. See [Tax rule override](/finance/tax-rule-exceptions).
+</Note>
+
+## What each concept needs
+
+### On the customer
+
+Answer these facts in the customer's [Tax profile](/finance/tax-fiscal-profile). All are Yes or No, and the system leaves them unanswered for companies.
+
+| Fact | Switches on |
+|---|---|
+| **Retiene estampillas** (withholds stamps) | The two La Guajira stamps |
+| **Retiene contribución de obra pública** (withholds the public works contribution) | The 5 % contribution |
+| **Retiene estampilla Pro Universidad Nacional** (withholds the Pro Universidad Nacional stamp) | The Pro Universidad Nacional stamp |
+
+The system does not check whether the customer is a national-order entity. You answer **Retiene estampilla Pro Universidad Nacional** with Yes only for customers that are national-order public entities.
+
+### On the product
+
+| What | Applies to | Where |
+|---|---|---|
+| **Works contract** mark | Only the 5 % public works contribution. It does not switch on Pro Universidad Nacional | Product type. Shown only to construction workspaces |
+| **Valor total del contrato de obra o conexo, en pesos** (total value of the works or related contract, in pesos) | Pro Universidad Nacional | **Fiscal sheet** of the product |
+| **Año de firma del contrato** (year the contract was signed) | Pro Universidad Nacional | **Fiscal sheet** of the product |
+
+Interventorship, consulting and supply contracts are not works contracts: do not mark them. Each contract that needs the Pro Universidad Nacional stamp has its own product with its own fiscal sheet answers. The sheet shows these facts only to workspaces of the Construction industry or an industry under it, and the value and the year are required while **Es contrato de obra** is Yes. See [Products](/finance/tax-products#the-products-fiscal-sheet).
+
+### On the line
+
+The departmental stamps apply when the place of the line is in La Guajira: the department itself or any of its municipalities. The public works contribution and Pro Universidad Nacional are national and do not depend on the place.
+
+When you record by hand a stamp a customer withheld, the place goes at the level the tax is declared in: the department for La Guajira stamps, none for the national ones. On a receipt's tax lines window, the place picker offers only the places of the level the tax asks for. On customer and supplier notes, bank and cash notes and payment settlement, the system refuses a place of the wrong level with a message that tells you to choose a place of the level where the tax is declared, or to leave the place empty when the tax is national.
+
+## Pro Universidad Nacional brackets
+
+The system converts the contract value to UVT with the UVT of the year the contract was signed, and picks the rate by bracket.
+
+| Contract value | Rate |
+|---|---|
+| Under 26 UVT | Nothing |
+| From 26 UVT to less than 52,652 UVT | 0.5 % |
+| From 52,652 UVT to 157,904 UVT | 1 % |
+| Above 157,904 UVT | 2 % |
+
+If the fiscal sheet lacks the contract value or the signing year, or the UVT of that year is not loaded, the stamp does not apply and the system does not warn you. The product's fiscal sheet shows the missing answer.
+
+**Example.** Contract value 2,400,000,000 pesos, signed in 2026. The 2026 UVT is 52,374.
+
+1. 2,400,000,000 ÷ 52,374 = 45,824.2639 UVT.
+2. That is from 26 to less than 52,652 UVT, so the rate is 0.5 %.
+3. Invoice before VAT: 200,000,000. Stamp: 200,000,000 × 0.5 % = 1,000,000.
+
+On the same invoice, with a customer that withholds all four concepts in La Guajira, and a works contract product: Prodesarrollo 4,000,000 (2 %), Prouniversidad 4,000,000 (2 %) and public works contribution 10,000,000 (5 %). The customer pays you less by the sum of what it withholds.
+
+## Account map
+
+Each concept needs its own row in the [Tax account map](/finance/tax-account-map), with the role **What the customer withholds from me**. Without the row the invoice does not post, and the message names the tax, the role and the side that are missing.
+
+## Liquor consumption tax, specific component
+
+The specific component of the liquor consumption tax is its own concept, separate from the ad valorem component. It needs its own account map row, with the role **What I cause**, in addition to the row of the ad valorem component. Without it, a producer's or importer's sale cannot post.
+
+## Setup checklist
+
+| Step | Where | Done when |
+|---|---|---|
+| Answer the three customer facts | Customer's Tax profile | Each fact says Yes or No |
+| Mark works-contract products | Product type | Only works contracts are marked |
+| Fill contract value and signing year | Product fiscal sheet | Both answers are present for each Pro Universidad Nacional product |
+| Set the place of each line | Invoice line | A place in La Guajira for the La Guajira stamps |
+| Add one row per concept | Tax account map | Role **What the customer withholds from me** |
+| Add the liquor row, if you sell liquor | Tax account map | Role **What I cause** |
