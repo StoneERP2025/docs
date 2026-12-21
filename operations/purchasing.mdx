@@ -47,6 +47,8 @@ If your workspace uses approval policies, a purchase order is **released** only 
 - A person can **Close purchase order** with a required reason. A closed order cannot be reopened and stops offering pending lines to receive, but its delivery notes and service cuts can still be invoiced, so what was received is never left without an invoice.
 - Voiding a receipt or an invoice is never blocked by approval.
 
+To set up policies, delegate approvals, or decide what is pending, see [Approvals](/operations/approvals).
+
 The order shows one of these statuses: **Pending approval**, **Rejected**, **Authorized**, **Partial** (something was received or invoiced), **Finished** (every line invoiced in full), or **Closed**.
 
 ## Processing electronic supplier invoices
@@ -81,6 +83,9 @@ Purchasing centers on the order document. Receiving happens in the inventory pag
 ## Related guides
 
 <CardGroup cols={2}>
+  <Card title="Approvals" icon="stamp" href="/operations/approvals">
+    Set up policies, delegate, decide what is pending, and follow reject and void.
+  </Card>
   <Card title="Receive and invoice purchase orders" icon="file-invoice-dollar" href="/operations/receive-and-invoice-purchase-orders">
     Receive by delivery note, build the supplier invoice from the order, and see what each step posts.
   </Card>

@@ -1,0 +1,218 @@
+---
+title: "Approvals"
+description: "Set up approval policies, delegate while you are away, decide what is pending, and follow a document through approval, rejection and void"
+icon: "stamp"
+---
+
+An approval policy decides who must authorize a document before the next step can happen. Without the authorization, the document stays blocked. This guide is for the people who set policies up and for approvers who decide what is pending. It also tells requesters what they see.
+
+<Note>
+Today you set up policies, delegate approvals and decide what is pending through the Fail Fast assistant, the connected AI. Dedicated screens for these actions are on the way. This guide describes the process and the rules, not a screen. An approval alert opens the document, and you then give your decision to the assistant.
+</Note>
+
+## Which documents use approvals
+
+Three kinds of documents can ask for approval today.
+
+| Document | What stays blocked until it is approved |
+| --- | --- |
+| Supplier invoice | Treasury cannot schedule or pay it. |
+| Supplier debit note with no invoice | Treasury cannot schedule or pay what it owes. It uses the policy of supplier invoices when your workspace has no policy of its own for debit notes. |
+| Purchase order | Nothing can be received or invoiced against it. See [Approval before you receive or invoice](/operations/purchasing#approval-before-you-receive-or-invoice) and [Receive and invoice purchase orders](/operations/receive-and-invoice-purchase-orders). |
+
+A workspace with no active policy for a document releases it with no approval. Turning approvals on changes nothing for what you already registered: only documents created after the policy was switched on are asked.
+
+## How a policy works
+
+A policy belongs to one kind of document and has one or more levels. Each level says from which amount it takes part, who approves, and how many of them must approve.
+
+### Scope
+
+- **Whole workspace.** The policy applies to every operation of that document kind.
+- **One operation.** The policy replaces the workspace policy for that operation. The two are never mixed.
+- **Exempt operation.** An operation policy can be marked exempt, so the operation needs no approval although the workspace does.
+
+A workspace can have only one policy in force for the same document kind and scope.
+
+### Start date
+
+Each policy has an **effective from** date. A document dated before it is released without approval.
+
+### Levels and amounts
+
+A level takes part from an amount (included) up to a cap (not included). A level with no cap keeps applying as the amount grows, so a larger document goes through more levels.
+
+- The amount is the document total in your workspace currency, on the day of the document. For a supplier invoice it is the invoice total plus its live debit notes, so confirming a debit note can move the invoice to another level. For example, a 32,000.00 invoice with a 2,000.00 debit note is placed at 34,000.00.
+- If no level covers the amount, the document needs no approval.
+- A document in a foreign currency with no exchange rate cannot be placed on a level, and it stays blocked. For a purchase order, the approval is asked or released by itself when the rate is loaded. For a supplier invoice or debit note, someone has to ask for the approval again once the rate exists.
+- Levels approve in order. A higher level hears nothing until it is its turn.
+
+### Who approves
+
+Each level lists approvers. An approver is either a person or a role.
+
+- A person row names one person.
+- A role row accepts any active holder of the role. When people change roles, the policy keeps working.
+
+The level also states how many approvers it needs.
+
+| Rule | The level is met when |
+| --- | --- |
+| Any one approver | One listed approver approves. |
+| Every listed approver | Each listed approver, a role counting as one, approves. |
+| A minimum number of approvers | The number you set of different people approve. |
+
+### What the policy refuses when you save it
+
+The whole batch is refused, and nothing is saved, when a policy cannot work. Common reasons:
+
+- A level has no active approver.
+- A level asks for more different people than can approve it.
+- Two levels that apply to the same amount need more different people than exist. A person decides only once per request, even when listed in two levels.
+- Another policy in force already has the same document kind and scope.
+
+Each refusal names the policy and the level.
+
+### Switching a policy off, and editing one
+
+What happens when you switch a policy off depends on the document.
+
+- **Purchase orders.** The requests still waiting under the policy are voided and their orders are released.
+- **Supplier invoices and debit notes.** Nothing is voided or released by itself. A waiting document stays blocked until someone asks for its approval again, which finds that no policy applies any more.
+
+Editing a policy does not change the requests already waiting. Each request keeps the levels it was asked with. A policy that was off and is switched on again starts from that moment, and documents created while it was off are never asked.
+
+## Worked example
+
+All names and amounts are invented.
+
+Your workspace sets one policy for supplier invoices, for the whole workspace, effective from 1 March. It has two levels:
+
+| Level | From | Cap | Approvers | Rule |
+| --- | ---: | --- | --- | --- |
+| 1 - Purchasing lead | 0.00 | none | Role **Purchasing lead**, held by Andrés Molina and Ana Pardo | Any one approver |
+| 2 - Finance director | 20,000.00 | none | Laura Vega | Any one approver |
+
+Camila Ortega registers two supplier invoices.
+
+- **Invoice for 8,500.00.** Only level 1 covers it. Andrés Molina and Ana Pardo both get the alert, and Andrés approves, and the invoice is released to treasury.
+- **Invoice for 32,000.00.** Both levels cover it. Ana Pardo approves level 1. Level 2 opens and Laura Vega gets her alert, which names the invoice, the supplier, the amount, the level and who approved before. When Laura approves, the invoice is released.
+
+Camila registered both invoices, so she can never approve them, even if she holds the **Purchasing lead** role.
+
+What else can happen to the 32,000.00 invoice:
+
+- **Laura rejects it** and writes the reason. The request ends at once. Camila and Ana Pardo are told, with the reason. The invoice stays blocked for treasury until someone asks for its approval again.
+- **The supplier corrects the total to 18,000.00** before Laura decides. The request is voided because the document changed, and the invoice is asked again for the new amount. Now only level 1 covers it.
+- **Laura is on vacation from the 10th to the 21st.** She delegates her approvals to Julián Ramos for that period. Julián sees her pending invoices and can decide them. Laura keeps her own right to decide.
+
+## Delegations
+
+A delegation lets another person decide in your place while you are away.
+
+- The delegate decides wherever you could, and sees those requests in the list of pending approvals. The list says whose approval it is.
+- It covers one kind of document or all of them.
+- It has a start, an end (not included) and a required reason. It can start right now.
+- You can end it early. It stops at once.
+- You keep your own right to decide.
+- It is not passed on: the delegate of a delegate inherits nothing.
+- Two delegations of the same approver cannot overlap for the same kind of document, or one covering all.
+- Under the rule **Every listed approver**, the delegate fills your seat and adds no seat.
+- A person can delegate only their own approvals. Whoever holds the action **Reassign approvals**, which administrators have, can reassign the approvals of someone who did not come today.
+
+## What an approver sees and decides
+
+An approver has a list of the documents that wait for them. It shows the supplier, amount, level, who already approved and how many days it has waited. The oldest comes first.
+
+A request appears in your list only when all of these are true:
+
+- It is waiting, and the level that has to decide now is yours, directly, by role, or as a delegate.
+- You have not decided on it yet.
+- You did not register the document yourself.
+- You are not kept for a later level where nobody else could decide.
+
+To decide, you approve or reject it.
+
+- Rejecting requires a reason.
+- You decide once per request.
+- If someone else already met your level, you are told that the level was already decided.
+- If two people decide at the same time, the second one is told.
+- The decision is recorded with the channel it came from, and the history shows it.
+
+Administrators also see requests whose level has no active approver. Those requests cannot move until someone fixes the policy.
+
+## What the requester sees
+
+The person who registered the document is the requester. They never decide on it.
+
+- A purchase order shows its status: **Pending approval** while it waits, **Rejected** if a level rejected it, and **Authorized** once the last level approves. Later it moves to **Partial**, **Finished** or **Closed**, as [Purchasing](/operations/purchasing#approval-before-you-receive-or-invoice) describes.
+- A supplier invoice or debit note that is not approved does not reach treasury.
+- A printed purchase order that is not authorized carries a watermark, so it does not go to the supplier by mistake.
+- The history of a document lists every request it had, including rejected and voided ones, with each decision, who decided, on behalf of whom, the channel, the reason and the moment.
+
+### A level only the requester could decide
+
+If the only person who could decide a level is the requester, the level is skipped and the next one opens. The history lists it as skipped, with the reason.
+
+If that happens at the last level, the document stays waiting. It is never approved automatically. The requester is told that nobody else can decide. What releases it:
+
+- When the approver is a role, adding another person to the role.
+- When the approver is a person, nothing changes the request. Cancel the document and register it again, so it is asked under the policy as it is now.
+
+## What happens on reject
+
+A rejection ends the request at once. Higher levels never see it. The document stays blocked, and the requester and the people who approved at earlier levels are told, with the reason.
+
+A rejected request is not voided and stays in the history as it was. What happens next depends on the document.
+
+- **Supplier invoice or debit note.** Fix the document and ask for its approval again. Editing the document does not ask by itself. The new request starts at level 1, under the policy as it is then, and the history lists both requests. A person decides once per request, so an approver can decide again on the new one.
+- **Purchase order.** A rejected order stays rejected and is not asked again. You need a new order.
+
+## What happens on void
+
+A request is voided when the approval no longer speaks for the document. A voided request stays in the history.
+
+- A supplier invoice changes its total, or a debit note of the invoice is confirmed, changed or cancelled.
+- A document is cancelled or deleted.
+- A person closes a purchase order.
+- For a purchase order, a policy is switched off or no active policy covers the order any more.
+- A purchase order changes its amount in the workspace currency, for example because its exchange rate changed.
+
+When the document is still alive, it is asked again for its new amount, by itself for a purchase order and for an invoice whose total or debit notes changed. It waits again, or it is released when no level covers the amount. What a purchase order already received stays.
+
+Voiding a receipt or an invoice is never blocked by approval.
+
+## Alerts and reminders
+
+Approvals send alerts without anyone having to call anything. By default they go in the app and by email, never by WhatsApp. An alert reaches its recipients up to about a minute and a half after the decision that raised it.
+
+| When | Who is told | How |
+| --- | --- | --- |
+| A level opens | The approvers of that level, without the requester and without anyone who already decided | In the app and by email |
+| A level stays open | The approvers who still have to decide. The reminder goes out after 8 business hours and repeats twice. | In the app and by email |
+| Every morning | Each approver, with the count and total of what waits for them and the age of the oldest | Email at 07:00 |
+| Someone rejects | The requester and the earlier approvers, with the reason | In the app and by email |
+| The last level approves | The requester | In the app |
+| The request is voided | The people who had approved, because their approval was lost | In the app |
+| Nobody else can decide the level | The requester | In the app and by email |
+
+Business hours follow your workspace's working calendar. If someone decides part of a level that needs several approvers, only the remaining approvers are reminded.
+
+An alert opens the document itself, not the request, and the document page has no approve or reject control. You can add rules for escalation or for copies to other people. They are not set by default.
+
+## Related guides
+
+<CardGroup cols={2}>
+  <Card title="Purchasing" icon="basket-shopping" href="/operations/purchasing">
+    The purchase flow and the statuses an approval gives an order.
+  </Card>
+  <Card title="Receive and invoice purchase orders" icon="file-invoice-dollar" href="/operations/receive-and-invoice-purchase-orders">
+    What an order needs to be released before you receive or invoice it.
+  </Card>
+  <Card title="Treasury" icon="building-columns" href="/finance/treasury">
+    Schedule and pay the invoices that are released.
+  </Card>
+  <Card title="Roles and permissions" icon="shield" href="/admin/roles-and-permissions">
+    Roles that approvers can hold.
+  </Card>
+</CardGroup>

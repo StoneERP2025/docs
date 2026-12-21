@@ -1,0 +1,218 @@
+---
+title: "Aprobaciones"
+description: "Configura políticas de aprobación, delega mientras estás ausente, decide lo pendiente y sigue un documento por aprobación, rechazo y anulación"
+icon: "stamp"
+---
+
+Una política de aprobación define quién debe autorizar un documento antes de que pueda darse el siguiente paso. Sin la autorización, el documento queda bloqueado. Esta guía es para las personas que configuran las políticas y para aprobadores que deciden lo pendiente. También cuenta qué ve quien registró el documento.
+
+<Note>
+Hoy configuras políticas, delegas aprobaciones y decides lo pendiente a través del asistente de Fail Fast, la IA conectada. Las pantallas dedicadas a estas acciones están en camino. Esta guía describe el proceso y las reglas, no una pantalla. Una alerta de aprobación abre el documento, y luego le das tu decisión al asistente.
+</Note>
+
+## Qué documentos usan aprobaciones
+
+Hoy tres tipos de documentos pueden pedir aprobación.
+
+| Documento | Qué queda bloqueado hasta que se aprueba |
+| --- | --- |
+| Factura de proveedor | Tesorería no puede programarla ni pagarla. |
+| Nota débito de proveedor sin factura | Tesorería no puede programar ni pagar lo que esa nota adeuda. Usa la política de las facturas de proveedor cuando tu espacio de trabajo no tiene una política propia para notas débito. |
+| Orden de compra | No se puede recibir ni facturar nada contra ella. Consulta [Aprobación antes de recibir o facturar](/es/operations/purchasing#aprobación-antes-de-recibir-o-facturar) y [Recibir y facturar órdenes de compra](/es/operations/receive-and-invoice-purchase-orders). |
+
+Un espacio de trabajo sin política activa para un documento lo libera sin aprobación. Activar las aprobaciones no cambia nada de lo que ya registraste: solo se piden los documentos creados después de que la política se activó.
+
+## Cómo funciona una política
+
+Una política pertenece a un tipo de documento y tiene uno o más niveles. Cada nivel dice desde qué monto participa, quién aprueba y cuántos deben aprobar.
+
+### Alcance
+
+- **Todo el espacio de trabajo.** La política aplica a todas las operaciones de ese tipo de documento.
+- **Una operación.** La política reemplaza a la del espacio de trabajo para esa operación. Las dos nunca se mezclan.
+- **Operación exenta.** Una política de operación se puede marcar como exenta, de modo que la operación no necesita aprobación aunque el espacio de trabajo sí.
+
+Un espacio de trabajo puede tener una sola política vigente para el mismo tipo de documento y alcance.
+
+### Fecha de inicio
+
+Cada política tiene una fecha **vigente desde**. Un documento con fecha anterior se libera sin aprobación.
+
+### Niveles y montos
+
+Un nivel participa desde un monto (incluido) hasta un tope (no incluido). Un nivel sin tope sigue aplicando a medida que el monto crece, así que un documento más grande pasa por más niveles.
+
+- El monto es el total del documento en la moneda de tu espacio de trabajo, al día del documento. En una factura de proveedor es el total de la factura más sus notas débito vigentes, así que confirmar una nota débito puede mover la factura a otro nivel. Por ejemplo, una factura de 32.000,00 con una nota débito de 2.000,00 se ubica en 34.000,00.
+- Si ningún nivel cubre el monto, el documento no necesita aprobación.
+- Un documento en moneda extranjera sin tasa de cambio no se puede ubicar en un nivel, y sigue bloqueado. En una orden de compra, la aprobación se pide o se libera sola cuando se carga la tasa. En una factura o nota débito de proveedor, alguien debe pedir la aprobación de nuevo cuando exista la tasa.
+- Los niveles aprueban en orden. Un nivel superior no se entera de nada hasta que le toca.
+
+### Quién aprueba
+
+Cada nivel lista aprobadores. Un aprobador es una persona o un rol.
+
+- Una fila de persona nombra a una sola persona.
+- Una fila de rol acepta a cualquier titular activo del rol. Cuando las personas cambian de rol, la política sigue funcionando.
+
+El nivel también dice cuántos aprobadores necesita.
+
+| Regla | El nivel se cumple cuando |
+| --- | --- |
+| Cualquier aprobador | Aprueba un aprobador de la lista. |
+| Todos los aprobadores listados | Aprueba cada aprobador de la lista, y un rol cuenta como uno. |
+| Un número mínimo de aprobadores | Aprueban el número que definas de personas distintas. |
+
+### Qué rechaza la política al guardarla
+
+Todo el lote se rechaza, y no se guarda nada, cuando una política no puede funcionar. Motivos comunes:
+
+- Un nivel no tiene ningún aprobador activo.
+- Un nivel pide más personas distintas de las que pueden aprobarlo.
+- Dos niveles que aplican al mismo monto necesitan más personas distintas de las que existen. Una persona decide una sola vez por solicitud, aunque esté en dos niveles.
+- Otra política vigente ya tiene el mismo tipo de documento y alcance.
+
+Cada rechazo nombra la política y el nivel.
+
+### Apagar una política y editarla
+
+Lo que pasa al apagar una política depende del documento.
+
+- **Órdenes de compra.** Las solicitudes que seguían esperando bajo la política se anulan y sus órdenes se liberan.
+- **Facturas y notas débito de proveedor.** Nada se anula ni se libera solo. Un documento que espera sigue bloqueado hasta que alguien pida su aprobación de nuevo, y entonces se encuentra que ya no aplica ninguna política.
+
+Editar una política no cambia las solicitudes que ya esperan. Cada solicitud conserva los niveles con los que se pidió. Una política que estaba apagada y se vuelve a encender empieza desde ese momento, y los documentos creados mientras estuvo apagada nunca se piden.
+
+## Ejemplo resuelto
+
+Todos los nombres y montos son inventados.
+
+Tu espacio de trabajo define una política para facturas de proveedor, para todo el espacio de trabajo, vigente desde el 1 de marzo. Tiene dos niveles:
+
+| Nivel | Desde | Tope | Aprobadores | Regla |
+| --- | ---: | --- | --- | --- |
+| 1 - Líder de compras | 0,00 | sin tope | Rol **Líder de compras**, con Andrés Molina y Ana Pardo | Cualquier aprobador |
+| 2 - Director financiero | 20.000,00 | sin tope | Laura Vega | Cualquier aprobador |
+
+Camila Ortega registra dos facturas de proveedor.
+
+- **Factura por 8.500,00.** Solo la cubre el nivel 1. Andrés Molina y Ana Pardo reciben la alerta, y Andrés aprueba y la factura se libera a tesorería.
+- **Factura por 32.000,00.** La cubren los dos niveles. Ana Pardo aprueba el nivel 1. Se abre el nivel 2 y Laura Vega recibe su alerta, que nombra la factura, el proveedor, el monto, el nivel y quién aprobó antes. Cuando Laura aprueba, la factura se libera.
+
+Camila registró ambas facturas, así que nunca puede aprobarlas, aunque tenga el rol **Líder de compras**.
+
+Qué más puede pasar con la factura de 32.000,00:
+
+- **Laura la rechaza** y escribe la razón. La solicitud termina de inmediato. Camila y Ana Pardo reciben el aviso, con la razón. La factura sigue bloqueada para tesorería hasta que alguien pida su aprobación de nuevo.
+- **El proveedor corrige el total a 18.000,00** antes de que Laura decida. La solicitud se anula porque el documento cambió, y la factura se pide de nuevo por el monto nuevo. Ahora solo la cubre el nivel 1.
+- **Laura está de vacaciones del 10 al 21.** Delega sus aprobaciones a Julián Ramos por ese periodo. Julián ve las facturas pendientes de ella y puede decidirlas. Laura conserva su propio derecho a decidir.
+
+## Delegaciones
+
+Una delegación permite que otra persona decida en tu lugar mientras estás ausente.
+
+- El delegado decide donde tú podrías, y ve esas solicitudes en la lista de aprobaciones pendientes. La lista dice de quién es la aprobación.
+- Cubre un tipo de documento o todos.
+- Tiene un inicio, un fin (no incluido) y un motivo obligatorio. Puede empezar ahora mismo.
+- Puedes terminarla antes. Se detiene de inmediato.
+- Conservas tu propio derecho a decidir.
+- No se transmite: el delegado de un delegado no hereda nada.
+- Dos delegaciones del mismo aprobador no pueden cruzarse para el mismo tipo de documento, ni con una que cubra todos.
+- Con la regla **Todos los aprobadores listados**, el delegado ocupa tu puesto y no suma un puesto más.
+- Una persona solo puede delegar sus propias aprobaciones. Quien tenga la acción **Reasignar aprobaciones**, que tienen los administradores, puede reasignar las aprobaciones de alguien que hoy no vino.
+
+## Qué ve y decide un aprobador
+
+Un aprobador tiene una lista de los documentos que lo esperan. Muestra el proveedor, el monto, el nivel, quién ya aprobó y cuántos días lleva esperando. Primero aparece el más antiguo.
+
+Una solicitud aparece en tu lista solo cuando se cumple todo esto:
+
+- Está esperando, y el nivel que debe decidir ahora es el tuyo, directamente, por rol o como delegado.
+- Aún no has decidido sobre ella.
+- No registraste tú el documento.
+- No estás reservado para un nivel posterior donde nadie más podría decidir.
+
+Para decidir, aprueba o rechaza.
+
+- Rechazar exige una razón.
+- Decides una sola vez por solicitud.
+- Si otra persona ya cumplió tu nivel, te avisan que el nivel ya fue decidido.
+- Si dos personas deciden al mismo tiempo, a la segunda se le avisa.
+- La decisión queda registrada con el canal por el que se tomó, y el historial lo muestra.
+
+Los administradores también ven las solicitudes cuyo nivel no tiene ningún aprobador activo. Esas solicitudes no avanzan hasta que alguien corrija la política.
+
+## Qué ve quien registró el documento
+
+La persona que registró el documento es el solicitante. Nunca decide sobre él.
+
+- Una orden de compra muestra su estado: **Pendiente de aprobación** mientras espera, **Rechazado** si un nivel la rechazó y **Autorizado** cuando el último nivel aprueba. Después pasa a **Parcial**, **Finalizado** o **Cerrado**, como describe [Compras](/es/operations/purchasing#aprobación-antes-de-recibir-o-facturar).
+- Una factura o nota débito de proveedor que no está aprobada no llega a tesorería.
+- Una orden de compra impresa que no está autorizada lleva una marca de agua, para que no llegue al proveedor por error.
+- El historial de un documento lista cada solicitud que tuvo, también las rechazadas y las anuladas, con cada decisión, quién decidió, en nombre de quién, el canal, la razón y el momento.
+
+### Un nivel que solo podría decidir el solicitante
+
+Si la única persona que podría decidir un nivel es el solicitante, el nivel se omite y se abre el siguiente. El historial lo lista como omitido, con la razón.
+
+Si eso pasa en el último nivel, el documento sigue esperando. Nunca se aprueba solo. Al solicitante le avisan que nadie más puede decidir. Lo que lo libera:
+
+- Cuando el aprobador es un rol, agregar a otra persona al rol.
+- Cuando el aprobador es una persona, nada cambia la solicitud. Anula el documento y regístralo de nuevo, para que se pida bajo la política tal como está ahora.
+
+## Qué pasa al rechazar
+
+Un rechazo termina la solicitud de inmediato. Los niveles superiores nunca la ven. El documento sigue bloqueado, y al solicitante y a quienes aprobaron en niveles anteriores les avisan, con la razón.
+
+Una solicitud rechazada no se anula y queda en el historial tal como estaba. Lo que sigue depende del documento.
+
+- **Factura o nota débito de proveedor.** Corrige el documento y pide su aprobación de nuevo. Editar el documento no la pide solo. La solicitud nueva empieza en el nivel 1, bajo la política tal como esté entonces, y el historial lista ambas solicitudes. Una persona decide una sola vez por solicitud, así que un aprobador puede decidir otra vez sobre la nueva.
+- **Orden de compra.** Una orden rechazada sigue rechazada y no se vuelve a pedir. Necesitas una orden nueva.
+
+## Qué pasa al anular
+
+Una solicitud se anula cuando la aprobación ya no habla por el documento. Una solicitud anulada queda en el historial.
+
+- Una factura de proveedor cambia su total, o se confirma, cambia o anula una nota débito de la factura.
+- Un documento se anula o se elimina.
+- Una persona cierra una orden de compra.
+- En una orden de compra, una política se apaga o ninguna política activa cubre ya la orden.
+- Una orden de compra cambia su monto en la moneda del espacio de trabajo, por ejemplo porque cambió su tasa de cambio.
+
+Cuando el documento sigue vivo, se pide de nuevo por su monto nuevo, por sí sola en una orden de compra y en una factura cuyo total o notas débito cambiaron. Espera otra vez, o se libera cuando ningún nivel cubre el monto. Lo que una orden de compra ya recibió se conserva.
+
+Anular una recepción o una factura nunca lo bloquea la aprobación.
+
+## Alertas y recordatorios
+
+Las aprobaciones envían alertas sin que nadie tenga que activar nada. Por defecto salen en la aplicación y por correo, nunca por WhatsApp. Una alerta llega a sus destinatarios hasta alrededor de un minuto y medio después de la decisión que la originó.
+
+| Cuándo | A quién le avisan | Cómo |
+| --- | --- | --- |
+| Se abre un nivel | A los aprobadores de ese nivel, sin el solicitante y sin quien ya decidió | En la aplicación y por correo |
+| Un nivel sigue abierto | A los aprobadores que aún deben decidir. El recordatorio sale tras 8 horas hábiles y se repite dos veces. | En la aplicación y por correo |
+| Cada mañana | A cada aprobador, con la cantidad y el total de lo que le espera y la antigüedad del más viejo | Correo a las 07:00 |
+| Alguien rechaza | Al solicitante y a los aprobadores anteriores, con la razón | En la aplicación y por correo |
+| Aprueba el último nivel | Al solicitante | En la aplicación |
+| Se anula la solicitud | A quienes ya habían aprobado, porque su aprobación se perdió | En la aplicación |
+| Nadie más puede decidir el nivel | Al solicitante | En la aplicación y por correo |
+
+Las horas hábiles siguen el calendario laboral de tu espacio de trabajo. Si alguien decide una parte de un nivel que necesita varios aprobadores, el recordatorio solo les llega a los que faltan.
+
+Una alerta abre el documento, no la solicitud, y la página del documento no tiene control para aprobar o rechazar. Puedes agregar reglas de escalamiento o de copia a otras personas. No vienen configuradas por defecto.
+
+## Guías relacionadas
+
+<CardGroup cols={2}>
+  <Card title="Compras" icon="basket-shopping" href="/es/operations/purchasing">
+    El flujo de compras y los estados que una aprobación le da a una orden.
+  </Card>
+  <Card title="Recibir y facturar órdenes de compra" icon="file-invoice-dollar" href="/es/operations/receive-and-invoice-purchase-orders">
+    Qué necesita una orden para quedar liberada antes de recibirla o facturarla.
+  </Card>
+  <Card title="Tesorería" icon="building-columns" href="/es/finance/treasury">
+    Programa y paga las facturas que quedaron liberadas.
+  </Card>
+  <Card title="Roles y permisos" icon="shield" href="/es/admin/roles-and-permissions">
+    Roles que pueden tener los aprobadores.
+  </Card>
+</CardGroup>
