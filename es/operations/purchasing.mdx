@@ -25,10 +25,10 @@ Las páginas de compras aparecen en tu menú de **Programas** cuando el módulo 
     Ingresa el proveedor y las líneas de detalle, revisa las condiciones comerciales y los totales, y confirma la orden.
   </Step>
   <Step title="Recibe la mercancía">
-    Crea la entrada de inventario desde las líneas pendientes de la orden de compra. La orden lleva el control de lo que falta por recibir, así las entregas parciales se mantienen bajo control.
+    Crea la entrada de inventario desde las líneas pendientes de la orden de compra. La orden lleva el control de lo que falta por recibir, así las entregas parciales se mantienen bajo control. Recibe por remisión cuando la factura aún no ha llegado.
   </Step>
   <Step title="Registra la factura del proveedor">
-    Registra la cuenta de cobro del proveedor contra la orden. Para facturas electrónicas, revisa el procesamiento automatizado más abajo.
+    Elige la orden en la factura del proveedor y trae lo recibido. La factura cancela lo que las remisiones registraron como recibido no facturado. Para facturas electrónicas, revisa el procesamiento automatizado más abajo. El proceso completo, con un ejemplo resuelto, está en [Recibir y facturar órdenes de compra](/es/operations/receive-and-invoice-purchase-orders).
   </Step>
   <Step title="Haz seguimiento a la cuenta por pagar">
     La factura crea un saldo de cuentas por pagar que permanece abierto hasta que se salda.
@@ -37,6 +37,17 @@ Las páginas de compras aparecen en tu menú de **Programas** cuando el módulo 
     Registra el pago en Tesorería para saldar el saldo del proveedor.
   </Step>
 </Steps>
+
+## Aprobación antes de recibir o facturar
+
+Si tu espacio de trabajo usa políticas de aprobación, una orden de compra queda **liberada** solo cuando los aprobadores requeridos la autorizan. Mientras tanto espera en **Pendiente de aprobación** y no se puede recibir ni facturar nada contra ella. Una orden **Rechazado** también queda bloqueada.
+
+- Recibir mercancía y armar una factura de proveedor desde la orden verifican ambos que la orden esté liberada.
+- Un espacio de trabajo sin reglas de aprobación activas libera todas sus órdenes, así que para él nada cambia.
+- Una persona puede usar **Cerrar orden** con un motivo obligatorio. Una orden cerrada no se puede reabrir y deja de ofrecer líneas pendientes por recibir, pero sus remisiones y cortes de servicio se pueden seguir facturando, para que lo recibido nunca se quede sin factura.
+- Anular una recepción o una factura nunca lo bloquea la aprobación.
+
+La orden muestra uno de estos estados: **Pendiente de aprobación**, **Rechazado**, **Autorizado**, **Parcial** (algo se recibió o se facturó), **Finalizado** (cada línea facturada completa) o **Cerrado**.
 
 ## Procesar facturas electrónicas de proveedores
 
@@ -70,6 +81,9 @@ Las compras giran en torno al documento de la orden. La recepción ocurre en las
 ## Guías relacionadas
 
 <CardGroup cols={2}>
+  <Card title="Recibir y facturar órdenes de compra" icon="file-invoice-dollar" href="/es/operations/receive-and-invoice-purchase-orders">
+    Recibe por remisión, arma la factura del proveedor desde la orden y mira qué contabiliza cada paso.
+  </Card>
   <Card title="Inventarios" icon="boxes-stacked" href="/es/operations/inventory">
     Registra entradas de mercancía como movimientos de inventario desde las órdenes de compra.
   </Card>

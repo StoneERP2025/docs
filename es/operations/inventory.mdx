@@ -59,12 +59,21 @@ Para los productos manejados por lote o serial, capturas el lote o el serial al 
     Crea la entrada desde las líneas pendientes de la orden, para que quede registrado lo que falta por recibir.
   </Step>
   <Step title="Confirma cantidades y bodega">
-    Verifica lo que realmente llegó y a dónde va; captura lotes o seriales si los productos lo requieren.
+    Verifica lo que realmente llegó y a dónde va. Pulsa **Recibir lo pendiente** para cargar de una vez cada línea pendiente de la orden; los productos que necesitan seriales o lotes los dejas para ti y una advertencia los nombra.
+  </Step>
+  <Step title="Elige el modo de recepción">
+    Pon **Modo de recepción** en **Con factura** cuando ya tienes la factura del proveedor: la entrada crea la factura del proveedor con ella. Ponlo en **Remisión** cuando la mercancía llegó primero: la entrada contabiliza el inventario contra una cuenta de provisión "recibido no facturado" y no crea factura. El precio y el descuento de cada línea vienen de la orden y son de solo lectura.
   </Step>
   <Step title="Guarda el movimiento">
     La entrada actualiza los saldos en la bodega que recibe.
   </Step>
 </Steps>
+
+La orden debe estar liberada por su política de aprobación y no cerrada. Lo que registró una remisión lo facturas después, desde la factura del proveedor. Consulta [Recibir y facturar órdenes de compra](/es/operations/receive-and-invoice-purchase-orders) para el proceso completo.
+
+### Recibir un servicio
+
+Los productos de tipo servicio no pueden ir en una entrada directa, una que no viene de una orden. Recibe un servicio desde su orden de compra, por remisión o por un corte de servicio, una entrada que usa la **Operación de recepción de servicios** definida en la configuración de inventarios. Una línea de servicio nunca toca existencias y un corte de servicio puede no llevar bodega.
 
 ### Trasladar entre bodegas
 
@@ -79,7 +88,7 @@ Para los productos manejados por lote o serial, capturas el lote o el serial al 
 
 ## Cómo se conectan los inventarios con otros módulos
 
-Compras alimenta las entradas mediante las entradas de mercancía, ventas y POS registran salidas al facturar o vender, las cuentas por pagar pueden generar entradas desde las facturas electrónicas de proveedores, y la contabilidad lee el costeo desde los movimientos.
+Compras alimenta las entradas mediante las entradas de mercancía (recibidas por remisión o facturadas de una vez), ventas y POS registran salidas al facturar o vender, las cuentas por pagar pueden generar entradas desde las facturas electrónicas de proveedores, y la contabilidad lee el costeo desde los movimientos.
 
 <Note>
 El cierre de mes bloquea nuevos movimientos en el periodo cerrado. Si necesitas registrar algo en un mes cerrado, reabre el periodo, haz la corrección y ciérralo de nuevo.
