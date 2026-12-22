@@ -1,0 +1,201 @@
+---
+title: "Recibir y facturar órdenes de compra"
+description: "Recibe mercancía y servicios por partes y arma la factura del proveedor con lo recibido, con un ejemplo resuelto y los rechazos que puedes encontrar"
+icon: "file-invoice-dollar"
+---
+
+Una orden de compra pocas veces se recibe y se factura en un solo paso. Una orden de 100 unidades puede llegar en tres entregas, y el proveedor puede facturar dos juntas y la tercera después. Los servicios llegan como horas cada semana y se facturan una vez al mes. Esta guía muestra cómo recibir por partes, cómo armar la factura del proveedor con lo recibido y qué contabiliza cada paso.
+
+La idea es sencilla:
+
+- **Recibir** registra lo que llegó. No necesita la factura. La recepción contabiliza el inventario (o el gasto, si es un servicio) contra una cuenta de provisión llamada "recibido no facturado".
+- **Facturar** cancela esa provisión. La factura nunca vuelve a recibir mercancía. Sus líneas salen de las remisiones y los cortes de servicio que ya recibiste, y al cerrarla se contabiliza la provisión contra las cuentas por pagar del proveedor.
+
+<Note>
+Esta guía cubre las facturas que armas a mano desde órdenes de compra. Las facturas de proveedor creadas automáticamente desde documentos recibidos de la DIAN (causación) siguen su propio flujo, descrito en [Facturación electrónica](/es/finance/electronic-invoicing). Nada de lo que sigue lee ni compara esos documentos.
+</Note>
+
+## Antes de empezar
+
+- La orden de compra debe estar **liberada** y no **cerrada**. Una empresa con política de aprobación libera una orden solo cuando los aprobadores requeridos la autorizan. Consulta [Aprobación antes de recibir o facturar](/es/operations/purchasing#aprobación-antes-de-recibir-o-facturar).
+- Cada tipo de producto necesita su **Cuenta de provisión de compras recibidas** en la pantalla del tipo de producto. Sin ella, se rechaza la remisión de ese producto.
+- Para recibir servicios, define la **Operación de recepción de servicios** en la página de configuración de inventarios. Consulta [Cortes de servicio](#cortes-de-servicio).
+- La operación de la entrada debe afectar la contabilidad. Si no, nada acreditaría la provisión que la factura debita después.
+- Los valores deben estar en la moneda principal de tu empresa. Se rechaza una entrada o una factura cuya tasa de cambio nombre otra moneda.
+- Las remisiones y los cortes de servicio todavía no reciben líneas cuya orden lleva un impuesto que suma al costo, como el IVA no descontable o el impuesto al consumo. Recibe esas líneas con el modo de recepción **Con factura**, que lleva el impuesto al costo como siempre.
+
+## Paso 1: recibe con una remisión
+
+Crea la entrada de inventario desde la orden de compra, como se explica en [Inventarios](/es/operations/inventory#registrar-una-entrada-desde-una-orden-de-compra). En una entrada desde una orden, el campo **Modo de recepción** decide qué hace la confirmación.
+
+| Modo de recepción | Úsalo cuando | Qué hace al confirmar |
+| --- | --- | --- |
+| **Con factura** | Ya tienes la factura del proveedor y quieres recibir y facturar de una vez | Crea la factura del proveedor junto con la entrada. Pide los datos de la factura: prefijo, número, tipo de proveedor y condición comercial. |
+| **Remisión** | La mercancía llegó pero la factura no | Contabiliza un asiento y no crea factura. Solo pide el proveedor. |
+| Vacío | Una entrada directa que no viene de una orden | Se contabiliza como cualquier entrada directa. |
+
+En cada línea de una entrada desde una orden, el precio y el descuento vienen de la línea de la orden y no los puedes cambiar. El descuento del encabezado de la entrada no se usa.
+
+### Cómo se combinan los descuentos
+
+El descuento de una línea se combina con el descuento del encabezado de su propia orden. Por ejemplo, un 10 % en la línea y un 5 % en el encabezado de la orden dan un descuento efectivo del 14,5 %, no del 15 %. La entrada y la factura leen este mismo porcentaje, así que siempre coinciden.
+
+### Qué contabiliza una remisión
+
+Una remisión contabiliza, por la cantidad por el costo unitario:
+
+| Cuenta | Débito | Crédito |
+| --- | --- | --- |
+| Inventario de la línea (la cuenta de gasto, si es un servicio) | Sí | |
+| Recibido no facturado, tomada del tipo de producto | | Sí |
+
+El inventario entra a la bodega ahora, pero la deuda con el proveedor aún no existe. El crédito a la provisión guarda ese valor hasta que llega la factura.
+
+### Recibir lo pendiente
+
+En una entrada desde una orden, pulsa **Recibir lo pendiente**. Carga cada línea pendiente de las órdenes elegidas con la cantidad que la orden aún tiene pendiente. Una cantidad que ya digitaste en una línea nunca se reduce: el botón le suma la cantidad pendiente.
+
+Las líneas de productos que necesitan seriales o lotes no se cargan. Una advertencia nombra esos productos y tú los cargas con sus seriales o lotes.
+
+### Las entradas directas no reciben servicios
+
+Una entrada directa, que no viene de una orden, ya no acepta productos de tipo servicio. El formulario de línea no los ofrece y al confirmar la entrada se rechaza esa línea nombrando el producto. Para recibir un servicio, usa una orden de compra y recíbelo por remisión o por corte de servicio.
+
+## Ejemplo resuelto
+
+Todas las cifras son inventadas y se omiten los impuestos para que la aritmética se vea con claridad.
+
+Ordenas **10 unidades** a **100** cada una. La línea tiene un descuento del **10 %** y el encabezado de la orden tiene un descuento del **5 %**.
+
+- Descuento efectivo: 1 − (0,90 × 0,95) = **14,5 %**, así que cada unidad cuesta 100 × 0,855 = **85,50**.
+- Valor de la orden: 10 × 85,50 = **855,00**.
+
+### Recibe 6 unidades por remisión
+
+Crea la entrada desde la orden, pon **Modo de recepción** en **Remisión** y recibe 6 unidades. Al confirmar se contabiliza:
+
+| Cuenta | Débito | Crédito |
+| --- | ---: | ---: |
+| Inventario | 513,00 | |
+| Recibido no facturado (provisión) | | 513,00 |
+
+Todavía no existe factura del proveedor. Quedan cuatro unidades por recibir.
+
+### Llega la factura
+
+El proveedor factura las 6 unidades, más **80,00** de flete.
+
+<Steps>
+  <Step title="Crea la factura del proveedor y elige el proveedor">
+    Elige primero el proveedor. El campo **Orden de compra** ofrece solo las órdenes liberadas de ese proveedor que aún tienen algo por facturar. Si cambias el proveedor, se borra la orden.
+  </Step>
+  <Step title="Elige la orden de compra">
+    La página muestra **Líneas por facturar de la orden**. Cada fila muestra la orden, el documento, el producto, **Recibido**, **Facturado por otros**, **Pendiente**, **Cantidad a facturar**, el precio, el descuento y el total.
+  </Step>
+  <Step title="Digita las cantidades">
+    Digita **6** en **Cantidad a facturar**. Cada cantidad se guarda apenas la digitas, y una celda vacía o un 0 quita la línea. O pulsa **Traer lo recibido** para cargar cada fila con unidades pendientes, y luego baja o deja en cero lo que el proveedor no facturó.
+  </Step>
+  <Step title="Agrega el flete">
+    Abre la pestaña **Otros cargos**, elige un producto de tipo servicio como el flete, digita la descripción y el valor 80,00, y guarda el cargo.
+  </Step>
+  <Step title="Cierra la factura">
+    El cierre revisa cada línea antes de escribir nada y luego contabiliza el asiento.
+  </Step>
+</Steps>
+
+### Qué contabiliza el cierre
+
+| Cuenta | Débito | Crédito |
+| --- | ---: | ---: |
+| Recibido no facturado (provisión) | 513,00 | |
+| Gasto de flete | 80,00 | |
+| Cuentas por pagar del proveedor | | 593,00 |
+
+La provisión, acreditada con 513,00 en la recepción, queda debitada con 513,00 y se cancela a cero. El cargo de 80,00 no toca ninguna provisión. Le debes 593,00 al proveedor.
+
+Las 4 unidades restantes siguen en la orden. Cuando lleguen, las recibes con otra remisión (342,00 de provisión) y las facturas de la misma manera.
+
+### Si el proveedor factura solo una parte
+
+Si el proveedor factura 4 de las 6 unidades recibidas, digita 4. La factura debita 342,00 a la provisión y deja 171,00 allí, que cancela la siguiente factura. Una línea que alcanza su cantidad recibida completa siempre deja la provisión en cero, aunque se haya facturado por partes, repartida en centros de costo o reexpedida tras una anulación.
+
+## Cortes de servicio
+
+Los servicios se reciben por cortes y se facturan una vez al mes. Un **corte de servicio** es una entrada cuya operación es la **Operación de recepción de servicios** definida en la configuración de inventarios.
+
+- Acepta solo productos de tipo servicio y puede no llevar bodega.
+- Un servicio nunca toca existencias, el cierre de mes ni ningún reporte de existencias.
+- Se contabiliza como una remisión: débito a la cuenta de gasto de la línea y crédito a la provisión.
+
+Por ejemplo, ordenas 40 horas de un servicio a 50 la hora. Cada semana recibes un corte de 10 horas. A fin de mes el proveedor factura 40 horas: eliges la orden, pulsas **Traer lo recibido** y se cargan los cuatro cortes. Si la empresa aún no definió la operación de recepción de servicios, se rechaza una entrada de servicio sin bodega.
+
+Una línea de servicio que tiene cortes se factura solo desde sus cortes. Una línea de servicio sin cortes se puede facturar directamente desde la orden, mientras la orden esté abierta.
+
+## Reglas mientras armas la factura
+
+- **Un borrador retiene las unidades que nombra.** Los borradores de otras personas también retienen, así que dos personas no pueden facturar las mismas unidades. La columna **Retenido por borrador** nombra la factura que retiene lo que no puedes tomar. Eliminar un borrador, o anular cualquier factura, libera sus unidades al instante.
+- **Una factura puede tener líneas de varias órdenes** del mismo proveedor. Cada línea conserva su propia orden.
+- **No puedes cambiar el precio, el descuento, el centro de costo, la unidad de negocio ni la cuenta de una línea cargada.** Vienen de la orden y de la remisión. Sí puedes cambiar la cantidad.
+- **Una factura guardada conserva su número de operación.** Abrir una factura guardada nunca escribe un número nuevo encima.
+- **Una orden cuyas unidades están todas retenidas por borradores muestra el estado Finalizado.** Si se quitan las líneas, la orden vuelve a **Autorizado**, o a **Parcial** si algo se recibió.
+- **Una orden cerrada sigue ofreciendo sus remisiones y cortes**, para que lo recibido siempre se pueda facturar y su provisión se cierre.
+
+## Anular una remisión
+
+No puedes anular una remisión que tiene unidades facturadas, ni en una factura cerrada ni en un borrador abierto. El mensaje nombra las facturas. Anula primero la factura. Por la misma razón, no puedes cambiar el modo de recepción de esa entrada ni devolverla a borrador. Una remisión que nadie facturó se puede anular y sus unidades vuelven a lo pendiente por recibir.
+
+## Rechazos y cómo resolverlos
+
+Cuando el cierre rechaza la factura, esta queda como borrador con error. Conserva sus líneas y las unidades que retienen hasta que la corrijas y la cierres de nuevo, o la elimines. El mensaje nombra la factura, la línea y el documento.
+
+| Lo que ves | Por qué | Cómo resolverlo |
+| --- | --- | --- |
+| La orden no está liberada | La política de aprobación aún no autorizó la orden, o alguien la rechazó. También aplica a una orden cerrada. | Pide a los aprobadores que decidan. Consulta [Compras](/es/operations/purchasing#aprobación-antes-de-recibir-o-facturar). |
+| La orden está cerrada | Intentaste facturar un servicio directamente desde una orden cerrada. Una orden cerrada no se puede reabrir. | Factura lo recibido desde sus remisiones y cortes. Para cualquier otra cosa, usa una orden nueva. |
+| Una factura con líneas de una orden tiene descuento en el encabezado | Cada línea ya lleva el descuento de su propia orden, y un descuento de encabezado movería las líneas después de verificarlas. | Quita el descuento del encabezado de la factura. |
+| La cantidad supera lo pendiente | Digitaste más de lo libre. Otra factura o borrador puede retener las unidades, o una factura anterior ya las facturó. | Baja la cantidad. Si las retiene un borrador, ábrelo y libéralas o elimínalo. |
+| La línea difiere de su orden | El producto, la variante, el centro de costo, la unidad de negocio, el precio o el descuento no es el de su origen, o la línea de la orden difiere de la de su remisión. | Quita la línea (cantidad 0) y tráela de nuevo. |
+| La línea vale más de lo que acreditó la recepción | La orden se editó después de recibir, así que el precio ya no coincide con lo contabilizado. | No cambies el precio. Salda la diferencia con una nota del proveedor. |
+| La remisión se anuló o no está confirmada | No queda crédito de recepción que cancelar. | Confirma la entrada de nuevo, o quita la línea. |
+| Una línea de remisión lleva un impuesto que suma al costo | La factura le cobra IVA no descontable, impuesto al consumo u otro impuesto de costo a una línea recibida por remisión, y eso todavía no se soporta. Pasa cuando la configuración de impuestos cambió después de recibir, o cuando la orden no registró sus impuestos. El mensaje nombra el producto. | Quita la línea de la factura, anula la remisión y recibe de nuevo las unidades con el modo de recepción **Con factura**. |
+| Una cuenta exige centro de costo, unidad de negocio o mandante (principal) | La cuenta de una línea (gasto, inventario, provisión, un impuesto o retención, un anticipo) exige algo que la línea no lleva. El mensaje, **Requisitos de la cuenta**, nombra la cuenta y lo que falta. | Corrígelo en la configuración de la cuenta, o en la orden. Una línea cargada conserva el centro de costo y la unidad de negocio de su línea de la orden. |
+
+### Cuentas que exigen unidad de negocio o mandante
+
+La línea de cuentas por pagar la arma el cierre y nunca se rechaza por unidad de negocio ni por mandante: toma el centro de costo del encabezado de la factura y a la persona que cierra. Verifica que el encabezado de la factura tenga centro de costo.
+
+Si una cuenta de retención exige una unidad de negocio que la cuenta de la línea no exige, se rechaza la factura porque la línea no la lleva. Corrígelo en la configuración de las cuentas, para que ambas exijan lo mismo. No intentes editar la línea cargada, porque es de solo lectura.
+
+### Rechazos al recibir
+
+| Lo que ves | Por qué | Cómo resolverlo |
+| --- | --- | --- |
+| El tipo de producto no tiene cuenta de recibido no facturado | La remisión no tiene provisión que acreditar. | Define la **Cuenta de provisión de compras recibidas** en el tipo de producto. |
+| La operación no afecta la contabilidad | La factura nunca cancelaría la provisión. | Usa una operación que contabilice. |
+| Una línea no tiene cuenta de inventario | La remisión no tiene cuenta que debitar. El mensaje nombra cada producto. | Define la cuenta de inventario de ese producto y recibe de nuevo. |
+| Una línea de servicio en una entrada directa | Las entradas directas no reciben servicios. | Recibe el servicio desde su orden, por remisión o por corte. |
+| Un producto que no es servicio en una entrada sin bodega | Solo los cortes de servicio pueden ir sin bodega. | Elige una bodega. |
+| Una línea lleva un impuesto que suma al costo | La orden le cobra a esa línea IVA no descontable, impuesto al consumo u otro impuesto de costo, y una remisión o un corte de servicio todavía no lo pueden llevar. El mensaje nombra el producto. | Recibe esa línea con el modo de recepción **Con factura**. |
+
+## Límites
+
+- La moneda extranjera no está soportada en este flujo.
+- Una entrada recibida completa en modo **Con factura** y facturada en parte por facturas anteriores que no tienen vínculo con la orden muestra unidades pendientes en su línea de la orden, pero la orden no se ofrece para esas unidades.
+- Aún no hay un reporte que liste las remisiones y cortes pendientes de facturar por proveedor y antigüedad.
+
+## Guías relacionadas
+
+<CardGroup cols={2}>
+  <Card title="Compras" icon="basket-shopping" href="/es/operations/purchasing">
+    El flujo de punta a punta y la aprobación de las órdenes.
+  </Card>
+  <Card title="Inventarios" icon="boxes-stacked" href="/es/operations/inventory">
+    Entradas, lotes, seriales y costeo.
+  </Card>
+  <Card title="Facturación electrónica" icon="file-invoice" href="/es/finance/electronic-invoicing">
+    Facturas de proveedor creadas desde documentos recibidos de la DIAN.
+  </Card>
+  <Card title="Tesorería" icon="building-columns" href="/es/finance/treasury">
+    Paga la cuenta por pagar que crea el cierre.
+  </Card>
+</CardGroup>

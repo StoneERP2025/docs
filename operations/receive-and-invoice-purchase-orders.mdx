@@ -1,0 +1,201 @@
+---
+title: "Receive and invoice purchase orders"
+description: "Receive goods and services in parts, then build the supplier invoice from what was received, with a worked example and the refusals you can meet"
+icon: "file-invoice-dollar"
+---
+
+A purchase order is rarely received and billed in one step. An order of 100 units can arrive in three deliveries, and the supplier can bill two of them together and the third later. Services arrive as hours each week and are billed once a month. This guide shows how to receive in parts, how to build the supplier invoice from what was received, and what each step posts to accounting.
+
+The idea is simple:
+
+- **Receiving** records what arrived. It does not need the invoice. The receipt posts the stock (or the expense, for a service) against a provision account called "received not invoiced".
+- **Invoicing** clears that provision. The invoice never receives goods again. Its lines come from the delivery notes and service cuts you already received, and closing it posts the provision against the supplier's accounts payable.
+
+<Note>
+This guide covers invoices you build by hand from purchase orders. Supplier invoices created automatically from received DIAN documents (causación) follow their own flow, described in [Electronic invoicing](/finance/electronic-invoicing). Nothing here reads or compares those documents.
+</Note>
+
+## Before you start
+
+- The purchase order must be **released** and not **closed**. A company with an approval policy releases an order only after the required approvers authorize it. See [Approval before you receive or invoice](/operations/purchasing#approval-before-you-receive-or-invoice).
+- Each product type needs its **Received purchases provision account** on the product type screen. Without it, a delivery note for that product is refused.
+- To receive services, set the **Service receipt operation** on the inventory configuration page. See [Service cuts](#service-cuts).
+- The operation of the entry must affect accounting. Otherwise nothing would credit the provision that the invoice later debits.
+- Amounts must be in your company's main currency. An entry or an invoice whose exchange rate names another currency is refused.
+- Delivery notes and service cuts do not take, yet, lines whose order carries a tax that adds to the cost, such as non-deductible VAT or the consumption tax. Receive those lines with the **Invoiced** receipt mode, which records the tax in the cost as always.
+
+## Step 1: receive with a delivery note
+
+Create the inventory entry from the purchase order, as described in [Inventory](/operations/inventory#record-an-entry-from-a-purchase-order). On an entry from an order, the field **Receipt mode** decides what confirming does.
+
+| Receipt mode | Use it when | What confirming does |
+| --- | --- | --- |
+| **Invoiced** | The supplier invoice is in your hands and you want to receive and invoice at once | Creates the supplier invoice together with the entry. It asks for the invoice data: prefix, number, supplier type, and commercial condition. |
+| **Delivery note** (remisión) | The goods arrived but the invoice has not | Posts one accounting entry and creates no invoice. It asks only for the supplier. |
+| Empty | A direct entry that does not come from an order | Posts as any direct entry. |
+
+On each line of an entry from an order, the price and the discount come from the order line and you cannot change them. The discount on the entry header is not used.
+
+### How the discounts combine
+
+A line's discount combines with the header discount of its own order. For example, a 10 % discount on the line and a 5 % discount on the order header give an effective discount of 14.5 %, not 15 %. The entry and the invoice both read this same percentage, so they always agree.
+
+### What a delivery note posts
+
+A delivery note posts, for the quantity times the unit cost:
+
+| Account | Debit | Credit |
+| --- | --- | --- |
+| Inventory of the line (the expense account, for a service) | Yes | |
+| Received not invoiced, from the product type | | Yes |
+
+The stock enters the warehouse now, but the debt to the supplier does not exist yet. The credit to the provision holds that amount until the invoice arrives.
+
+### Receive what is pending
+
+On an entry from an order, press **Receive what is pending**. It loads every pending line of the chosen orders with the quantity the order still has pending. A quantity you already typed on a line is never lowered: the button adds the pending quantity to it.
+
+Lines of products that need serials or lots are not loaded. A warning names those products, and you load them yourself with their serials or lots.
+
+### Direct entries do not take services
+
+A direct entry, one that does not come from an order, no longer takes products of a service type. The line form does not offer them, and confirming the entry refuses such a line and names the product. To receive a service, use a purchase order and receive it by delivery note or service cut.
+
+## Worked example
+
+All figures here are invented, and taxes are left out so the arithmetic stays visible.
+
+You order **10 units** at **100** each. The line has a **10 %** discount and the order header has a **5 %** discount.
+
+- Effective discount: 1 − (0.90 × 0.95) = **14.5 %**, so each unit costs 100 × 0.855 = **85.50**.
+- Order value: 10 × 85.50 = **855.00**.
+
+### Receive 6 units by delivery note
+
+Create the entry from the order, set **Receipt mode** to **Delivery note**, and receive 6 units. Confirming posts:
+
+| Account | Debit | Credit |
+| --- | ---: | ---: |
+| Inventory | 513.00 | |
+| Received not invoiced (provision) | | 513.00 |
+
+No supplier invoice exists yet. Four units remain to receive.
+
+### The invoice arrives
+
+The supplier bills the 6 units, plus **80.00** of freight.
+
+<Steps>
+  <Step title="Create the supplier invoice and pick the supplier">
+    Choose the supplier first. The **Purchase order** field offers only that supplier's released orders that still have something left to invoice. Changing the supplier clears the order.
+  </Step>
+  <Step title="Choose the purchase order">
+    The page shows **Lines left to invoice from an order**. Each row shows the order, document, product, **Received**, **Invoiced by others**, **Pending**, **Quantity to invoice**, price, discount, and total.
+  </Step>
+  <Step title="Type the quantities">
+    Type **6** in **Quantity to invoice**. Each quantity saves as soon as you type it, and an empty cell or a 0 removes the line. Or press **Bring what was received** to load every row that has pending units, then lower or zero what the supplier did not bill.
+  </Step>
+  <Step title="Add the freight">
+    Open the tab **Other invoice charges**, choose a service product such as freight, type the description and the amount 80.00, and save the charge.
+  </Step>
+  <Step title="Close the invoice">
+    Closing checks every line before it writes anything, then posts the entry.
+  </Step>
+</Steps>
+
+### What closing posts
+
+| Account | Debit | Credit |
+| --- | ---: | ---: |
+| Received not invoiced (provision) | 513.00 | |
+| Freight expense | 80.00 | |
+| Accounts payable of the supplier | | 593.00 |
+
+The provision, credited with 513.00 at the receipt, is now debited with 513.00 and nets to zero. The 80.00 charge does not touch any provision. You owe the supplier 593.00.
+
+The remaining 4 units stay on the order. When they arrive, receive them by another delivery note (342.00 in provision) and invoice them in the same way.
+
+### If the supplier bills only part
+
+If the supplier bills 4 of the 6 units received, type 4. The invoice debits 342.00 to the provision and leaves 171.00 there, which the next invoice clears. A line that reaches its full received quantity always clears the provision to zero, even when it was billed in parts, split over cost centers, or re-issued after a cancellation.
+
+## Service cuts
+
+Services are received by cuts and billed once a month. A **service cut** is an entry whose operation is the **Service receipt operation** set in the inventory configuration.
+
+- It accepts only products of a service type, and it can carry no warehouse.
+- A service never touches stock, the month close, or any stock report.
+- It posts like a delivery note: a debit to the expense account of the line and a credit to the provision.
+
+For example, you order 40 hours of a service at 50 an hour. Each week you receive a cut of 10 hours. At month end the supplier bills 40 hours: choose the order, press **Bring what was received**, and all four cuts load. If a company has not set the service receipt operation yet, an entry for a service without a warehouse is refused.
+
+A service line that has cuts is billed only from its cuts. A service line with no cuts can be billed straight from the order, while the order is open.
+
+## Rules while you build the invoice
+
+- **A draft holds the units it names.** Other people's drafts hold units too, so two people cannot bill the same units. The column **Held by draft** names the invoice that holds what you cannot take. Deleting a draft, or voiding any invoice, releases its units at once.
+- **An invoice can hold lines from several orders** of the same supplier. Each line keeps its own order.
+- **You cannot change the price, discount, cost center, business unit, or account of a loaded line.** They come from the order and the delivery note. You can change the quantity.
+- **A saved invoice keeps its operation number.** Opening a saved invoice never writes a new one over it.
+- **An order whose units are all held by drafts shows the status **Finished**.** If the lines are removed, the order goes back to **Authorized**, or to **Partial** when something was received.
+- **A closed order still offers its delivery notes and cuts**, so that what was received can always be invoiced and its provision closed.
+
+## Voiding a delivery note
+
+You cannot void a delivery note that has units invoiced, whether in a closed invoice or in an open draft. The message names the invoices. Void the invoice first. For the same reason, you cannot change the receipt mode of such an entry or send it back to draft. A delivery note nobody invoiced can be voided, and its units go back to what is pending to receive.
+
+## Refusals and how to fix them
+
+When the invoice is refused at closing, it stays as a draft in error. It keeps its lines and the units they hold until you correct it and close it again, or delete it. The message names the invoice, the line, and the document.
+
+| What you see | Why | How to fix it |
+| --- | --- | --- |
+| The order is not released | The approval policy has not authorized the order yet, or someone rejected it. This also applies to a closed order. | Ask the approvers to decide. See [Purchasing](/operations/purchasing#approval-before-you-receive-or-invoice). |
+| The order is closed | You tried to bill a service straight from a closed order. A closed order cannot be reopened. | Invoice what was received from its delivery notes and cuts. For anything else, use a new order. |
+| An invoice with order lines has a discount on its header | Each line already carries the discount of its own order, and a header discount would move the lines after they were checked. | Clear the discount on the invoice header. |
+| The quantity is above what is pending | You typed more than is free. Another invoice or draft may hold the units, or an older invoice may have already billed them. | Lower the quantity. If a draft holds them, open it and release them or delete it. |
+| The line differs from its order | The product, variant, cost center, business unit, price, or discount is not the one of its source, or the order line differs from the one of its delivery note. | Remove the line (quantity 0) and bring it again. |
+| The line is worth more than the receipt credited | The order was edited after receiving, so the price no longer matches what the receipt posted. | Do not change the price. Settle the difference with a supplier note. |
+| The delivery note was voided or is not confirmed | There is no receipt credit left to clear. | Confirm the entry again, or remove the line. |
+| A delivery note line carries a tax that adds to the cost | The invoice charges a non-deductible VAT, consumption tax or another cost tax on a line received by delivery note, which is not supported yet. This happens when the tax set-up changed after the receipt, or when the order did not record its taxes. The message names the product. | Remove the line from the invoice, void the delivery note, and receive the units again with the **Invoiced** receipt mode. |
+| An account requires a cost center, business unit, or principal | The account of a line (expense, inventory, provision, a tax or withholding, an advance) asks for something the line does not carry. The message, **Account requirements**, names the account and what is missing. | Fix it in the account set-up, or in the order. A loaded line keeps the cost center and business unit of its order line. |
+
+### Accounts that ask for a business unit or principal
+
+The payable line is built by the closing and is never refused for a business unit or a principal: it takes the cost center of the invoice header and the person who closes. Make sure the invoice header has a cost center.
+
+If a withholding account asks for a business unit that the account of the line does not ask for, the invoice is refused because the line does not carry one. Fix this in the account set-up, so both accounts ask for the same thing. Do not try to edit the loaded line, because it is read only.
+
+### Refusals when you receive
+
+| What you see | Why | How to fix it |
+| --- | --- | --- |
+| The product type has no received-not-invoiced account | The delivery note has no provision to credit. | Set **Received purchases provision account** on the product type. |
+| The operation does not affect accounting | The invoice would never clear the provision. | Use an operation that posts accounting. |
+| A line has no inventory account | The delivery note has no account to debit. The message names each product. | Set the inventory account for that product, then receive again. |
+| A service line on a direct entry | Direct entries do not take services. | Receive the service from its order, by delivery note or cut. |
+| A product that is not a service on an entry without a warehouse | Only service cuts can go without a warehouse. | Choose a warehouse. |
+| A line carries a tax that adds to the cost | The order charges that line a non-deductible VAT, consumption tax or another cost tax, and a delivery note or service cut cannot carry it yet. The message names the product. | Receive that line with the **Invoiced** receipt mode. |
+
+## Limits
+
+- Foreign currency is not supported in this flow.
+- An entry received in full in **Invoiced** mode, and billed in part by older invoices that carry no order link, shows pending units on its order line, but the order is not offered for those units.
+- No report yet lists the delivery notes and cuts waiting to be invoiced by supplier and age.
+
+## Related guides
+
+<CardGroup cols={2}>
+  <Card title="Purchasing" icon="basket-shopping" href="/operations/purchasing">
+    The end-to-end flow and the approval gate on orders.
+  </Card>
+  <Card title="Inventory" icon="boxes-stacked" href="/operations/inventory">
+    Entries, lots, serials, and costing.
+  </Card>
+  <Card title="Electronic invoicing" icon="file-invoice" href="/finance/electronic-invoicing">
+    Supplier invoices created from received DIAN documents.
+  </Card>
+  <Card title="Treasury" icon="building-columns" href="/finance/treasury">
+    Pay the payable the closing creates.
+  </Card>
+</CardGroup>
