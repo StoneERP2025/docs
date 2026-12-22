@@ -1,0 +1,128 @@
+---
+title: "Purchasing troubleshooting"
+description: "The messages you may meet in requisitions, sourcing, quotations, awards and purchase orders, and what to do about each"
+icon: "circle-question"
+---
+
+Purchasing screens answer in your language and name the document that stopped you. Each answer below says what the message means and the next step.
+
+## Requisitions and authorization
+
+<AccordionGroup>
+  <Accordion title="The requisition cannot be confirmed: two rules tie">
+    Two requisition rules match a line, name the same number of criteria, and have the same priority. Give one of the rules another priority, then confirm again.
+  </Accordion>
+  <Accordion title="The requisition cannot be confirmed: the purchasing month is closed">
+    The date of the requisition falls in a month closed for purchases. Choose a date in an open month, or ask your administrator to reopen the period.
+  </Accordion>
+  <Accordion title="I cannot delete a requisition">
+    A confirmed requisition is not deleted, and neither is one with authorized or rejected lines, or with recorded deliveries. Close it with a reason when it is no longer needed.
+  </Accordion>
+  <Accordion title="The inbox refuses a line: you may not decide it">
+    The matching requisition rule names another role or person as its authorizer. Ask that approver, or ask your administrator to review the rule. When no rule names an authorizer, you need the permission to authorize requisitions.
+  </Accordion>
+  <Accordion title="The inbox refuses a line: it was already decided">
+    Another approver decided it first. A decision is final, so the line leaves your inbox on the next reload.
+  </Accordion>
+  <Accordion title="The inbox refuses a line of a closed requisition">
+    A closed requisition takes no decision, rejections included. Create a new requisition for what you still need.
+  </Accordion>
+</AccordionGroup>
+
+## Allocation and pending purchases
+
+<AccordionGroup>
+  <Accordion title="I cannot move units between stock and purchase">
+    The purchase units of that line are inside a sourcing request, or you did not type a quantity above zero in **Quantity to move**. Take the rows out of the request or cancel it, and try again.
+  </Accordion>
+  <Accordion title="A row is missing from Pending purchases">
+    A row appears only when it is in no sourcing request, waits for an order, belongs to a confirmed requisition, and its line is not closed or fully delivered. A row inside a request shows in that request instead.
+  </Accordion>
+  <Accordion title="Create purchase order says the price is missing">
+    The row has no price typed, no quotation of that supplier, and no previous purchase from it. Type a **Unit price** in the row and try again. If the supplier's only quotation is in another currency, the message says so.
+  </Accordion>
+  <Accordion title="Create purchase order says the price is above the quotation, or the discount is below it">
+    A valid quotation of the supplier is a ceiling on the price and a floor on the discount. Type the quoted figures or better ones.
+  </Accordion>
+  <Accordion title="Some orders were created and others were refused">
+    The screen answers one message per order. An order that breaks a rule is refused whole and nothing is written for it, while the others are created. Read the message of each refused order.
+  </Accordion>
+</AccordionGroup>
+
+## Sourcing requests and quotations
+
+<AccordionGroup>
+  <Accordion title="I cannot cancel a sourcing request">
+    You can cancel while the request is **Opened**, **Quoting**, or **Award rejected**, even when it has quotations. If its award is pending approval or approved, press **Void award** first and then cancel. If it is **Ordered request**, it cannot be cancelled. Correct what was bought in the purchase orders.
+  </Accordion>
+  <Accordion title="A confirmed quotation refuses changes">
+    A confirmed quotation is closed. The message tells you to create a new version. Select the quotation and press **Create new version**, edit the draft, and confirm it.
+  </Accordion>
+  <Accordion title="The quotation does not accept changes because the request is frozen">
+    The request already has its award submitted, approved, or ordered, or it is cancelled. Press **Void award** to go back to **Quoting**. An ordered or cancelled request stays frozen.
+  </Accordion>
+  <Accordion title="Create new version is refused">
+    Only a confirmed quotation that nobody replaced can get a new version, and only one draft successor can exist. Confirm or delete the existing draft first. A replaced version points you to the live one.
+  </Accordion>
+  <Accordion title="Confirm quotation is refused">
+    The message names the quotation. The usual causes are no lines, no delivery location, no valid period, a closed purchasing month, or a request that is past quoting.
+  </Accordion>
+  <Accordion title="The supplier already has a quotation for this request">
+    A request holds one confirmed quotation per supplier branch. Create a new version of the existing one instead of a second quotation, or annul the existing one if it was recorded by mistake.
+  </Accordion>
+  <Accordion title="Annul quotation is refused">
+    You cannot annul a draft, a replaced version, a quotation an order was issued from, or one that the current award chose. Delete a draft. If the award chose it, take that choice off the award first.
+  </Accordion>
+  <Accordion title="A quoted line is refused: it belongs to another request or product">
+    A quoted line must answer a line of the same request as its quotation, and must name the same product and variant as that line. Point it at a line of its own request, or delete it.
+  </Accordion>
+  <Accordion title="Calculate totals shows a tax message">
+    The taxes could not be calculated. The quotation keeps its subtotal and the message explains why, for example a missing delivery location. Fix it and press **Calculate totals** again. A tax message never blocks the award.
+  </Accordion>
+</AccordionGroup>
+
+## Comparison and award
+
+<AccordionGroup>
+  <Accordion title="An offer shows Rate missing">
+    The offer is in another currency and your workspace has no exchange rate for it today. It takes no part in the **Cheapest** mark, and you cannot submit an award that chooses it. Load the exchange rate and open the comparison again.
+  </Accordion>
+  <Accordion title="Save award is refused">
+    The usual causes are a quantity that exceeds what the supplier quoted, a total above the quantity of the line, a quoted line that is no longer live, a line without a product, or a request that is no longer **Quoting** or **Award rejected**. The message names the row.
+  </Accordion>
+  <Accordion title="Submit award for approval is refused because a choice is outdated">
+    A saved choice no longer matches its quotation, for example because a new version replaced it, or the line now asks for less than the award buys. The message names the line and the supplier. Save the award again.
+  </Accordion>
+  <Accordion title="Submit award for approval says an exchange rate is missing">
+    One of the chosen offers is in a currency your workspace has no rate for today. The message names the currencies. Load the rates and submit again.
+  </Accordion>
+  <Accordion title="Issue purchase orders says the award is not approved">
+    The message depends on the stage. If the award is waiting for approval, wait for the decision. If it was rejected, change it and submit it again. If it was never submitted, save it and submit it. A voided award issues no orders: choose again, and submit it again.
+  </Accordion>
+  <Accordion title="Issue purchase orders says the request is short of rows">
+    The units still gathered in the request are fewer than the quantity chosen for a line. The message names the line. Revise the award.
+  </Accordion>
+  <Accordion title="Issue purchase orders refuses one order and creates the others">
+    An order can be refused alone when its supplier is no longer active, or when the workspace has no exchange rate for its currency. Activate the supplier or load the rate and issue again. Only what is left without an order is issued.
+  </Accordion>
+  <Accordion title="Issue purchase orders says the document type cannot number the orders">
+    The document type uses a manual consecutive. Choose a purchase order document type that numbers automatically.
+  </Accordion>
+</AccordionGroup>
+
+## Purchase orders
+
+<AccordionGroup>
+  <Accordion title="An order is Pending approval and I cannot receive goods">
+    Orders wait for approval by their amount, even when they were issued from an approved award. Ask the approver, or check the approval trail of the order. Voiding a receipt or an invoice is never blocked.
+  </Accordion>
+  <Accordion title="I cannot edit an order line issued from a requisition or an award">
+    A line cannot change its product or unit, raise its quantity above what the requisition rows or the award chose, raise its price above the quoted one, or lower its discount below the quoted one. Lowering a quantity, deleting the line, and getting a better price are allowed. To buy more, use a requisition or a new request.
+  </Accordion>
+  <Accordion title="I cannot lower or delete a draft order line">
+    The units would return to a requisition line whose pending purchase sits inside a sourcing request. Take the rows out of that request first.
+  </Accordion>
+  <Accordion title="I cannot delete an order">
+    Only an order that was never confirmed is deleted. For a confirmed order that will not be used, close it with a reason.
+  </Accordion>
+</AccordionGroup>

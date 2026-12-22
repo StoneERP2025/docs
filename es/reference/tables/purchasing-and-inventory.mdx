@@ -1,10 +1,10 @@
 ---
 title: Compras e inventarios
-description: Órdenes de compra y su detalle de impuestos, y las tablas de inventario — productos, variantes, bodegas, lotes, seriales, movimientos y saldos.
+description: Requisiciones, solicitudes de cotización, cotizaciones, adjudicación y órdenes de compra con su detalle de impuestos, y las tablas de inventario — productos, variantes, bodegas, lotes, seriales, movimientos y saldos.
 icon: boxes-stacked
 ---
 
-Las tablas de compras registran lo que le pides a tus proveedores; las de inventarios sostienen el catálogo de productos y el movimiento de existencias que alimenta a ventas, compras y contabilidad. Consulta [Compras](/es/operations/purchasing), [Inventarios](/es/operations/inventory) y [Catálogo de tablas](/es/reference/table-catalog).
+Las tablas de compras registran lo que le pides a tus proveedores; las de inventarios sostienen el catálogo de productos y el movimiento de existencias que alimenta a ventas, compras y contabilidad. Consulta [Compras](/es/operations/purchasing), [Requisiciones, autorización y reparto](/es/operations/purchasing-requisitions), [Cotización, comparación y adjudicación](/es/operations/purchasing-sourcing), [Inventarios](/es/operations/inventory) y [Catálogo de tablas](/es/reference/table-catalog).
 
 ## Compras (`purchase`)
 
@@ -15,6 +15,20 @@ Las tablas de compras registran lo que le pides a tus proveedores; las de invent
 | Order Tax Product | `purchase.order_tax_product` | Los impuestos calculados sobre cada producto de la orden, incluidas las variaciones territoriales y su registro contable. |
 | Order Tax Stakeholder | `purchase.order_tax_stakeholder` | Los impuestos y cargos adicionales aplicados a los ítems de la orden a nivel de tercero. |
 | Manager | `purchase.manager` | Los responsables de compras y sus límites de autorización, base de los flujos de aprobación. |
+| Configuration | `purchase.configuration` | Los parámetros del módulo de compras de cada empresa que ninguna herencia, dato existente ni regla de requisición puede dar. |
+| Requisition | `purchase.requisition` | La solicitud de bienes o servicios que hace un usuario: qué se pidió, quién lo pidió, qué centro de costo lo necesita y cuánto se autorizó. No lleva moneda, precio ni total: una requisición pide unidades. |
+| Requisition Detail | `purchase.requisition_detail` | Las líneas de la requisición, con lo solicitado, lo autorizado y lo entregado en unidad base y alterna, y el eje analítico al que se lleva el costo. |
+| Requisition Rule | `purchase.requisition_rule` | Las reglas que deciden quién atiende una línea de requisición, quién puede autorizarla y si entra ya autorizada. El módulo funciona sin reglas. |
+| Requisition Allocation | `purchase.requisition_allocation` | De dónde sale cada parte de lo autorizado en una línea: de inventario o de una compra. La parte de compra espera en **Pendientes por comprar** hasta que una línea de orden la cubre, y entonces apunta a ella. |
+| Requisition Delivery | `purchase.requisition_delivery` | Cada entrega de una línea de requisición. Un producto genera un movimiento de inventario; un servicio deja solo el registro. Varias entregas de la misma línea son una entrega parcial. |
+| Supply Scope Rule | `purchase.supply_scope_rule` | Qué bodegas pueden atender las requisiciones de una sucursal y un centro de costo: las de la sucursal, una lista o todas. |
+| Supply Scope Warehouse | `purchase.supply_scope_warehouse` | Cada bodega de la lista de una regla de alcance que atiende con bodegas listadas. |
+| Sourcing Request | `purchase.sourcing_request` | La solicitud de cotización: las líneas que el comprador pide cotizar a varios proveedores antes de decidir a quién comprar, con su estado desde la cotización hasta la adjudicación aprobada y sus órdenes. |
+| Sourcing Request Detail | `purchase.sourcing_request_detail` | Las líneas de la solicitud de cotización: un producto o una necesidad en texto libre, con la cantidad total que se pide cotizar. |
+| Sourcing Request Supplier | `purchase.sourcing_request_supplier` | Cada sucursal de proveedor a la que se le pidió cotizar, con el momento en que se le pidió. |
+| Quotation | `purchase.quotation` | Lo que ofrece una sucursal de proveedor para las líneas de una solicitud, en una moneda y una condición comercial. Se numera al confirmarla, y una versión nueva reemplaza a la anterior al confirmarse. |
+| Quotation Detail | `purchase.quotation_detail` | Cada línea cotizada: el precio, la cantidad y la fecha que promete el proveedor por un producto, o la constancia de que no lo cotiza. |
+| Award Line | `purchase.award_line` | La elección del comprador: qué línea cotizada atiende cada línea de la solicitud y cuánto se le compra. Las órdenes emitidas desde la adjudicación apuntan a estas filas. |
 
 ## Catálogo de productos (`inventory`)
 

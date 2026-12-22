@@ -81,6 +81,10 @@
                   "operations/customer-invoice",
                   "operations/retention-guarantee",
                   "operations/purchasing",
+                  "operations/purchasing-requisitions",
+                  "operations/purchasing-sourcing",
+                  "operations/purchasing-example",
+                  "operations/purchasing-troubleshooting",
                   "operations/inventory",
                   "operations/pos",
                   "operations/marketplace",
@@ -260,6 +264,10 @@
                 "group": "Administrativa",
                 "pages": [
                   "es/operations/purchasing",
+                  "es/operations/purchasing-requisitions",
+                  "es/operations/purchasing-sourcing",
+                  "es/operations/purchasing-example",
+                  "es/operations/purchasing-troubleshooting",
                   "es/operations/inventory",
                   "es/finance/fixed-assets",
                   "es/operations/insurance-and-legal"

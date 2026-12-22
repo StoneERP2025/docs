@@ -1,0 +1,261 @@
+---
+title: "Sourcing, quotations and award"
+description: "Turn pending purchases into purchase orders, directly or by comparing supplier quotations and awarding the purchase"
+icon: "scale-balanced"
+---
+
+Once lines are authorized and not covered by stock, they wait in **Pending purchases**. The buyer has two ways to buy them:
+
+- **Create a purchase order directly** when the supplier and the price are already known.
+- **Create a sourcing request** to collect quotations from several suppliers, compare them, award the purchase, and issue one order per supplier.
+
+A workspace that does not want supplier comparison keeps using the first way. Nothing here is forced on it.
+
+## Pending purchases
+
+Open **Pending purchases**. Each row is a quantity of a requisition line that stock does not cover and nobody has ordered yet. The header holds the data of the document you create:
+
+- **Supplier**. Choosing it reloads the grid, because the quoted price and the last price paid are those of that supplier.
+- **Purchase order document type**.
+- **Branch office**. Choosing it reloads the grid too, because prices are read on the day of that branch office.
+- **Sourcing request document type**, used only when you create a sourcing request.
+
+The grid shows the requisition, the product, the cost center, the required date, the buyer, and the **Pending quantity**. Three columns help you price a row:
+
+- **Quoted price**, with the **Quotation** it comes from. It appears when the chosen supplier has a valid confirmed quotation for that product.
+- **Last price paid**, with the supplier and the day of that purchase.
+- **Quoted in another currency**, when the only valid quotation of the supplier is in a currency other than your workspace currency. That quotation sets no price here.
+
+You can filter the rows with the grid filter, over any column.
+
+### Create a purchase order directly
+
+1. Choose the supplier, the document type, and the branch office.
+2. Select the rows to order. Adjust **To order**, **Unit price**, and **Discount %** in each row if needed.
+3. Press **Create purchase order**.
+
+One confirmed purchase order is created with the selected rows. Rows of the same product, variant, cost center, unit price, and discount become one order line with the summed quantity and the earliest required date. If you order only part of a row, the rest stays waiting.
+
+The price of a line is the one you type, otherwise the quoted price, otherwise the last price paid to that supplier. If there is none, the order is refused and the message names the product. A valid quotation of the supplier acts as a ceiling on the price and a floor on the discount: you can get a better price than quoted, but not a worse one.
+
+The result is one message per order. When some orders are refused, the screen tells you which, and the others are still created. The order is confirmed in the same step and follows the approval rules of your workspace.
+
+<Note>
+An order line that came from a requisition cannot grow: you cannot raise its quantity above the units it covers, change its product or unit, or raise its price above the quoted one. To buy more, ask for it through a requisition.
+</Note>
+
+## Sourcing requests
+
+A sourcing request is your request for quotation. It gathers several pending lines so you can ask the same suppliers to price them together.
+
+### Create one
+
+1. In **Pending purchases**, select every row you want to quote. They can come from several requisitions.
+2. Choose the **Sourcing request document type** and the **Branch office**.
+3. Press **Create sourcing request**.
+
+The request is created with the status **Opened**. Its lines gather rows of the same product, variant, and unit, with the summed quantity and the earliest required date, and they are numbered from 1. A line with free text gathers rows with the same description and unit. A row in a request leaves **Pending purchases**: it can be in one place only. You cannot order it directly, move it between stock and purchase, or close its requisition line until you take it out of the request or cancel the request.
+
+### Statuses
+
+| Status | What it means |
+| --- | --- |
+| **Opened** | Created, with no quotation yet. |
+| **Quoting** | At least one quotation arrived. You can still change lines, quotations, and the award. |
+| **Award pending approval** | You submitted the award and people must approve it. |
+| **Award rejected** | An approver rejected the award. Change it and submit it again. |
+| **Award approved** | The award is released. You can issue the orders. |
+| **Ordered request** | At least one purchase order was issued. |
+| **Canceled** | Closed without buying. This is final. |
+
+Open the request from **Sourcing requests**. The form shows the document type, date, number, branch office, buyer, description, status, and the days the award was submitted and voided. Its tabs are **Lines**, **Suppliers asked**, and **Quotations**. The lines are read only because they come from **Pending purchases**.
+
+### Suppliers asked
+
+The **Suppliers asked** tab lists who you invited to quote and when. A supplier is added automatically when its quotation is saved for the request, so you do not have to add it by hand. You can add suppliers yourself while the request is **Opened**, **Quoting**, or **Award rejected**.
+
+### Cancel a request
+
+Press **Cancel sourcing request** and confirm. You can cancel while the request is **Opened**, **Quoting**, or **Award rejected**.
+
+- Every quantity the request held goes back to **Pending purchases**.
+- The request keeps its lines, quotations, and history, but it never reopens. Create a new request if you need to quote again.
+- Quotations that already exist do not prevent the cancellation.
+- Once the award was submitted or approved, void it first with **Void award**, then cancel. A request that is **Ordered request** cannot be cancelled. Correct what was bought in the purchase orders.
+
+## Quotations
+
+A quotation is what one supplier branch offered for a sourcing request. It is a numbered document like a purchase order, with a document type, a number, a date, and a status. A supplier has one live confirmed quotation per request, and changes arrive as new versions.
+
+### Capture a quotation
+
+Open **Quotations** and create a new one.
+
+On the **Transaction** tab, fill in:
+
+- The **Sourcing request** it answers and the **Supplier**. The request cannot be changed after you save.
+- **Payment terms** and **Currency**. The currency defaults to your workspace currency.
+- **Valid period**, the days during which the prices hold. It is required, although either end may stay open.
+- **Delivery location**, and the **Default lead days**, which apply to lines that state no date.
+
+Save it. The lines grid opens below. Add one line for each request line the supplier answered:
+
+- **Request line**, the line of the sourcing request that this one answers. Only lines of the same request, and of the same product, are accepted.
+- **Quoted quantity**, **Unit** and **Conversion factor**, which says how many base units one quoted unit holds. A supplier may quote in boxes while you buy in units.
+- **Unit price** and **Discount percentage**, from 0 up to under 100.
+- **Promised date**, or **Promised lead days**.
+- **Quote outcome**: **Quoted**, or **Not quoted** when the supplier declines that line. A quoted line needs a quantity and a price above zero.
+
+The supplier's file is attached in the documents area of the quotation, like any other document.
+
+### Taxes and totals
+
+Each quotation is liquidated by product, supplier, and branch office, with the same tax engine as the purchase order. Press **Calculate totals** to get the subtotal, taxes added, taxes withheld, and total. A line the supplier did not quote counts as zero. The totals appear at the bottom of the **Transaction** tab, under the lines, as in the purchase order. The tax detail, tax by tax, is on the **Taxes** tab.
+
+If the taxes cannot be calculated, the quotation keeps its subtotal and shows the reason in the **Tax message**. Nothing in the award blocks because of a tax message.
+
+### Draft and confirmed
+
+A new quotation is a **draft**. It has no number and you can edit it. A draft never takes part in a comparison.
+
+Confirm it with **Confirm quotation** on the row, or press **Update** on a saved draft, which saves the header and confirms it. Confirming gives it its number. It is refused when:
+
+- It has no lines, no delivery location, or no valid period.
+- The purchasing month is closed.
+- The request already has an award submitted, approved, or ordered, or is cancelled.
+
+### A confirmed quotation is closed
+
+Once confirmed, you cannot change the header or the lines. The message names the quotation and tells you to create a new version. Only the description and the totals stay open.
+
+### New version
+
+When a supplier changes its offer, select the quotation and press **Create new version**.
+
+- The system copies the quotation into a new draft with the next version number.
+- The earlier version stays in force until you confirm the new one. When you confirm, the new version takes its own number and replaces the old one.
+- Only a confirmed quotation that nobody replaced can get a new version. A quotation can have one draft successor at a time.
+- A replaced version never appears in the comparison, and its lines can no longer be chosen in the award.
+
+### Annul a quotation
+
+If you recorded an offer by mistake, for example under the wrong supplier, use **Annul quotation** and give a reason. A new version is not the way, because a version keeps the supplier. An annulled quotation keeps its number and lines but leaves the comparison and the award, and it does not revive the earlier version. It is refused when:
+
+- It is a draft. Delete it instead.
+- Another version replaced it.
+- An order was issued from it.
+- The current award chose one of its lines. Take that choice off the award first.
+
+### When quotations freeze
+
+While the request is **Award pending approval**, **Award approved**, **Ordered request**, or **Canceled**, no quotation or quoted line of the request accepts changes. Void the award to go back to **Quoting** and edit them again.
+
+## Comparison
+
+Press **Compare quotations** on the request, or open **Quotation comparison** and choose the **Sourcing request** in its header. The grid shows one row for each quoted line of each confirmed quotation. A line nobody quoted appears with empty quotation columns, and a declined line shows its supplier with no figures.
+
+Each row shows:
+
+- The supplier, the currency, the **Quoted quantity**, and the **Unit price**.
+- The **Subtotal**, **Tax added**, and **Total**, in the currency of the quotation.
+- The **Subtotal in company currency** and the **Exchange rate** used to compare.
+- **Promised on**: the date of the line, otherwise the day the offer arrived plus the line's days, otherwise plus the default days of the offer.
+- **Cheapest**: the lowest subtotal before taxes, per base unit, in company currency, after the discount. Ties are all marked. Taxes never decide it, so a supplier that charges no tax does not look cheaper only because the others charge a recoverable one.
+- **Fastest**: the earliest promised date of the line. Ties are all marked, and an offer with no date is never fastest.
+- **Chosen quantity** and **Still to choose**, which come from the award.
+
+An offer in a currency other than your own is compared with the exchange rate of the day. If the workspace has no rate for that currency, the offer shows **Rate missing**. It takes no part in the **Cheapest** mark, and the award cannot be submitted while it is chosen. Load the exchange rate and open the comparison again.
+
+## Award
+
+The award is your decision about which quoted line buys how much. One choice names one quoted line and a quantity, so you can split a line between suppliers, for example 60 units from one supplier and 40 from another.
+
+<Steps>
+  <Step title="Select the rows you want to buy from">
+    In **Quotation comparison**, select the rows of the offers you choose. Only rows with a quotation can be selected.
+  </Step>
+  <Step title="Type the Chosen quantity">
+    Leave the cell empty to award what is still unchosen on that line. Type a quantity to award less. Type `0` to clear the choice of that row.
+  </Step>
+  <Step title="Press Save award">
+    The grid reloads with **Chosen quantity** and **Still to choose** updated.
+  </Step>
+</Steps>
+
+The rules of a choice:
+
+- The line must have a product. A free text line needs a product before it can be awarded.
+- The quoted line must be live, quoted, and part of a confirmed quotation of the same request, for the same product.
+- Each choice is above zero and does not exceed what the supplier quoted, converted to base units.
+- The quantities chosen for a request line cannot exceed the quantity of that line. You can choose less. The units nobody chose go back to **Pending purchases** when the orders are issued, and the screen warns you before you submit.
+
+Saving does not change the status of the request.
+
+### Approval of the award
+
+Press **Submit award for approval**. The amount that decides the approval is the chosen quantity times the net price of a base unit, before taxes, in company currency. Quotations in another currency are converted at the rate of the day.
+
+- If your workspace has an award approval rule that covers the amount, the status becomes **Award pending approval** and the approvers decide. You, as the one who submits, can never decide it.
+- If no rule applies to the amount, the award is approved at once and the status becomes **Award approved**.
+
+While the award waits for approval:
+
+- The lines, the quotations, and the award are frozen.
+- **Issue purchase orders** is blocked. The message tells you to wait for the decision.
+- You can press **Void award** and give a reason. The request returns to **Quoting**, and the approval request is voided.
+
+If an approver rejects the award, the status becomes **Award rejected**. Change the choice or the quotations, and submit again. When the award leaves units of some lines unchosen, the submission goes on and a note names those lines and quantities.
+
+The award is refused for submission when:
+
+- It has no choices.
+- A saved choice no longer matches its quotation, for example because a new version replaced it. Save the award again.
+- An offer chosen in a foreign currency has no exchange rate.
+
+## Issue the purchase orders
+
+When the award is approved, choose the **Purchase order document type** in the header of **Quotation comparison**, and press **Issue purchase orders**.
+
+The system creates one confirmed, numbered purchase order for each supplier branch, currency, and payment terms that the award chose.
+
+- Each order line is the quantity chosen, at the quoted unit price per base unit, with the quoted discount.
+- The delivery date is the promised date of the quoted line, or the offer date plus the lead days.
+- An order in a foreign currency takes the exchange rate of the day. If the workspace has none, only that order is refused and its choices wait for a new try.
+- The request becomes **Ordered request** when at least one order is created. The units nobody chose go back to **Pending purchases** once there is no choice left without an order.
+
+Nothing takes a number until everything has been checked, so a refused order never leaves a gap in your numbering. A second call issues only what the first one left out, so an order is never made twice.
+
+<Note>
+An order line issued from an award cannot change its product or unit, raise its quantity above the quantity awarded, raise its price above the awarded price, or lower its discount below the quoted one. Lowering a quantity, deleting a line, and getting a better price are always allowed.
+</Note>
+
+### Each order asks its own approval
+
+Approving the award does not approve the orders. Every purchase order, including one issued from an award, follows the purchase order approval rule of your workspace by its own total.
+
+| Your workspace has | The award | Each order |
+| --- | --- | --- |
+| A rule for awards and a rule for orders | Approved by a person | Asks its approval by its amount |
+| Only a rule for orders | Approved at once | Asks its approval by its amount |
+| Neither | Approved at once | Authorized at once |
+
+For example, the purchasing chief approves an award of 15 million, and the rule for orders asks the manager from 10 million. The 15 million order is confirmed, but waits for the manager.
+
+The **Status** column of the order list uses these words:
+
+| Status | When |
+| --- | --- |
+| **Pending approval** | The order is confirmed and its approval is waiting, or its exchange rate is missing. |
+| **Rejected** | The approval was rejected. |
+| **Authorized** | The last approver approved, or the order needs no approval. |
+| **Partial** | The order is released and something was received or invoiced. |
+| **Finished** | The order is released and the invoiced units reach the units ordered. |
+| **Closed** | A person closed the order. |
+
+While an order waits for approval or is rejected, you cannot receive goods against it or register supplier invoices for it, and the printed document carries the watermark **SIN AUTORIZAR**. A closed order is stamped **CERRADA**. A closed order cannot be reopened. To close an order, use the **Close purchase order** action and give a reason. What was received and invoiced is kept.
+
+Voiding a receipt or an invoice is never blocked by the approval.
+
+## Next step
+
+Follow [a worked example](/operations/purchasing-example) with figures, or check [troubleshooting](/operations/purchasing-troubleshooting) when a message stops you.
