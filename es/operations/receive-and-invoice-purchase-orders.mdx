@@ -22,6 +22,7 @@ Esta guía cubre las facturas que armas a mano desde órdenes de compra. Las fac
 - Para recibir servicios, define la **Operación de recepción de servicios** en la página de configuración de inventarios. Consulta [Cortes de servicio](#cortes-de-servicio).
 - La operación de la entrada debe afectar la contabilidad. Si no, nada acreditaría la provisión que la factura debita después.
 - Los valores deben estar en la moneda principal de tu empresa. Se rechaza una entrada o una factura cuya tasa de cambio nombre otra moneda.
+- Las remisiones y los cortes de servicio todavía no reciben líneas cuya orden lleva un impuesto que suma al costo, como el IVA no descontable o el impuesto al consumo. Recibe esas líneas con el modo de recepción **Con factura**, que lleva el impuesto al costo como siempre.
 
 ## Paso 1: recibe con una remisión
 
@@ -156,6 +157,7 @@ Cuando el cierre rechaza la factura, esta queda como borrador con error. Conserv
 | La línea difiere de su orden | El producto, la variante, el centro de costo, la unidad de negocio, el precio o el descuento no es el de su origen, o la línea de la orden difiere de la de su remisión. | Quita la línea (cantidad 0) y tráela de nuevo. |
 | La línea vale más de lo que acreditó la recepción | La orden se editó después de recibir, así que el precio ya no coincide con lo contabilizado. | No cambies el precio. Salda la diferencia con una nota del proveedor. |
 | La remisión se anuló o no está confirmada | No queda crédito de recepción que cancelar. | Confirma la entrada de nuevo, o quita la línea. |
+| Una línea de remisión lleva un impuesto que suma al costo | La factura le cobra IVA no descontable, impuesto al consumo u otro impuesto de costo a una línea recibida por remisión, y eso todavía no se soporta. Pasa cuando la configuración de impuestos cambió después de recibir, o cuando la orden no registró sus impuestos. El mensaje nombra el producto. | Quita la línea de la factura, anula la remisión y recibe de nuevo las unidades con el modo de recepción **Con factura**. |
 | Una cuenta exige centro de costo, unidad de negocio o mandante (principal) | La cuenta de una línea (gasto, inventario, provisión, un impuesto o retención, un anticipo) exige algo que la línea no lleva. El mensaje, **Requisitos de la cuenta**, nombra la cuenta y lo que falta. | Corrígelo en la configuración de la cuenta, o en la orden. Una línea cargada conserva el centro de costo y la unidad de negocio de su línea de la orden. |
 
 ### Cuentas que exigen unidad de negocio o mandante
@@ -173,6 +175,7 @@ Si una cuenta de retención exige una unidad de negocio que la cuenta de la lín
 | Una línea no tiene cuenta de inventario | La remisión no tiene cuenta que debitar. El mensaje nombra cada producto. | Define la cuenta de inventario de ese producto y recibe de nuevo. |
 | Una línea de servicio en una entrada directa | Las entradas directas no reciben servicios. | Recibe el servicio desde su orden, por remisión o por corte. |
 | Un producto que no es servicio en una entrada sin bodega | Solo los cortes de servicio pueden ir sin bodega. | Elige una bodega. |
+| Una línea lleva un impuesto que suma al costo | La orden le cobra a esa línea IVA no descontable, impuesto al consumo u otro impuesto de costo, y una remisión o un corte de servicio todavía no lo pueden llevar. El mensaje nombra el producto. | Recibe esa línea con el modo de recepción **Con factura**. |
 
 ## Límites
 

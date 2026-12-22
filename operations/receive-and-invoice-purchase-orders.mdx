@@ -22,6 +22,7 @@ This guide covers invoices you build by hand from purchase orders. Supplier invo
 - To receive services, set the **Service receipt operation** on the inventory configuration page. See [Service cuts](#service-cuts).
 - The operation of the entry must affect accounting. Otherwise nothing would credit the provision that the invoice later debits.
 - Amounts must be in your company's main currency. An entry or an invoice whose exchange rate names another currency is refused.
+- Delivery notes and service cuts do not take, yet, lines whose order carries a tax that adds to the cost, such as non-deductible VAT or the consumption tax. Receive those lines with the **Invoiced** receipt mode, which records the tax in the cost as always.
 
 ## Step 1: receive with a delivery note
 
@@ -156,6 +157,7 @@ When the invoice is refused at closing, it stays as a draft in error. It keeps i
 | The line differs from its order | The product, variant, cost center, business unit, price, or discount is not the one of its source, or the order line differs from the one of its delivery note. | Remove the line (quantity 0) and bring it again. |
 | The line is worth more than the receipt credited | The order was edited after receiving, so the price no longer matches what the receipt posted. | Do not change the price. Settle the difference with a supplier note. |
 | The delivery note was voided or is not confirmed | There is no receipt credit left to clear. | Confirm the entry again, or remove the line. |
+| A delivery note line carries a tax that adds to the cost | The invoice charges a non-deductible VAT, consumption tax or another cost tax on a line received by delivery note, which is not supported yet. This happens when the tax set-up changed after the receipt, or when the order did not record its taxes. The message names the product. | Remove the line from the invoice, void the delivery note, and receive the units again with the **Invoiced** receipt mode. |
 | An account requires a cost center, business unit, or principal | The account of a line (expense, inventory, provision, a tax or withholding, an advance) asks for something the line does not carry. The message, **Account requirements**, names the account and what is missing. | Fix it in the account set-up, or in the order. A loaded line keeps the cost center and business unit of its order line. |
 
 ### Accounts that ask for a business unit or principal
@@ -173,6 +175,7 @@ If a withholding account asks for a business unit that the account of the line d
 | A line has no inventory account | The delivery note has no account to debit. The message names each product. | Set the inventory account for that product, then receive again. |
 | A service line on a direct entry | Direct entries do not take services. | Receive the service from its order, by delivery note or cut. |
 | A product that is not a service on an entry without a warehouse | Only service cuts can go without a warehouse. | Choose a warehouse. |
+| A line carries a tax that adds to the cost | The order charges that line a non-deductible VAT, consumption tax or another cost tax, and a delivery note or service cut cannot carry it yet. The message names the product. | Receive that line with the **Invoiced** receipt mode. |
 
 ## Limits
 
