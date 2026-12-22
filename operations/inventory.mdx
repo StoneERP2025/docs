@@ -59,12 +59,21 @@ For products managed by lot or serial, you capture the lot or serial at movement
     Create the entry from the order's pending lines, so what remains to receive is tracked.
   </Step>
   <Step title="Confirm quantities and warehouse">
-    Verify what actually arrived and where it goes; capture lots or serials if the products require them.
+    Verify what actually arrived and where it goes. Press **Receive what is pending** to load every pending line of the order at once; products that need serials or lots are left for you, and a warning names them.
+  </Step>
+  <Step title="Choose the receipt mode">
+    Set **Receipt mode** to **Invoiced** when the supplier invoice is already in your hands: the entry creates the supplier invoice with it. Set it to **Delivery note** (remisión) when the goods arrived first: the entry posts the stock against a "received not invoiced" provision account and creates no invoice. The price and discount of each line come from the order and are read only.
   </Step>
   <Step title="Save the movement">
     The entry updates balances in the receiving warehouse.
   </Step>
 </Steps>
+
+The order must be released by its approval policy and not closed. You invoice what a delivery note recorded later, from the supplier invoice. See [Receive and invoice purchase orders](/operations/receive-and-invoice-purchase-orders) for the full process.
+
+### Receive a service
+
+Products of a service type cannot go on a direct entry, one that does not come from an order. Receive a service from its purchase order, by delivery note or by a service cut, an entry that uses the **Service receipt operation** set in the inventory configuration. A service line never touches stock, and a service cut can carry no warehouse.
 
 ### Transfer between warehouses
 
@@ -79,7 +88,7 @@ For products managed by lot or serial, you capture the lot or serial at movement
 
 ## How inventory connects to other modules
 
-Purchasing feeds entries through goods receipts, sales and POS record exits when they invoice or sell, payables can drive receipts from electronic supplier invoices, and accounting reads costing from the movements.
+Purchasing feeds entries through goods receipts (received by delivery note or invoiced at once), sales and POS record exits when they invoice or sell, payables can drive receipts from electronic supplier invoices, and accounting reads costing from the movements.
 
 <Note>
 The month close blocks further movements in the closed period. If you need to post into a closed month, reopen the period first, make the correction, and close it again.

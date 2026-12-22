@@ -25,10 +25,10 @@ Purchasing pages appear in your **Programs** menu when the module is enabled for
     Enter the supplier and line items, review the commercial conditions and totals, then confirm the order.
   </Step>
   <Step title="Receive the goods">
-    Create the inventory entry from the purchase order's pending lines. The order tracks what remains to receive, so partial deliveries stay under control.
+    Create the inventory entry from the purchase order's pending lines. The order tracks what remains to receive, so partial deliveries stay under control. Receive by delivery note (remisión) when the invoice has not arrived yet.
   </Step>
   <Step title="Register the supplier invoice">
-    Record the supplier's bill against the order. For electronic invoices, see the automated processing below.
+    Choose the order on the supplier invoice and bring what was received. The invoice clears what the delivery notes recorded as received and not invoiced. For electronic invoices, see the automated processing below. The whole process, with a worked example, is in [Receive and invoice purchase orders](/operations/receive-and-invoice-purchase-orders).
   </Step>
   <Step title="Track the payable">
     The invoice creates an accounts payable balance that stays open until it is settled.
@@ -37,6 +37,19 @@ Purchasing pages appear in your **Programs** menu when the module is enabled for
     Record the payment in Treasury to settle the supplier's balance.
   </Step>
 </Steps>
+
+## Approval before you receive or invoice
+
+If your workspace uses approval policies, a purchase order is **released** only after the required approvers authorize it. Until then it waits as **Pending approval**, and nothing can be received or invoiced against it. A rejected order stays blocked as well.
+
+- Receiving goods and building a supplier invoice from the order both check that the order is released.
+- A workspace with no active approval rule releases every order, so nothing changes for it.
+- A person can **Close purchase order** with a required reason. A closed order cannot be reopened and stops offering pending lines to receive, but its delivery notes and service cuts can still be invoiced, so what was received is never left without an invoice.
+- Voiding a receipt or an invoice is never blocked by approval.
+
+To set up policies, delegate approvals, or decide what is pending, see [Approvals](/operations/approvals).
+
+The order shows one of these statuses: **Pending approval**, **Rejected**, **Authorized**, **Partial** (something was received or invoiced), **Finished** (every line invoiced in full), or **Closed**.
 
 ## Processing electronic supplier invoices
 
@@ -70,6 +83,12 @@ Purchasing centers on the order document. Receiving happens in the inventory pag
 ## Related guides
 
 <CardGroup cols={2}>
+  <Card title="Approvals" icon="stamp" href="/operations/approvals">
+    Set up policies, delegate, decide what is pending, and follow reject and void.
+  </Card>
+  <Card title="Receive and invoice purchase orders" icon="file-invoice-dollar" href="/operations/receive-and-invoice-purchase-orders">
+    Receive by delivery note, build the supplier invoice from the order, and see what each step posts.
+  </Card>
   <Card title="Inventory" icon="boxes-stacked" href="/operations/inventory">
     Record goods receipts as inventory entries from purchase orders.
   </Card>
