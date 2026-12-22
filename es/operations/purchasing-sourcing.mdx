@@ -1,0 +1,261 @@
+---
+title: "Cotización, comparación y adjudicación"
+description: "Convierte los pendientes por comprar en órdenes de compra, de forma directa o comparando cotizaciones de proveedores y adjudicando la compra"
+icon: "scale-balanced"
+---
+
+Cuando las líneas están autorizadas y la existencia no las cubre, esperan en **Pendientes por comprar**. El comprador tiene dos formas de comprarlas:
+
+- **Crear una orden de compra directamente** cuando el proveedor y el precio ya se conocen.
+- **Crear una solicitud de cotización** para recoger cotizaciones de varios proveedores, compararlas, adjudicar la compra y emitir una orden por proveedor.
+
+Un espacio de trabajo que no quiere comparar proveedores sigue usando la primera forma. Nada de esto se le impone.
+
+## Pendientes por comprar
+
+Abre **Pendientes por comprar**. Cada fila es una cantidad de una línea de requisición que la existencia no cubre y que nadie ha ordenado todavía. El encabezado contiene los datos del documento que creas:
+
+- **Proveedor**. Al elegirlo se recarga la cuadrícula, porque el precio cotizado y el último precio pagado son los de ese proveedor.
+- **Tipo de documento de la orden de compra**.
+- **Sucursal**. Al elegirla también se recarga la cuadrícula, porque los precios se leen en el día de esa sucursal.
+- **Tipo de documento de la solicitud de cotización**, que solo se usa cuando creas una solicitud de cotización.
+
+La cuadrícula muestra la requisición, el producto, el centro de costos, la fecha requerida, el comprador y la **Cantidad pendiente**. Tres columnas te ayudan a poner precio a una fila:
+
+- **Precio cotizado**, con la **Cotización** de la que viene. Aparece cuando el proveedor elegido tiene una cotización confirmada y vigente para ese producto.
+- **Último precio pagado**, con el proveedor y el día de esa compra.
+- **Cotizado en otra moneda**, cuando la única cotización vigente del proveedor está en una moneda distinta de la de tu espacio de trabajo. Esa cotización no fija precio aquí.
+
+Puedes filtrar las filas con el filtro de la cuadrícula, sobre cualquier columna.
+
+### Crea una orden de compra directamente
+
+1. Elige el proveedor, el tipo de documento y la sucursal.
+2. Selecciona las filas que vas a ordenar. Si hace falta, ajusta **A pedir**, **Precio unitario** y **Descuento %** en cada fila.
+3. Pulsa **Crear orden de compra**.
+
+Se crea una orden de compra confirmada con las filas seleccionadas. Las filas del mismo producto, variante, centro de costos, precio unitario y descuento se convierten en una sola línea de la orden, con la cantidad sumada y la fecha requerida más temprana. Si ordenas solo una parte de una fila, el resto sigue esperando.
+
+El precio de una línea es el que escribes; si no, el precio cotizado; si no, el último precio pagado a ese proveedor. Si no hay ninguno, la orden se rechaza y el mensaje nombra el producto. Una cotización vigente del proveedor funciona como techo del precio y piso del descuento: puedes conseguir un precio mejor que el cotizado, pero no uno peor.
+
+El resultado es un mensaje por orden. Cuando algunas órdenes se rechazan, la pantalla te dice cuáles, y las demás se crean igual. La orden se confirma en el mismo paso y sigue las reglas de aprobación de tu espacio de trabajo.
+
+<Note>
+Una línea de orden que vino de una requisición no puede crecer: no puedes subir su cantidad por encima de las unidades que cubre, cambiar su producto o su unidad, ni subir su precio por encima del cotizado. Para comprar más, pídelo con una requisición.
+</Note>
+
+## Solicitudes de cotización
+
+Una solicitud de cotización es tu petición de cotización. Reúne varias líneas pendientes para que pidas a los mismos proveedores que las coticen juntas.
+
+### Créala
+
+1. En **Pendientes por comprar**, selecciona todas las filas que quieres cotizar. Pueden venir de varias requisiciones.
+2. Elige el **Tipo de documento de la solicitud de cotización** y la **Sucursal**.
+3. Pulsa **Crear solicitud de cotización**.
+
+La solicitud se crea con el estado **Abierta**. Sus líneas reúnen las filas del mismo producto, variante y unidad, con la cantidad sumada y la fecha requerida más temprana, y se numeran desde 1. Una línea de texto libre reúne las filas con la misma descripción y unidad. Una fila en una solicitud sale de **Pendientes por comprar**: solo puede estar en un lugar. No puedes ordenarla directamente, pasarla entre existencia y compra, ni cerrar su línea de requisición hasta que la saques de la solicitud o canceles la solicitud.
+
+### Estados
+
+| Estado | Qué significa |
+| --- | --- |
+| **Abierta** | Creada, sin ninguna cotización todavía. |
+| **En cotización** | Llegó al menos una cotización. Todavía puedes cambiar líneas, cotizaciones y la adjudicación. |
+| **Adjudicación pendiente de aprobación** | Enviaste la adjudicación y las personas deben aprobarla. |
+| **Adjudicación rechazada** | Un aprobador rechazó la adjudicación. Cámbiala y envíala de nuevo. |
+| **Adjudicación aprobada** | La adjudicación está liberada. Puedes emitir las órdenes. |
+| **Ordenada** | Se emitió al menos una orden de compra. |
+| **Cancelada** | Cerrada sin comprar. Es definitivo. |
+
+Abre la solicitud desde **Solicitudes de cotización**. El formulario muestra el tipo de documento, la fecha, el número, la sucursal, el comprador, la descripción, el estado y los días en que se envió y se anuló la adjudicación. Sus pestañas son **Líneas**, **Proveedores consultados** y **Cotizaciones**. Las líneas son de solo lectura porque vienen de **Pendientes por comprar**.
+
+### Proveedores consultados
+
+La pestaña **Proveedores consultados** lista a quién invitaste a cotizar y cuándo. Un proveedor se agrega solo cuando se guarda su cotización para la solicitud, así que no tienes que agregarlo a mano. Puedes agregar proveedores tú mismo mientras la solicitud está **Abierta**, **En cotización** o **Adjudicación rechazada**.
+
+### Cancela una solicitud
+
+Pulsa **Cancelar solicitud de cotización** y confirma. Puedes cancelar mientras la solicitud está **Abierta**, **En cotización** o **Adjudicación rechazada**.
+
+- Todas las cantidades que tenía la solicitud vuelven a **Pendientes por comprar**.
+- La solicitud conserva sus líneas, cotizaciones e historial, pero nunca se reabre. Crea una nueva solicitud si necesitas cotizar de nuevo.
+- Las cotizaciones que ya existen no impiden la cancelación.
+- Una vez enviada o aprobada la adjudicación, anúlala primero con **Anular adjudicación** y luego cancela. Una solicitud **Ordenada** no se puede cancelar. Corrige lo comprado en las órdenes de compra.
+
+## Cotizaciones
+
+Una cotización es lo que ofreció la sucursal de un proveedor para una solicitud de cotización. Es un documento numerado como una orden de compra, con tipo de documento, número, fecha y estado. Un proveedor tiene una sola cotización confirmada y vigente por solicitud, y los cambios llegan como versiones nuevas.
+
+### Captura una cotización
+
+Abre **Cotizaciones** y crea una nueva.
+
+En la pestaña **Transacciones**, diligencia:
+
+- La **Solicitud de cotización** que responde y el **Proveedor**. La solicitud no se puede cambiar después de guardar.
+- **Condiciones de pago** y **Moneda**. La moneda es por defecto la de tu espacio de trabajo.
+- **Periodo de validez**, los días en que se mantienen los precios. Es obligatorio, aunque cualquiera de sus extremos puede quedar abierto.
+- **Lugar de entrega** y **Días de entrega por defecto**, que se aplican a las líneas que no indican fecha.
+
+Guárdala. Debajo se abre la cuadrícula de líneas. Agrega una línea por cada línea de la solicitud que el proveedor respondió:
+
+- **Línea de la solicitud**, la línea de la solicitud de cotización que esta responde. Solo se aceptan líneas de la misma solicitud y del mismo producto.
+- **Cantidad cotizada**, **Unidad** y **Factor de conversión**, que dice cuántas unidades base contiene una unidad cotizada. Un proveedor puede cotizar en cajas mientras tú compras en unidades.
+- **Precio unitario** y **Porcentaje de descuento**, desde 0 hasta menos de 100.
+- **Fecha prometida** o **Días de entrega prometidos**.
+- **Resultado de la cotización**: **Cotizada**, o **No cotizada** cuando el proveedor declina esa línea. Una línea cotizada necesita cantidad y precio mayores que cero.
+
+El archivo del proveedor se adjunta en el área de documentos de la cotización, como cualquier otro documento.
+
+### Impuestos y totales
+
+Cada cotización se liquida por producto, proveedor y sucursal, con el mismo motor de impuestos de la orden de compra. Pulsa **Calcular totales** para obtener el subtotal, los impuestos agregados, los impuestos retenidos y el total. Una línea que el proveedor no cotizó cuenta como cero. Los totales aparecen al final de la pestaña **Transacciones**, debajo de las líneas, como en la orden de compra. El detalle de impuestos, impuesto por impuesto, está en la pestaña **Impuestos**.
+
+Si los impuestos no se pueden calcular, la cotización conserva su subtotal y muestra el motivo en el **Mensaje de impuestos**. Nada en la adjudicación se bloquea por un mensaje de impuestos.
+
+### Borrador y confirmada
+
+Una cotización nueva es un **borrador**. No tiene número y se puede editar. Un borrador nunca participa en una comparación.
+
+Confírmala con **Confirmar cotización** en la fila, o pulsa **Actualizar** en un borrador guardado, que guarda el encabezado y la confirma. Al confirmarla recibe su número. Se rechaza cuando:
+
+- No tiene líneas, no tiene lugar de entrega o no tiene periodo de validez.
+- El mes de compras está cerrado.
+- La solicitud ya tiene la adjudicación enviada, aprobada u ordenada, o está cancelada.
+
+### Una cotización confirmada queda cerrada
+
+Una vez confirmada, no puedes cambiar el encabezado ni las líneas. El mensaje nombra la cotización y te dice que crees una nueva versión. Solo la descripción y los totales siguen abiertos.
+
+### Nueva versión
+
+Cuando un proveedor cambia su oferta, selecciona la cotización y pulsa **Crear nueva versión**.
+
+- El sistema copia la cotización en un nuevo borrador con el siguiente número de versión.
+- La versión anterior sigue vigente hasta que confirmes la nueva. Al confirmarla, la nueva versión toma su propio número y reemplaza a la anterior.
+- Solo una cotización confirmada que nadie haya reemplazado puede tener una nueva versión. Una cotización tiene un solo borrador sucesor a la vez.
+- Una versión reemplazada nunca aparece en la comparación, y sus líneas ya no se pueden elegir en la adjudicación.
+
+### Anula una cotización
+
+Si registraste una oferta por error, por ejemplo con el proveedor equivocado, usa **Anular cotización** y escribe un motivo. Una nueva versión no es el camino, porque una versión conserva el proveedor. Una cotización anulada conserva su número y sus líneas, pero sale de la comparación y de la adjudicación, y no revive la versión anterior. Se rechaza cuando:
+
+- Es un borrador. Elimínalo en su lugar.
+- Otra versión la reemplazó.
+- Se emitió una orden desde ella.
+- La adjudicación vigente eligió una de sus líneas. Quita primero esa elección de la adjudicación.
+
+### Cuándo se congelan las cotizaciones
+
+Mientras la solicitud está en **Adjudicación pendiente de aprobación**, **Adjudicación aprobada**, **Ordenada** o **Cancelada**, ninguna cotización ni línea cotizada de la solicitud admite cambios. Anula la adjudicación para volver a **En cotización** y editarlas de nuevo.
+
+## Comparación
+
+Pulsa **Comparar cotizaciones** en la solicitud, o abre **Comparación de cotizaciones** y elige la **Solicitud de cotización** en su encabezado. La cuadrícula muestra una fila por cada línea cotizada de cada cotización confirmada. Una línea que nadie cotizó aparece con las columnas de cotización vacías, y una línea declinada muestra a su proveedor sin cifras.
+
+Cada fila muestra:
+
+- El proveedor, la moneda, la **Cantidad cotizada** y el **Precio unitario**.
+- El **Subtotal**, el **Impuesto agregado** y el **Total**, en la moneda de la cotización.
+- El **Subtotal en la moneda de la empresa** y la **Tasa de cambio** con la que se compara.
+- **Prometido para**: la fecha de la línea; si no, el día en que llegó la oferta más los días de la línea; si no, más los días por defecto de la oferta.
+- **Más barata**: el menor subtotal antes de impuestos, por unidad base, en moneda de la empresa, después del descuento. Todos los empates quedan marcados. Los impuestos nunca deciden, así que un proveedor que no cobra impuesto no parece más barato solo porque los demás cobran uno recuperable.
+- **Más rápida**: la fecha prometida más temprana de la línea. Todos los empates quedan marcados, y una oferta sin fecha nunca es la más rápida.
+- **Cantidad elegida** y **Por elegir**, que vienen de la adjudicación.
+
+Una oferta en una moneda distinta de la tuya se compara con la tasa de cambio del día. Si el espacio de trabajo no tiene tasa para esa moneda, la oferta muestra **Sin tasa de cambio**. No participa en la marca **Más barata**, y la adjudicación no se puede enviar mientras esa oferta esté elegida. Carga la tasa de cambio y abre la comparación de nuevo.
+
+## Adjudicación
+
+La adjudicación es tu decisión de qué línea cotizada compra cuánto. Cada elección nombra una línea cotizada y una cantidad, así que puedes repartir una línea entre proveedores, por ejemplo 60 unidades con un proveedor y 40 con otro.
+
+<Steps>
+  <Step title="Selecciona las filas a las que quieres comprar">
+    En **Comparación de cotizaciones**, selecciona las filas de las ofertas que eliges. Solo se pueden seleccionar filas que tengan cotización.
+  </Step>
+  <Step title="Escribe la Cantidad elegida">
+    Deja la celda vacía para adjudicar lo que aún no se ha elegido de esa línea. Escribe una cantidad para adjudicar menos. Escribe `0` para borrar la elección de esa fila.
+  </Step>
+  <Step title="Pulsa Guardar adjudicación">
+    La cuadrícula se recarga con **Cantidad elegida** y **Por elegir** actualizadas.
+  </Step>
+</Steps>
+
+Las reglas de una elección:
+
+- La línea debe tener producto. Una línea de texto libre necesita un producto antes de poder adjudicarse.
+- La línea cotizada debe estar vigente, cotizada y ser parte de una cotización confirmada de la misma solicitud, para el mismo producto.
+- Cada elección es mayor que cero y no supera lo que cotizó el proveedor, convertido a unidades base.
+- Las cantidades elegidas para una línea de la solicitud no pueden superar la cantidad de esa línea. Puedes elegir menos. Las unidades que nadie eligió vuelven a **Pendientes por comprar** cuando se emiten las órdenes, y la pantalla te avisa antes de enviar.
+
+Guardar no cambia el estado de la solicitud.
+
+### Aprobación de la adjudicación
+
+Pulsa **Enviar adjudicación a aprobación**. El valor que decide la aprobación es la cantidad elegida por el precio neto de una unidad base, antes de impuestos, en moneda de la empresa. Las cotizaciones en otra moneda se convierten a la tasa del día.
+
+- Si tu espacio de trabajo tiene una regla de aprobación de adjudicaciones que cubre el valor, el estado pasa a **Adjudicación pendiente de aprobación** y los aprobadores deciden. Quien la envía nunca puede decidirla.
+- Si ninguna regla aplica al valor, la adjudicación se aprueba de inmediato y el estado pasa a **Adjudicación aprobada**.
+
+Mientras la adjudicación espera aprobación:
+
+- Las líneas, las cotizaciones y la adjudicación quedan congeladas.
+- **Emitir órdenes de compra** está bloqueado. El mensaje te dice que esperes la decisión.
+- Puedes pulsar **Anular adjudicación** y escribir un motivo. La solicitud vuelve a **En cotización** y la solicitud de aprobación se anula.
+
+Si un aprobador rechaza la adjudicación, el estado pasa a **Adjudicación rechazada**. Cambia la elección o las cotizaciones y envíala de nuevo. Cuando la adjudicación deja sin elegir unidades de algunas líneas, el envío continúa y una nota nombra esas líneas y cantidades.
+
+El envío de la adjudicación se rechaza cuando:
+
+- No tiene elecciones.
+- Una elección guardada ya no coincide con su cotización, por ejemplo porque una nueva versión la reemplazó. Guarda la adjudicación de nuevo.
+- Una oferta elegida en moneda extranjera no tiene tasa de cambio.
+
+## Emite las órdenes de compra
+
+Cuando la adjudicación está aprobada, elige el **Tipo de documento de la orden de compra** en el encabezado de **Comparación de cotizaciones** y pulsa **Emitir órdenes de compra**.
+
+El sistema crea una orden de compra confirmada y numerada por cada sucursal de proveedor, moneda y condiciones de pago que eligió la adjudicación.
+
+- Cada línea de la orden es la cantidad elegida, al precio unitario cotizado por unidad base, con el descuento cotizado.
+- La fecha de entrega es la fecha prometida de la línea cotizada, o la fecha de la oferta más los días de entrega.
+- Una orden en moneda extranjera toma la tasa de cambio del día. Si el espacio de trabajo no tiene una, solo esa orden se rechaza y sus elecciones esperan un nuevo intento.
+- La solicitud pasa a **Ordenada** cuando se crea al menos una orden. Las unidades que nadie eligió vuelven a **Pendientes por comprar** cuando ya no queda ninguna elección sin orden.
+
+Nada toma un número hasta que todo se ha revisado, así que una orden rechazada nunca deja un hueco en tu numeración. Un segundo intento emite solo lo que el primero dejó por fuera, así que una orden nunca se hace dos veces.
+
+<Note>
+Una línea de orden emitida desde una adjudicación no puede cambiar su producto ni su unidad, subir su cantidad por encima de la adjudicada, subir su precio por encima del adjudicado, ni bajar su descuento por debajo del cotizado. Bajar una cantidad, eliminar una línea y conseguir un mejor precio siempre se permiten.
+</Note>
+
+### Cada orden pide su propia aprobación
+
+Aprobar la adjudicación no aprueba las órdenes. Toda orden de compra, también la emitida desde una adjudicación, sigue la regla de aprobación de órdenes de compra de tu espacio de trabajo según su propio total.
+
+| Tu espacio de trabajo tiene | La adjudicación | Cada orden |
+| --- | --- | --- |
+| Una regla para adjudicaciones y una para órdenes | La aprueba una persona | Pide su aprobación según su valor |
+| Solo una regla para órdenes | Se aprueba de inmediato | Pide su aprobación según su valor |
+| Ninguna | Se aprueba de inmediato | Queda autorizada de inmediato |
+
+Por ejemplo, el jefe de compras aprueba una adjudicación de 15 millones, y la regla de órdenes pide al gerente desde 10 millones. La orden de 15 millones queda confirmada, pero espera al gerente.
+
+La columna **Estado** de la lista de órdenes usa estas palabras:
+
+| Estado | Cuándo |
+| --- | --- |
+| **Pendiente de aprobación** | La orden está confirmada y su aprobación espera, o le falta la tasa de cambio. |
+| **Rechazado** | Se rechazó la aprobación. |
+| **Autorizado** | El último aprobador aprobó, o la orden no necesita aprobación. |
+| **Parcial** | La orden está liberada y algo se recibió o se facturó. |
+| **Finalizado** | La orden está liberada y las unidades facturadas alcanzan las unidades ordenadas. |
+| **Cerrado** | Una persona cerró la orden. |
+
+Mientras una orden espera aprobación o está rechazada, no puedes recibir mercancía contra ella ni registrar facturas de proveedor, y el documento impreso lleva la marca de agua **SIN AUTORIZAR**. Una orden cerrada se marca **CERRADA**. Una orden cerrada no se puede reabrir. Para cerrar una orden, usa la acción **Cerrar orden** y escribe un motivo. Lo recibido y lo facturado se conserva.
+
+Anular una entrada o una factura nunca se bloquea por la aprobación.
+
+## Siguiente paso
+
+Sigue [un ejemplo completo](/es/operations/purchasing-example) con cifras, o revisa la [solución de problemas](/es/operations/purchasing-troubleshooting) cuando un mensaje te detenga.

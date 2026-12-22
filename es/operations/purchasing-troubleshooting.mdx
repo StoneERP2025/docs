@@ -1,0 +1,128 @@
+---
+title: "Solución de problemas de compras"
+description: "Los mensajes que puedes encontrar en requisiciones, cotización, adjudicación y órdenes de compra, y qué hacer con cada uno"
+icon: "circle-question"
+---
+
+Las pantallas de compras responden en tu idioma y nombran el documento que te detuvo. Cada respuesta de abajo dice qué significa el mensaje y cuál es el siguiente paso.
+
+## Requisiciones y autorización
+
+<AccordionGroup>
+  <Accordion title="La requisición no se puede confirmar: dos reglas empatan">
+    Dos reglas de requisición coinciden con una línea, nombran el mismo número de criterios y tienen la misma prioridad. Dale otra prioridad a una de las reglas y confirma de nuevo.
+  </Accordion>
+  <Accordion title="La requisición no se puede confirmar: el mes de compras está cerrado">
+    La fecha de la requisición cae en un mes cerrado para compras. Elige una fecha de un mes abierto, o pide a tu administrador que reabra el periodo.
+  </Accordion>
+  <Accordion title="No puedo eliminar una requisición">
+    Una requisición confirmada no se elimina, tampoco una con líneas autorizadas o rechazadas, ni una con entregas registradas. Ciérrala con un motivo cuando ya no se necesite.
+  </Accordion>
+  <Accordion title="La bandeja rechaza una línea: usted no puede decidirla">
+    La regla de requisición que aplica nombra a otro rol o persona como autorizador. Consulta a ese aprobador, o pide a tu administrador que revise la regla. Cuando ninguna regla nombra un autorizador, necesitas el permiso para autorizar requisiciones.
+  </Accordion>
+  <Accordion title="La bandeja rechaza una línea: ya fue decidida">
+    Otro aprobador la decidió primero. Una decisión es definitiva, así que la línea sale de tu bandeja al recargar.
+  </Accordion>
+  <Accordion title="La bandeja rechaza una línea de una requisición cerrada">
+    Una requisición cerrada no admite decisiones, tampoco rechazos. Crea una nueva requisición con lo que aún necesites.
+  </Accordion>
+</AccordionGroup>
+
+## Reparto y pendientes por comprar
+
+<AccordionGroup>
+  <Accordion title="No puedo pasar unidades entre existencia y compra">
+    Las unidades de compra de esa línea están dentro de una solicitud de cotización, o no escribiste una cantidad mayor que cero en **Cantidad a mover**. Saca las filas de la solicitud o cancélala, e inténtalo de nuevo.
+  </Accordion>
+  <Accordion title="Falta una fila en Pendientes por comprar">
+    Una fila aparece solo cuando no está en ninguna solicitud de cotización, espera una orden, pertenece a una requisición confirmada y su línea no está cerrada ni totalmente entregada. Una fila dentro de una solicitud se muestra en esa solicitud.
+  </Accordion>
+  <Accordion title="Crear orden de compra dice que falta el precio">
+    La fila no tiene precio escrito, ni cotización de ese proveedor, ni compra previa a él. Escribe un **Precio unitario** en la fila e inténtalo de nuevo. Si la única cotización del proveedor está en otra moneda, el mensaje lo dice.
+  </Accordion>
+  <Accordion title="Crear orden de compra dice que el precio supera la cotización, o que el descuento es menor">
+    Una cotización vigente del proveedor es techo del precio y piso del descuento. Escribe las cifras cotizadas o unas mejores.
+  </Accordion>
+  <Accordion title="Se crearon unas órdenes y otras se rechazaron">
+    La pantalla responde un mensaje por orden. Una orden que incumple una regla se rechaza completa y no se escribe nada de ella, mientras las demás se crean. Lee el mensaje de cada orden rechazada.
+  </Accordion>
+</AccordionGroup>
+
+## Solicitudes de cotización y cotizaciones
+
+<AccordionGroup>
+  <Accordion title="No puedo cancelar una solicitud de cotización">
+    Puedes cancelar mientras la solicitud está **Abierta**, **En cotización** o **Adjudicación rechazada**, incluso si tiene cotizaciones. Si su adjudicación está pendiente de aprobación o aprobada, pulsa primero **Anular adjudicación** y luego cancela. Si está **Ordenada**, no se puede cancelar. Corrige lo comprado en las órdenes de compra.
+  </Accordion>
+  <Accordion title="Una cotización confirmada no admite cambios">
+    Una cotización confirmada está cerrada. El mensaje te dice que crees una nueva versión. Selecciona la cotización y pulsa **Crear nueva versión**, edita el borrador y confírmalo.
+  </Accordion>
+  <Accordion title="La cotización no admite cambios porque la solicitud está congelada">
+    La solicitud ya tiene la adjudicación enviada, aprobada u ordenada, o está cancelada. Pulsa **Anular adjudicación** para volver a **En cotización**. Una solicitud ordenada o cancelada sigue congelada.
+  </Accordion>
+  <Accordion title="Crear nueva versión se rechaza">
+    Solo una cotización confirmada que nadie haya reemplazado puede tener una nueva versión, y solo puede existir un borrador sucesor. Confirma o elimina primero el borrador existente. Una versión reemplazada te indica cuál es la vigente.
+  </Accordion>
+  <Accordion title="Confirmar cotización se rechaza">
+    El mensaje nombra la cotización. Las causas habituales son que no tiene líneas, no tiene lugar de entrega, no tiene periodo de validez, el mes de compras está cerrado, o la solicitud ya pasó de la etapa de cotización.
+  </Accordion>
+  <Accordion title="El proveedor ya tiene una cotización para esta solicitud">
+    Una solicitud tiene una cotización confirmada por sucursal de proveedor. Crea una nueva versión de la existente en lugar de una segunda cotización, o anula la existente si se registró por error.
+  </Accordion>
+  <Accordion title="Anular cotización se rechaza">
+    No se puede anular un borrador, una versión reemplazada, una cotización desde la que se emitió una orden, ni una que la adjudicación vigente eligió. Elimina el borrador. Si la adjudicación la eligió, quita primero esa elección de la adjudicación.
+  </Accordion>
+  <Accordion title="Se rechaza una línea cotizada: pertenece a otra solicitud o producto">
+    Una línea cotizada debe responder una línea de la misma solicitud de su cotización y nombrar el mismo producto y variante que esa línea. Apúntala a una línea de su propia solicitud, o elimínala.
+  </Accordion>
+  <Accordion title="Calcular totales muestra un mensaje de impuestos">
+    Los impuestos no se pudieron calcular. La cotización conserva su subtotal y el mensaje explica por qué, por ejemplo por falta de lugar de entrega. Corrígelo y pulsa **Calcular totales** otra vez. Un mensaje de impuestos nunca bloquea la adjudicación.
+  </Accordion>
+</AccordionGroup>
+
+## Comparación y adjudicación
+
+<AccordionGroup>
+  <Accordion title="Una oferta muestra Sin tasa de cambio">
+    La oferta está en otra moneda y tu espacio de trabajo no tiene tasa de cambio para ella hoy. No participa en la marca **Más barata**, y no puedes enviar una adjudicación que la elija. Carga la tasa de cambio y abre la comparación de nuevo.
+  </Accordion>
+  <Accordion title="Guardar adjudicación se rechaza">
+    Las causas habituales son una cantidad que supera lo cotizado por el proveedor, un total por encima de la cantidad de la línea, una línea cotizada que ya no está vigente, una línea sin producto, o una solicitud que ya no está **En cotización** ni **Adjudicación rechazada**. El mensaje nombra la fila.
+  </Accordion>
+  <Accordion title="Enviar adjudicación a aprobación se rechaza porque una elección quedó desactualizada">
+    Una elección guardada ya no coincide con su cotización, por ejemplo porque una nueva versión la reemplazó, o porque la línea ahora pide menos de lo que compra la adjudicación. El mensaje nombra la línea y el proveedor. Guarda la adjudicación de nuevo.
+  </Accordion>
+  <Accordion title="Enviar adjudicación a aprobación dice que falta una tasa de cambio">
+    Una de las ofertas elegidas está en una moneda para la que tu espacio de trabajo no tiene tasa hoy. El mensaje nombra las monedas. Carga las tasas y envía de nuevo.
+  </Accordion>
+  <Accordion title="Emitir órdenes de compra dice que la adjudicación no está aprobada">
+    El mensaje depende de la etapa. Si la adjudicación espera aprobación, espera la decisión. Si fue rechazada, cámbiala y envíala de nuevo. Si nunca se envió, guárdala y envíala. Una adjudicación anulada no emite órdenes: elige de nuevo y envíala otra vez.
+  </Accordion>
+  <Accordion title="Emitir órdenes de compra dice que a la solicitud le faltan filas">
+    Las unidades que aún reúne la solicitud son menos que la cantidad elegida para una línea. El mensaje nombra la línea. Revisa la adjudicación.
+  </Accordion>
+  <Accordion title="Emitir órdenes de compra rechaza una orden y crea las demás">
+    Una orden puede rechazarse sola cuando su proveedor ya no está activo, o cuando el espacio de trabajo no tiene tasa de cambio para su moneda. Activa al proveedor o carga la tasa y emite de nuevo. Solo se emite lo que quedó sin orden.
+  </Accordion>
+  <Accordion title="Emitir órdenes de compra dice que el tipo de documento no puede numerar las órdenes">
+    El tipo de documento usa un consecutivo manual. Elige un tipo de documento de orden de compra que numere automáticamente.
+  </Accordion>
+</AccordionGroup>
+
+## Órdenes de compra
+
+<AccordionGroup>
+  <Accordion title="Una orden está Pendiente de aprobación y no puedo recibir mercancía">
+    Las órdenes esperan aprobación según su valor, incluso las emitidas desde una adjudicación aprobada. Consulta al aprobador, o revisa el rastro de aprobación de la orden. Anular una entrada o una factura nunca se bloquea.
+  </Accordion>
+  <Accordion title="No puedo editar una línea de orden emitida desde una requisición o una adjudicación">
+    Una línea no puede cambiar su producto ni su unidad, subir su cantidad por encima de lo que cubren las filas de la requisición o lo que eligió la adjudicación, subir su precio por encima del cotizado, ni bajar su descuento por debajo del cotizado. Bajar una cantidad, eliminar la línea y conseguir un mejor precio sí se permiten. Para comprar más, usa una requisición o una nueva solicitud.
+  </Accordion>
+  <Accordion title="No puedo bajar ni eliminar una línea de una orden en borrador">
+    Las unidades volverían a una línea de requisición cuya compra pendiente está dentro de una solicitud de cotización. Saca primero las filas de esa solicitud.
+  </Accordion>
+  <Accordion title="No puedo eliminar una orden">
+    Solo se elimina una orden que nunca se confirmó. Para una orden confirmada que no se va a usar, ciérrala con un motivo.
+  </Accordion>
+</AccordionGroup>

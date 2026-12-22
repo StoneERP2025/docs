@@ -1,0 +1,168 @@
+---
+title: "Ejemplo completo: de la requisición a dos órdenes de compra"
+description: "Sigue 3.000 sellos para botella y 1.000 camisas desde la requisición hasta dos órdenes de proveedor, con las cifras de cada pantalla"
+icon: "calculator"
+---
+
+Este ejemplo recorre todo el proceso una vez. Todos los nombres y cifras son inventados. Los valores están en la moneda de tu espacio de trabajo, y un impuesto del 19 % aplica a todas las líneas.
+
+## La situación
+
+Un área necesita 3.000 sellos para botella y 1.000 camisas. El espacio de trabajo tiene estas reglas de aprobación:
+
+- El jefe de compras aprueba adjudicaciones de hasta 20.000.000.
+- El gerente aprueba órdenes de compra desde 10.000.000 de total.
+
+La existencia de ambos productos es cero.
+
+## 1. Requisición
+
+Un miembro abre **Requisiciones** y captura la requisición 41:
+
+| Campo | Valor |
+| --- | --- |
+| **Centro de costos** | 20010 - Planta de empaque |
+| **Descripción** | Sellos y camisas del primer trimestre |
+| **Fecha requerida** | 2027-02-01 |
+
+| Línea | Producto | Cantidad solicitada |
+| --- | --- | --- |
+| 1 | SELLO-01 - Sello de botella | 3.000 |
+| 2 | CAMISA-01 - Camisa de trabajo | 1.000 |
+
+El miembro guarda el encabezado, agrega las dos líneas y guarda de nuevo. La requisición queda confirmada y recibe su número. Su estado de autorización es pendiente de decisión.
+
+## 2. Autorización
+
+El aprobador abre la **Bandeja de autorización**, que muestra las dos líneas con su **Cantidad solicitada**. Selecciona ambas filas, deja vacía la cantidad autorizada y pulsa **Autorizar**. Las dos líneas quedan autorizadas por la cantidad solicitada. Quien pidió ve ahora la requisición como autorizada, con 3.000 y 1.000 autorizadas.
+
+## 3. Reparto
+
+Las bodegas no tienen sellos ni camisas, así que toda la cantidad autorizada pasa a compra. **Reparto de requisiciones** muestra:
+
+| Producto | Autorizado | De existencia | A comprar |
+| --- | --- | --- | --- |
+| SELLO-01 | 3.000 | 0 | 3.000 |
+| CAMISA-01 | 1.000 | 0 | 1.000 |
+
+El comprador no tiene nada que mover. Ambas cantidades esperan en **Pendientes por comprar**.
+
+## 4. Pendientes por comprar y solicitud de cotización
+
+El comprador abre **Pendientes por comprar** y ve dos filas: 3.000 sellos y 1.000 camisas. Quiere comparar proveedores, así que selecciona ambas filas, elige el **Tipo de documento de la solicitud de cotización** y la **Sucursal**, y pulsa **Crear solicitud de cotización**.
+
+El sistema crea la solicitud de cotización 7 con el estado **Abierta**. Sus líneas son:
+
+| Línea | Producto | Cantidad |
+| --- | --- | --- |
+| 1 | SELLO-01 | 3.000 |
+| 2 | CAMISA-01 | 1.000 |
+
+Las dos filas salen de **Pendientes por comprar**.
+
+## 5. Cotizaciones
+
+Dos proveedores responden. Para cada uno, el comprador abre **Cotizaciones**, crea la cotización para la solicitud 7 y captura las líneas. El proveedor A ofrece todas las unidades. El proveedor B ofrece todos los sellos, pero solo 600 camisas. Ambas cotizaciones valen hasta el 2027-02-28.
+
+Cotización del **proveedor A**, número 12, versión 1:
+
+| Línea de la solicitud | Cantidad cotizada | Precio unitario | Descuento | Precio neto | Subtotal | Prometida el |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 SELLO-01 | 3.000 | 120,00 | 0 % | 120,00 | 360.000,00 | 2027-01-15 |
+| 2 CAMISA-01 | 1.000 | 18.000,00 | 5 % | 17.100,00 | 17.100.000,00 | 2027-01-30 |
+
+Cotización del **proveedor B**, número 13, versión 1:
+
+| Línea de la solicitud | Cantidad cotizada | Precio unitario | Descuento | Precio neto | Subtotal | Prometida el |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 SELLO-01 | 3.000 | 135,00 | 0 % | 135,00 | 405.000,00 | 2027-01-25 |
+| 2 CAMISA-01 | 600 | 17.000,00 | 0 % | 17.000,00 | 10.200.000,00 | 2027-01-20 |
+
+El comprador guarda cada cotización, pulsa **Calcular totales** y la confirma. Los totales al final de la pestaña **Transacciones** dicen:
+
+| Total | Proveedor A | Proveedor B |
+| --- | --- | --- |
+| Subtotal | 17.460.000,00 | 10.605.000,00 |
+| Impuesto agregado | 3.317.400,00 | 2.014.950,00 |
+| Total | 20.777.400,00 | 12.619.950,00 |
+
+Cuando se guardó la primera cotización, la solicitud pasó de **Abierta** a **En cotización**, y ambos proveedores aparecieron en **Proveedores consultados**.
+
+## 6. Comparación
+
+El comprador pulsa **Comparar cotizaciones**. La cuadrícula muestra cuatro filas:
+
+| Línea | Proveedor | Cantidad cotizada | Precio neto | Más barata | Más rápida | Prometido para |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 SELLO-01 | A | 3.000 | 120,00 | Sí | Sí | 2027-01-15 |
+| 1 SELLO-01 | B | 3.000 | 135,00 | | | 2027-01-25 |
+| 2 CAMISA-01 | A | 1.000 | 17.100,00 | | | 2027-01-30 |
+| 2 CAMISA-01 | B | 600 | 17.000,00 | Sí | Sí | 2027-01-20 |
+
+El proveedor A es el más barato y el más rápido en los sellos. El proveedor B es el más barato y el más rápido en las camisas, pero solo puede surtir 600 de las 1.000.
+
+## 7. Adjudicación
+
+El comprador reparte las camisas. En la celda **Cantidad elegida** escribe:
+
+| Fila | Cantidad elegida |
+| --- | --- |
+| SELLO-01, proveedor A | 3.000 |
+| CAMISA-01, proveedor B | 600 |
+| CAMISA-01, proveedor A | 400 |
+
+El comprador selecciona las tres filas y pulsa **Guardar adjudicación**. **Por elegir** queda en 0 en las dos líneas.
+
+El valor de la adjudicación, antes de impuestos, es:
+
+| Elección | Cálculo | Valor |
+| --- | --- | --- |
+| Sellos de A | 3.000 × 120,00 | 360.000,00 |
+| Camisas de B | 600 × 17.000,00 | 10.200.000,00 |
+| Camisas de A | 400 × 17.100,00 | 6.840.000,00 |
+| **Adjudicación** | | **17.400.000,00** |
+
+El comprador pulsa **Enviar adjudicación a aprobación**. El valor, 17.400.000,00, cae dentro del nivel del jefe de compras, así que la solicitud pasa a **Adjudicación pendiente de aprobación**. Si el comprador pulsa ahora **Emitir órdenes de compra**, la pantalla lo rechaza y dice que espere la decisión. El jefe de compras aprueba y la solicitud pasa a **Adjudicación aprobada**.
+
+## 8. Emite las órdenes de compra
+
+El comprador elige el **Tipo de documento de la orden de compra** y pulsa **Emitir órdenes de compra**. El sistema crea una orden confirmada por cada proveedor.
+
+**Orden del proveedor A**
+
+| Producto | Cantidad | Precio unitario | Descuento | Fecha de entrega | Subtotal |
+| --- | --- | --- | --- | --- | --- |
+| SELLO-01 | 3.000 | 120,00 | 0 % | 2027-01-15 | 360.000,00 |
+| CAMISA-01 | 400 | 18.000,00 | 5 % | 2027-01-30 | 6.840.000,00 |
+
+| Subtotal | Impuesto | Total | Estado |
+| --- | --- | --- | --- |
+| 7.200.000,00 | 1.368.000,00 | 8.568.000,00 | **Autorizado** |
+
+El total es menor que 10.000.000, así que ningún nivel de aprobación lo cubre y la orden queda autorizada de inmediato.
+
+**Orden del proveedor B**
+
+| Producto | Cantidad | Precio unitario | Descuento | Fecha de entrega | Subtotal |
+| --- | --- | --- | --- | --- | --- |
+| CAMISA-01 | 600 | 17.000,00 | 0 % | 2027-01-20 | 10.200.000,00 |
+
+| Subtotal | Impuesto | Total | Estado |
+| --- | --- | --- | --- |
+| 10.200.000,00 | 1.938.000,00 | 12.138.000,00 | **Pendiente de aprobación** |
+
+El total alcanza 10.000.000, así que el gerente debe aprobarla. Mientras tanto, nadie puede recibir mercancía contra esta orden ni registrar facturas de proveedor, y su copia impresa lleva la marca de agua **SIN AUTORIZAR**. La aprobación de la adjudicación no reemplaza esta aprobación.
+
+La solicitud de cotización pasa a **Ordenada**. Se eligieron todas las unidades, así que nada vuelve a **Pendientes por comprar**.
+
+## 9. Después de las órdenes
+
+- Cuando el gerente aprueba la orden B, su estado pasa a **Autorizado** y ya se puede recibir mercancía.
+- Cada entrega se recibe desde las páginas de inventarios. El estado de cada orden pasa a **Parcial** tras la primera recepción, y a **Finalizado** cuando las unidades facturadas alcanzan las ordenadas.
+- Registrar las facturas de proveedor y pagarlas sigue el flujo habitual descrito en [Compras](/es/operations/purchasing).
+
+## Qué pasa si algo cambia
+
+- **El proveedor B envía un mejor precio de las camisas después de cotizar.** Si la solicitud sigue **En cotización**, selecciona su cotización, pulsa **Crear nueva versión**, edita el borrador y confírmalo. La nueva versión reemplaza a la anterior en la comparación y en la adjudicación. Si la adjudicación ya se envió, anúlala primero.
+- **Decides no comprar todavía las camisas.** Elige solo los sellos en la adjudicación. Las 1.000 camisas quedan sin elegir y vuelven a **Pendientes por comprar** cuando se emiten las órdenes.
+- **Quieres empezar de nuevo antes de ordenar.** Anula la adjudicación, cámbiala y envíala otra vez. Para descartar la solicitud por completo, anula cualquier adjudicación pendiente y pulsa **Cancelar solicitud de cotización**: las dos cantidades vuelven a **Pendientes por comprar**.

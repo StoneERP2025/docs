@@ -1,0 +1,130 @@
+---
+title: "Requisitions, authorization and allocation"
+description: "Ask for goods or services, get each line authorized, and split what is authorized between stock and purchase"
+icon: "clipboard-list"
+---
+
+A purchase starts with a requisition: a member asks for what an area needs. An approver then decides each line, and the workspace decides how much of the authorized quantity the warehouses can hand over and how much must be bought. What must be bought waits in **Pending purchases** for the buyer, as described in [Sourcing, quotations and award](/operations/purchasing-sourcing).
+
+<Steps>
+  <Step title="Requisition">
+    You capture the lines and confirm the requisition.
+  </Step>
+  <Step title="Authorization">
+    An approver authorizes, reduces, or rejects each line in the **Authorization inbox**.
+  </Step>
+  <Step title="Allocation">
+    Each authorized line is split between stock and purchase.
+  </Step>
+</Steps>
+
+## Capture a requisition
+
+Open **Requisitions** and create a new one.
+
+1. Choose the **Cost center** that needs the purchase. The **Branch office** is suggested from it, and you can change it.
+2. Add a short **Description** that says what the requisition is for.
+3. Press **Save**. The requisition stays open so you can add its lines.
+4. Add one line for each product or service you need.
+5. Save the requisition again to confirm it. Confirming gives it a number and sends it to authorization.
+
+Each line carries:
+
+- The **Product**, or a **Free text description** when the item is not in your catalog. A line needs one of the two.
+- The **Requested quantity**, in the unit shown beside it.
+- The **Cost center** that bears the line. It starts as the one of the previous line or of the header.
+- The **Required by date**. It starts as the date of the previous line.
+
+A requisition can be confirmed only when it has at least one line and the purchasing month of its date is open. After you confirm it, you cannot delete it. If it is no longer needed, close it and give the reason, so the units still outstanding stop being owed. You also cannot delete a requisition that has lines already authorized or rejected.
+
+### Status of a requisition
+
+A requisition shows two statuses, both recalculated from its lines:
+
+- **Authorization status**: waiting for a decision, partially authorized, authorized, or rejected.
+- **Fulfillment status**: not delivered, partially delivered, fully delivered, or closed without full delivery.
+
+Each line shows its own status in the same terms, together with the quantity authorized, who authorized it, and when. This is what the requester sees, so you do not need to ask the approver where a line stands.
+
+### Rules that route a requisition
+
+Your workspace can define requisition rules so that each line reaches the right buyer and the right approver. A rule can name any combination of these criteria: product, product type, group, tree value, category, and cost center. An empty criterion matches anything. A rule can also say:
+
+- Which **Purchase manager** (buyer) attends the lines it matches.
+- Which role or which person may authorize them.
+- **Enters already authorized**, so the line skips the inbox.
+
+When several rules match a line, the one that names the most criteria wins. If two rules are equally specific, the one with the higher priority wins. If they still tie, the requisition cannot be confirmed until you give one of the rules another priority. The message names the product and the number of rules in the tie.
+
+Your workspace works with no rules at all. The document type of the requisition also has a **Requires authorization** setting. When it is off, every line enters already authorized.
+
+## Authorize lines
+
+Open the **Authorization inbox**. It lists the lines waiting for a decision that you are allowed to make, with the requisition number and date, who asked, the cost center, the product or description, the required date, and the **Requested quantity**.
+
+<Steps>
+  <Step title="Select the lines you want to decide">
+    Use the checkbox at the start of each row.
+  </Step>
+  <Step title="Adjust the authorized quantity if needed">
+    Type a quantity in the authorized quantity cell of a row. Leave it empty to authorize exactly what was requested.
+  </Step>
+  <Step title="Press Authorize">
+    The inbox decides every selected line and shows the outcome of each one.
+  </Step>
+</Steps>
+
+What you type decides the line:
+
+| In the authorized quantity cell | Result |
+| --- | --- |
+| Empty | The line is authorized for the requested quantity. |
+| A smaller number | The line is partially authorized. |
+| A larger number | The line is authorized for more than was requested. The split, the delivery and the closing of the line all use the authorized quantity. |
+| `0` | The line is rejected. |
+
+You can add a note to the decision. Each decision is final: a line already decided cannot be decided again.
+
+A line is refused, and the others still go through, when:
+
+- You are not the authorizer that the matching rule names. When the rule names nobody, you need the permission to authorize requisitions.
+- The line was already decided.
+- The line, or its whole requisition, is closed. A closed requisition takes no decision, rejections included.
+- The quantity is empty or negative.
+
+<Note>
+A partially authorized requisition is not blocked. The authorized part continues to allocation and purchase while the rejected or reduced part stays as decided.
+</Note>
+
+## Allocation: stock or purchase
+
+As soon as a line is authorized, the workspace splits the authorized quantity into two shares:
+
+- **Stock**: units the warehouses will hand over.
+- **Purchase**: units that must be bought. They wait for an order.
+
+The free stock of a product, with its variant, is:
+
+- The units on hand in the warehouses that may supply the line, plus
+- what is still to arrive on live purchase orders, minus
+- what other authorized lines of the same product still owe.
+
+A line with no product, and a service, is bought whole. When several lines compete for the same free stock, they are served by required date first, so an earlier need takes the stock. Lines authorized before this feature existed have no split and behave as they always did.
+
+### Which warehouses supply a line
+
+The **Supply map**, under Purchases > Configuration, tells which warehouses may supply the lines of a branch office and a cost center. A rule can use the warehouses of the branch office, a list of warehouses, or every active warehouse. When several rules match, the one that fixes the most criteria wins, and on a tie the branch office rule wins. A line that no rule matches is supplied from every active warehouse of the workspace.
+
+### Correct the split
+
+The buyer can move units between the two shares when the automatic split is not what the business wants, for example to buy something that stock could cover.
+
+1. Open **Requisition allocation**. It lists each authorized line that still owes units, with what was authorized, what comes from stock, what waits to be bought, and what was ordered, received, delivered, and is ready to deliver.
+2. Type the **Quantity to move** in each row you want to change.
+3. Select the rows and press **Move to stock** or **Move to purchase**.
+
+Only units that still wait for an order can move. A line whose purchase units are already inside a sourcing request cannot move. Take the rows out of the request, or cancel it, and try again. The screen shows one message for each row, accepted or refused.
+
+## Next step
+
+When the purchase share of a line is greater than zero, it appears in **Pending purchases**. Continue with [Sourcing, quotations and award](/operations/purchasing-sourcing).

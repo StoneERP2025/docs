@@ -1,0 +1,168 @@
+---
+title: "Worked example: from requisition to two purchase orders"
+description: "Follow 3,000 bottle seals and 1,000 shirts from the requisition to two supplier orders, with the figures each screen shows"
+icon: "calculator"
+---
+
+This example runs the whole process once. All names and figures are invented. Amounts are in your workspace currency, and a 19% tax applies to every line.
+
+## The situation
+
+An area needs 3,000 bottle seals and 1,000 shirts. The workspace has these approval rules:
+
+- The purchasing chief approves awards of up to 20,000,000.
+- The manager approves purchase orders from 10,000,000 of total.
+
+Stock of both products is zero.
+
+## 1. Requisition
+
+A member opens **Requisitions** and captures requisition 41:
+
+| Field | Value |
+| --- | --- |
+| **Cost center** | 20010 - Packing plant |
+| **Description** | Seals and shirts for the first quarter |
+| **Required by date** | 2027-02-01 |
+
+| Line | Product | Requested quantity |
+| --- | --- | --- |
+| 1 | SEAL-01 - Bottle seal | 3,000 |
+| 2 | SHIRT-01 - Work shirt | 1,000 |
+
+The member saves the header, adds both lines, and saves again. The requisition is confirmed and gets its number. Its authorization status is waiting for a decision.
+
+## 2. Authorization
+
+The approver opens the **Authorization inbox**, which shows both lines with their **Requested quantity**. The approver selects both rows, leaves the authorized quantity empty, and presses **Authorize**. Both lines are authorized for the quantity requested. The requester now sees the requisition as authorized, with 3,000 and 1,000 authorized.
+
+## 3. Allocation
+
+The warehouses hold no seals and no shirts, so the whole authorized quantity goes to purchase. **Requisition allocation** shows:
+
+| Product | Authorized | From stock | To purchase |
+| --- | --- | --- | --- |
+| SEAL-01 | 3,000 | 0 | 3,000 |
+| SHIRT-01 | 1,000 | 0 | 1,000 |
+
+The buyer has nothing to move. Both quantities wait in **Pending purchases**.
+
+## 4. Pending purchases and the sourcing request
+
+The buyer opens **Pending purchases** and sees two rows: 3,000 seals and 1,000 shirts. The buyer wants to compare suppliers, so the buyer selects both rows, chooses the **Sourcing request document type** and the **Branch office**, and presses **Create sourcing request**.
+
+The system creates sourcing request 7 with the status **Opened**. Its lines are:
+
+| Line | Product | Quantity |
+| --- | --- | --- |
+| 1 | SEAL-01 | 3,000 |
+| 2 | SHIRT-01 | 1,000 |
+
+Both rows leave **Pending purchases**.
+
+## 5. Quotations
+
+Two suppliers answer. For each, the buyer opens **Quotations**, creates the quotation for sourcing request 7, and enters the lines. Supplier A offers every unit. Supplier B offers all the seals, but only 600 shirts. Both quotations are valid until 2027-02-28.
+
+**Supplier A** quotation, number 12, version 1:
+
+| Request line | Quoted quantity | Unit price | Discount | Net price | Subtotal | Promised on |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 SEAL-01 | 3,000 | 120.00 | 0% | 120.00 | 360,000.00 | 2027-01-15 |
+| 2 SHIRT-01 | 1,000 | 18,000.00 | 5% | 17,100.00 | 17,100,000.00 | 2027-01-30 |
+
+**Supplier B** quotation, number 13, version 1:
+
+| Request line | Quoted quantity | Unit price | Discount | Net price | Subtotal | Promised on |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 SEAL-01 | 3,000 | 135.00 | 0% | 135.00 | 405,000.00 | 2027-01-25 |
+| 2 SHIRT-01 | 600 | 17,000.00 | 0% | 17,000.00 | 10,200,000.00 | 2027-01-20 |
+
+The buyer saves each quotation, presses **Calculate totals**, and confirms it. The totals at the bottom of the **Transaction** tab read:
+
+| Total | Supplier A | Supplier B |
+| --- | --- | --- |
+| Subtotal | 17,460,000.00 | 10,605,000.00 |
+| Tax added | 3,317,400.00 | 2,014,950.00 |
+| Total | 20,777,400.00 | 12,619,950.00 |
+
+When the first quotation was saved, the request moved from **Opened** to **Quoting**, and both suppliers appeared in **Suppliers asked**.
+
+## 6. Comparison
+
+The buyer presses **Compare quotations**. The grid shows four rows:
+
+| Line | Supplier | Quoted quantity | Net price | Cheapest | Fastest | Promised on |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 SEAL-01 | A | 3,000 | 120.00 | Yes | Yes | 2027-01-15 |
+| 1 SEAL-01 | B | 3,000 | 135.00 | | | 2027-01-25 |
+| 2 SHIRT-01 | A | 1,000 | 17,100.00 | | | 2027-01-30 |
+| 2 SHIRT-01 | B | 600 | 17,000.00 | Yes | Yes | 2027-01-20 |
+
+Supplier A is the cheapest and fastest for the seals. Supplier B is the cheapest and fastest for the shirts, but it can only supply 600 of the 1,000.
+
+## 7. Award
+
+The buyer splits the shirts. In the **Chosen quantity** cell the buyer types:
+
+| Row | Chosen quantity |
+| --- | --- |
+| SEAL-01, supplier A | 3,000 |
+| SHIRT-01, supplier B | 600 |
+| SHIRT-01, supplier A | 400 |
+
+The buyer selects the three rows and presses **Save award**. **Still to choose** is now 0 on both lines.
+
+The award amount, before taxes, is:
+
+| Choice | Calculation | Amount |
+| --- | --- | --- |
+| Seals from A | 3,000 × 120.00 | 360,000.00 |
+| Shirts from B | 600 × 17,000.00 | 10,200,000.00 |
+| Shirts from A | 400 × 17,100.00 | 6,840,000.00 |
+| **Award** | | **17,400,000.00** |
+
+The buyer presses **Submit award for approval**. The amount, 17,400,000.00, falls within the level of the purchasing chief, so the request becomes **Award pending approval**. If the buyer presses **Issue purchase orders** now, the screen refuses and says to wait for the decision. The purchasing chief approves, and the request becomes **Award approved**.
+
+## 8. Issue the purchase orders
+
+The buyer chooses the **Purchase order document type** and presses **Issue purchase orders**. The system creates one confirmed order for each supplier.
+
+**Order for supplier A**
+
+| Product | Quantity | Unit price | Discount | Delivery date | Subtotal |
+| --- | --- | --- | --- | --- | --- |
+| SEAL-01 | 3,000 | 120.00 | 0% | 2027-01-15 | 360,000.00 |
+| SHIRT-01 | 400 | 18,000.00 | 5% | 2027-01-30 | 6,840,000.00 |
+
+| Subtotal | Tax | Total | Status |
+| --- | --- | --- | --- |
+| 7,200,000.00 | 1,368,000.00 | 8,568,000.00 | **Authorized** |
+
+The total is under 10,000,000, so no approval level covers it and the order is authorized at once.
+
+**Order for supplier B**
+
+| Product | Quantity | Unit price | Discount | Delivery date | Subtotal |
+| --- | --- | --- | --- | --- | --- |
+| SHIRT-01 | 600 | 17,000.00 | 0% | 2027-01-20 | 10,200,000.00 |
+
+| Subtotal | Tax | Total | Status |
+| --- | --- | --- | --- |
+| 10,200,000.00 | 1,938,000.00 | 12,138,000.00 | **Pending approval** |
+
+The total reaches 10,000,000, so the manager must approve it. Until then, nobody can receive goods against this order or register supplier invoices for it, and its printed copy carries the watermark **SIN AUTORIZAR**. The award approval does not replace this approval.
+
+The sourcing request becomes **Ordered request**. All units were chosen, so nothing returns to **Pending purchases**.
+
+## 9. After the orders
+
+- When the manager approves order B, its status changes to **Authorized**, and goods can be received.
+- Each delivery is received through the inventory pages. The status of each order changes to **Partial** after the first receipt, and to **Finished** when the invoiced units reach the units ordered.
+- Registering the supplier invoices and paying them follow the usual flow described in [Purchasing](/operations/purchasing).
+
+## What if something changes
+
+- **Supplier B sends a better price for the shirts after you quoted.** If the request is still **Quoting**, select its quotation, press **Create new version**, edit the draft, and confirm it. The new version replaces the old one in the comparison and the award. If the award was already submitted, void it first.
+- **You decide not to buy the shirts yet.** Choose only the seals in the award. The 1,000 shirts stay unchosen and return to **Pending purchases** when the orders are issued.
+- **You want to start over before ordering.** Void the award, change it, and submit again. To drop the request altogether, void any pending award, then press **Cancel sourcing request**: both quantities return to **Pending purchases**.

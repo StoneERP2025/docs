@@ -1,17 +1,20 @@
 ---
 title: "Compras"
-description: "Opera el ciclo de la compra al pago, desde la orden de compra hasta el pago al proveedor"
+description: "Opera todo el proceso de compras, desde la requisición y las cotizaciones de proveedores hasta la orden de compra, la entrada de mercancía y el pago al proveedor"
 icon: "basket-shopping"
 ---
 
-El módulo de compras cubre el ciclo de la compra al pago: ordenas a un proveedor, recibes la mercancía, registras la factura y pagas. Cada documento se conecta con el siguiente, así siempre sabes qué se ordenó, qué llegó y qué sigue pendiente por pagar.
+El módulo de compras cubre todo el proceso: una persona pide lo que el negocio necesita, un aprobador lo autoriza, un comprador compara ofertas de proveedores y ordena, y después recibes la mercancía, registras la factura y pagas. Cada documento se conecta con el siguiente, así siempre sabes qué se pidió, qué se ordenó, qué llegó y qué sigue pendiente por pagar.
 
 ## Dónde encontrarlo
 
-Las páginas de compras aparecen en tu menú de **Programas** cuando el módulo está habilitado en tu espacio de trabajo. Normalmente encontrarás páginas de órdenes de compra, facturas de proveedor, anticipos a proveedores y cuentas por pagar, mientras que las entradas de mercancía se manejan desde las páginas de inventarios.
+Las páginas de compras aparecen en tu menú de **Programas** cuando el módulo está habilitado en tu espacio de trabajo. Normalmente encontrarás páginas de requisiciones, la bandeja de autorización, pendientes por comprar, solicitudes de cotización, cotizaciones, órdenes de compra, facturas de proveedor, anticipos a proveedores y cuentas por pagar, mientras que las entradas de mercancía se manejan desde las páginas de inventarios.
 
 ## Registros clave
 
+- **Requisiciones** — una solicitud interna de bienes o servicios, con el centro de costos que los necesita y la fecha en que se necesitan.
+- **Solicitudes de cotización** — la petición de cotización: las líneas que quieres que los proveedores coticen.
+- **Cotizaciones** — lo que ofrece un proveedor para una solicitud de cotización.
 - **Órdenes de compra** — el documento que captura el proveedor, el responsable de compra, las condiciones comerciales, las líneas de detalle y los totales.
 - **Entradas de mercancía** — los movimientos de inventario que registran lo que realmente llegó.
 - **Facturas de proveedor** — la cuenta de cobro del proveedor, registrada contra la orden.
@@ -21,8 +24,17 @@ Las páginas de compras aparecen en tu menú de **Programas** cuando el módulo 
 ## El flujo de punta a punta
 
 <Steps>
+  <Step title="Pide lo que necesitas">
+    Un miembro captura una requisición y la confirma. Consulta [Requisiciones, autorización y reparto](/es/operations/purchasing-requisitions).
+  </Step>
+  <Step title="Autoriza y reparte entre existencia y compra">
+    Un aprobador decide cada línea. Lo que la existencia puede cubrir sale de la bodega, y el resto espera en **Pendientes por comprar**.
+  </Step>
+  <Step title="Elige cómo comprar">
+    Desde **Pendientes por comprar**, el comprador crea una orden de compra directamente o reúne líneas en una solicitud de cotización para comparar proveedores. Consulta [Cotización, comparación y adjudicación](/es/operations/purchasing-sourcing).
+  </Step>
   <Step title="Crea y confirma la orden de compra">
-    Ingresa el proveedor y las líneas de detalle, revisa las condiciones comerciales y los totales, y confirma la orden.
+    Ingresa el proveedor y las líneas de detalle, revisa las condiciones comerciales y los totales, y confirma la orden. Cuando compras por una solicitud de cotización, al emitir la adjudicación se crea una orden confirmada por cada proveedor.
   </Step>
   <Step title="Recibe la mercancía">
     Crea la entrada de inventario desde las líneas pendientes de la orden de compra. La orden lleva el control de lo que falta por recibir, así las entregas parciales se mantienen bajo control. Recibe por remisión cuando la factura aún no ha llegado.
@@ -37,6 +49,27 @@ Las páginas de compras aparecen en tu menú de **Programas** cuando el módulo 
     Registra el pago en Tesorería para saldar el saldo del proveedor.
   </Step>
 </Steps>
+
+<Note>
+No tienes que usar todos los pasos. Un espacio de trabajo que no necesita comparar proveedores sigue funcionando con requisición, **Pendientes por comprar** y una orden de compra creada directamente.
+</Note>
+
+## Lee por secciones
+
+<CardGroup cols={2}>
+  <Card title="Requisiciones, autorización y reparto" icon="clipboard-list" href="/es/operations/purchasing-requisitions">
+    Pide bienes, autoriza las líneas y repártelas entre existencia y compra.
+  </Card>
+  <Card title="Cotización, comparación y adjudicación" icon="scale-balanced" href="/es/operations/purchasing-sourcing">
+    Reúne pendientes, recoge cotizaciones, compara, adjudica y emite las órdenes.
+  </Card>
+  <Card title="Ejemplo completo" icon="calculator" href="/es/operations/purchasing-example">
+    Sigue dos productos desde la requisición hasta dos órdenes de compra, con las cifras de cada pantalla.
+  </Card>
+  <Card title="Solución de problemas" icon="circle-question" href="/es/operations/purchasing-troubleshooting">
+    Los mensajes que puedes encontrar y qué hacer con cada uno.
+  </Card>
+</CardGroup>
 
 ## Aprobación antes de recibir o facturar
 
@@ -70,14 +103,14 @@ Esto convierte la facturación de proveedores de una digitación manual en una t
 
 ## Cómo se conectan las compras con otros módulos
 
-- **Inventarios** — las entradas de mercancía son movimientos de inventario creados desde las líneas pendientes de la orden.
+- **Inventarios** — la existencia decide cuánto de una línea de requisición se compra, y las entradas de mercancía son movimientos de inventario creados desde las líneas pendientes de la orden.
 - **Tesorería** — los pagos a proveedores saldan los saldos de cuentas por pagar.
 - **Contabilidad** — los documentos de compra registran sus asientos contables.
 - **Facturación electrónica** — los documentos DIAN recibidos alimentan el proceso de causación.
 - **Homologación** — los mapeos de códigos de proveedor mantienen los documentos electrónicos emparejados con tu catálogo.
 
 <Note>
-Las compras giran en torno al documento de la orden. La recepción ocurre en las páginas de inventarios, y el emparejamiento de facturas y los saldos viven en las páginas de cuentas por pagar: la orden de compra es el hilo que los une.
+Las compras giran en torno al documento de la orden. Las requisiciones y las cotizaciones llevan hasta ella, la recepción ocurre en las páginas de inventarios, y el emparejamiento de facturas y los saldos viven en las páginas de cuentas por pagar: la orden de compra es el hilo que los une.
 </Note>
 
 ## Guías relacionadas

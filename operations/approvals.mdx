@@ -12,12 +12,13 @@ Today you set up policies, delegate approvals and decide what is pending through
 
 ## Which documents use approvals
 
-Three kinds of documents can ask for approval today.
+Four kinds of documents can ask for approval today.
 
 | Document | What stays blocked until it is approved |
 | --- | --- |
 | Supplier invoice | Treasury cannot schedule or pay it. |
 | Supplier debit note with no invoice | Treasury cannot schedule or pay what it owes. It uses the policy of supplier invoices when your workspace has no policy of its own for debit notes. |
+| Sourcing award | The purchase orders of the sourcing request cannot be issued. Each order then asks its own approval. See [Approval of the award](/operations/purchasing-sourcing#approval-of-the-award). |
 | Purchase order | Nothing can be received or invoiced against it. See [Approval before you receive or invoice](/operations/purchasing#approval-before-you-receive-or-invoice) and [Receive and invoice purchase orders](/operations/receive-and-invoice-purchase-orders). |
 
 A workspace with no active policy for a document releases it with no approval. Turning approvals on changes nothing for what you already registered: only documents created after the policy was switched on are asked.
@@ -167,6 +168,7 @@ A rejected request is not voided and stays in the history as it was. What happen
 
 - **Supplier invoice or debit note.** Fix the document and ask for its approval again. Editing the document does not ask by itself. The new request starts at level 1, under the policy as it is then, and the history lists both requests. A person decides once per request, so an approver can decide again on the new one.
 - **Purchase order.** A rejected order stays rejected and is not asked again. You need a new order.
+- **Sourcing award.** The sourcing request shows **Award rejected**. Change the choice or the quotations and submit the award again, which asks a new request.
 
 ## What happens on void
 
@@ -175,6 +177,7 @@ A request is voided when the approval no longer speaks for the document. A voide
 - A supplier invoice changes its total, or a debit note of the invoice is confirmed, changed or cancelled.
 - A document is cancelled or deleted.
 - A person closes a purchase order.
+- A person voids the award of a sourcing request with **Void award**. The request goes back to **Quoting**, and the orders already issued keep their own approval.
 - For a purchase order, a policy is switched off or no active policy covers the order any more.
 - A purchase order changes its amount in the workspace currency, for example because its exchange rate changed.
 

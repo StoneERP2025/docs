@@ -1,0 +1,130 @@
+---
+title: "Requisiciones, autorización y reparto"
+description: "Pide bienes o servicios, haz autorizar cada línea y reparte lo autorizado entre existencia y compra"
+icon: "clipboard-list"
+---
+
+Una compra empieza con una requisición: un miembro pide lo que necesita un área. Después un aprobador decide cada línea, y el espacio de trabajo decide cuánto de la cantidad autorizada pueden entregar las bodegas y cuánto hay que comprar. Lo que hay que comprar espera en **Pendientes por comprar** para el comprador, como se describe en [Cotización, comparación y adjudicación](/es/operations/purchasing-sourcing).
+
+<Steps>
+  <Step title="Requisición">
+    Capturas las líneas y confirmas la requisición.
+  </Step>
+  <Step title="Autorización">
+    Un aprobador autoriza, reduce o rechaza cada línea en la **Bandeja de autorización**.
+  </Step>
+  <Step title="Reparto">
+    Cada línea autorizada se reparte entre existencia y compra.
+  </Step>
+</Steps>
+
+## Captura una requisición
+
+Abre **Requisiciones** y crea una nueva.
+
+1. Elige el **Centro de costos** que necesita la compra. La **Sucursal** se sugiere a partir de él y puedes cambiarla.
+2. Escribe una **Descripción** corta que diga para qué es la requisición.
+3. Pulsa **Guardar**. La requisición queda abierta para que agregues sus líneas.
+4. Agrega una línea por cada producto o servicio que necesites.
+5. Guarda la requisición otra vez para confirmarla. Al confirmarla recibe su número y pasa a autorización.
+
+Cada línea lleva:
+
+- El **Producto**, o una **Descripción libre** cuando el artículo no está en tu catálogo. Una línea necesita una de las dos.
+- La **Cantidad solicitada**, en la unidad que se muestra a su lado.
+- El **Centro de costos** que asume la línea. Empieza como el de la línea anterior o el del encabezado.
+- La **Fecha requerida**. Empieza como la fecha de la línea anterior.
+
+Una requisición solo se puede confirmar cuando tiene al menos una línea y el mes de compras de su fecha está abierto. Después de confirmarla ya no se puede eliminar. Si ya no se necesita, ciérrala y escribe el motivo, para que las unidades pendientes dejen de deberse. Tampoco se puede eliminar una requisición con líneas ya autorizadas o rechazadas.
+
+### Estado de una requisición
+
+Una requisición muestra dos estados, ambos recalculados a partir de sus líneas:
+
+- **Estado de autorización**: pendiente de decisión, parcialmente autorizada, autorizada o rechazada.
+- **Estado de entrega**: sin entregar, parcialmente entregada, totalmente entregada o cerrada sin entrega completa.
+
+Cada línea muestra su propio estado en los mismos términos, junto con la cantidad autorizada, quién la autorizó y cuándo. Esto es lo que ve quien pidió, así que no necesitas preguntarle al aprobador en qué va una línea.
+
+### Reglas que enrutan una requisición
+
+Tu espacio de trabajo puede definir reglas de requisición para que cada línea llegue al comprador y al aprobador correctos. Una regla puede nombrar cualquier combinación de estos criterios: producto, tipo de producto, grupo, valor de árbol, categoría y centro de costos. Un criterio vacío coincide con cualquier valor. Una regla también puede indicar:
+
+- Qué **Encargado de compras** (comprador) atiende las líneas a las que aplica.
+- Qué rol o qué persona puede autorizarlas.
+- **Entra ya autorizada**, para que la línea no pase por la bandeja.
+
+Cuando varias reglas coinciden con una línea, gana la que nombra más criterios. Si dos reglas son igual de específicas, gana la de mayor prioridad. Si aun así empatan, la requisición no se puede confirmar hasta que le des otra prioridad a una de las reglas. El mensaje nombra el producto y el número de reglas en el empate.
+
+Tu espacio de trabajo funciona sin ninguna regla. El tipo de documento de la requisición también tiene la opción **Requiere autorización**. Cuando está apagada, todas las líneas entran ya autorizadas.
+
+## Autoriza líneas
+
+Abre la **Bandeja de autorización**. Lista las líneas que esperan una decisión y que tú puedes tomar, con el número y la fecha de la requisición, quién la pidió, el centro de costos, el producto o la descripción, la fecha requerida y la **Cantidad solicitada**.
+
+<Steps>
+  <Step title="Selecciona las líneas que quieres decidir">
+    Usa la casilla al inicio de cada fila.
+  </Step>
+  <Step title="Ajusta la cantidad autorizada si hace falta">
+    Escribe una cantidad en la celda de cantidad autorizada de una fila. Déjala vacía para autorizar exactamente lo solicitado.
+  </Step>
+  <Step title="Pulsa Autorizar">
+    La bandeja decide todas las líneas seleccionadas y muestra el resultado de cada una.
+  </Step>
+</Steps>
+
+Lo que escribes decide la línea:
+
+| En la celda de cantidad autorizada | Resultado |
+| --- | --- |
+| Vacía | La línea se autoriza por la cantidad solicitada. |
+| Un número menor | La línea queda parcialmente autorizada. |
+| Un número mayor | La línea se autoriza por más de lo solicitado. El reparto, la entrega y el cierre de la línea usan la cantidad autorizada. |
+| `0` | La línea se rechaza. |
+
+Puedes agregar una nota a la decisión. Cada decisión es definitiva: una línea ya decidida no se puede decidir otra vez.
+
+Una línea no se decide, y las demás sí pasan, cuando:
+
+- No eres el autorizador que nombra la regla que aplica. Cuando la regla no nombra a nadie, necesitas el permiso para autorizar requisiciones.
+- La línea ya fue decidida.
+- La línea, o toda su requisición, está cerrada. Una requisición cerrada no admite decisiones, tampoco rechazos.
+- La cantidad está vacía o es negativa.
+
+<Note>
+Una requisición parcialmente autorizada no se bloquea. La parte autorizada sigue al reparto y a la compra, y la parte rechazada o reducida queda como se decidió.
+</Note>
+
+## Reparto: existencia o compra
+
+En cuanto una línea se autoriza, el espacio de trabajo reparte la cantidad autorizada en dos partes:
+
+- **Existencia**: unidades que las bodegas entregarán.
+- **Compra**: unidades que hay que comprar. Esperan una orden.
+
+La existencia libre de un producto, con su variante, es:
+
+- Las unidades disponibles en las bodegas que pueden surtir la línea, más
+- lo que aún está por llegar en órdenes de compra vigentes, menos
+- lo que otras líneas autorizadas del mismo producto todavía deben.
+
+Una línea sin producto, y un servicio, se compra completo. Cuando varias líneas compiten por la misma existencia libre, se atienden primero por fecha requerida, así que la necesidad más temprana se lleva la existencia. Las líneas autorizadas antes de esta función no tienen reparto y se comportan como siempre.
+
+### Qué bodegas surten una línea
+
+El **Mapa de almacenes**, en Compras > Configuración, indica qué bodegas pueden surtir las líneas de una sucursal y un centro de costos. Una regla puede usar las bodegas de la sucursal, una lista de bodegas o todas las bodegas activas. Cuando varias reglas coinciden, gana la que fija más criterios, y en un empate gana la regla de sucursal. Una línea a la que no aplica ninguna regla se surte desde todas las bodegas activas del espacio de trabajo.
+
+### Corrige el reparto
+
+El comprador puede pasar unidades de una parte a la otra cuando el reparto automático no es lo que el negocio quiere, por ejemplo para comprar algo que la existencia podría cubrir.
+
+1. Abre **Reparto de requisiciones**. Lista cada línea autorizada que aún debe unidades, con lo autorizado, lo que sale de existencia, lo que espera ser comprado, y lo pedido, recibido, entregado y listo para entregar.
+2. Escribe la **Cantidad a mover** en cada fila que quieras cambiar.
+3. Selecciona las filas y pulsa **Pasar a existencia** o **Pasar a compra**.
+
+Solo se pueden mover las unidades que aún esperan una orden. Una línea cuyas unidades de compra ya están dentro de una solicitud de cotización no se puede mover. Saca las filas de la solicitud, o cancélala, e inténtalo de nuevo. La pantalla muestra un mensaje por cada fila, aceptada o rechazada.
+
+## Siguiente paso
+
+Cuando la parte de compra de una línea es mayor que cero, aparece en **Pendientes por comprar**. Continúa con [Cotización, comparación y adjudicación](/es/operations/purchasing-sourcing).
